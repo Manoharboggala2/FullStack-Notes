@@ -1,0 +1,1175 @@
+1.Remove duplicates from array:
+code:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       int[] a = {1,4,3,2,3,4,2,1,1,8,3,3};
+       System.out.println(a.length);
+       List<Integer> l = new ArrayList<>();
+       for(int i=0;i<a.length;i++){
+           if(!l.contains(a[i])){
+               l.add(a[i]);
+           }
+       }
+       System.out.println(l);        ==>continue from next line to print frequency of each element.
+       for(int b:l){
+           int count=0;
+           for(int c:a){
+               if(b==c){
+                   count+=1;
+               }
+           }
+           System.out.println("count of "+b+" is "+count);
+       }   
+    }
+}
+
+
+2.Reversing an array:
+
+class ReverseArray{
+    public static void main(String[] args){
+        int[] arr = {1,4,3,2,3,4,2,1,1,8,3,3};
+        System.out.println(Arrays.toString(arr));
+        int[] b = new int[arr.length];
+        for(int i=0;i<arr.length;i++){
+            b[i]=arr[arr.length-1-i];
+        }
+        System.out.println(Arrays.toString(b));
+    }
+}
+
+
+
+
+
+-----------------------------------------
+|     Sololearn (Anonomous classes):    |
+-----------------------------------------
+
+You're diving into a very cool feature of Java — **anonymous classes**. Let's go step by step to understand what they are, how they work, and why they're useful.
+
+---
+
+## 🧾 **What is an Anonymous Class in Java?**
+
+An **anonymous class** is a type of **inner class** without a name, that you define **on the fly** at the point of object creation.
+
+You use it to:
+- **Extend a class**
+- Or **implement an interface**
+- Without creating a separate named class
+
+---
+
+### ✅ Example You Gave:
+
+```java
+class Machine {
+    public void start() {
+        System.out.println("Starting...");
+    }
+}
+
+class Program {
+    public static void main(String[] args) {
+        Machine m = new Machine() {
+            @Override
+            public void start() {
+                System.out.println("Wrrrr... Overridden start!");
+            }
+        };
+
+        m.start(); // Output: Wrrrr... Overridden start!
+    }
+}
+```
+
+---
+
+### 🔍 What's Happening Here?
+
+- `new Machine()` → This would normally create a regular Machine object.
+- But **immediately after**, you add `{ ... }`, which means you're **creating an anonymous subclass** of `Machine`.
+- Inside this subclass, you **override the `start()` method**.
+
+### 🧠 So this line:
+
+```java
+Machine m = new Machine() {
+    @Override
+    public void start() {
+        System.out.println("Wrrrr... Overridden start!");
+    }
+};
+```
+
+Creates:
+- A **new unnamed subclass** of `Machine`
+- Overrides the `start()` method
+- Stores the new object in variable `m`
+
+---
+
+## 📌 Why Use Anonymous Classes?
+
+| Use Case                        | Explanation                                                                 |
+|----------------------------------|-----------------------------------------------------------------------------|
+| When you need a **quick override** | You don't want to create a whole new class just to override one method     |
+| **Short-term usage**             | Useful in GUI code (like buttons) or callbacks, where the class is used once|
+| **Cleaner code**                 | Helps avoid creating unnecessary new `.java` files                         |
+
+---
+
+### ✅ Output of Your Code (with custom `start()`):
+
+```
+Wrrrr... Overridden start!
+```
+
+If you **don’t override** the method, the original `Machine` method would run:
+
+```java
+System.out.println("Starting...");
+```
+
+---
+
+### 🧠 Bonus: Using Anonymous Class for Interfaces
+
+```java
+interface Animal {
+    void sound();
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal a = new Animal() {
+            public void sound() {
+                System.out.println("Anonymous animal sound");
+            }
+        };
+
+        a.sound(); // Output: Anonymous animal sound
+    }
+}
+```
+
+---
+
+## 🧾 Summary
+
+| Term             | Meaning                                                                 |
+|------------------|-------------------------------------------------------------------------|
+| Anonymous class  | A class without a name, created on the fly at the moment of instantiation |
+| @Override        | Annotation that indicates you are overriding a method                   |
+| Used For         | Quick modifications, GUI code, callbacks, or short-lived functionality  |
+
+---
+
+Let me know if you’d like to try this with interfaces, abstract classes, or GUI elements like buttons (very common in Swing or Android)!
+
+
+
+
+
+
+-----------------------------------------
+|    What Are Inner Classes in Java?    |
+-----------------------------------------
+
+
+You're learning a really useful concept in Java — **Inner Classes**! Let’s walk through it step-by-step using your example, and explain everything clearly.
+
+---
+
+## 🔧 What Are Inner Classes in Java?
+
+- An **inner class** is a class defined **inside another class**.
+- It's used to **logically group** classes that are **only used within their outer class**.
+- It helps with **encapsulation** — keeping related code together.
+
+---
+
+### 🧱 Your Example:
+
+```java
+class Robot {
+    int id;
+
+    Robot(int i) {
+        id = i;
+        Brain b = new Brain();
+        b.think();
+    }
+
+    private class Brain {
+        public void think() {
+            System.out.println(id + " is thinking");
+        }
+    }
+}
+```
+
+### 👇 How it works:
+
+#### 🔹 Outer class: `Robot`
+- Has a field: `int id`
+- Constructor takes `i`, sets `id = i`
+- Creates a `Brain` object and calls `think()`
+
+#### 🔹 Inner class: `Brain`
+- Declared **`private`**, so it **can only be used within `Robot`**
+- Has access to `Robot`'s `id`
+- `think()` prints: `id is thinking`
+
+---
+
+### 🧪 Sample Usage:
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        Robot r = new Robot(1);
+    }
+}
+```
+
+### 🖨️ Output:
+```
+1 is thinking
+```
+
+---
+
+## 🔍 Why Does This Work?
+
+Even though `Brain` is **private**, it's being used **inside the `Robot` class**, where it was defined — so it's legal.
+
+And because `Brain` is an inner class, it can **directly access `id`**, the member of its outer class.
+
+---
+
+## 🔒 Private Inner Class
+
+- You made `Brain` **private**, which means:
+  - It **cannot** be accessed from **outside the `Robot` class**
+  - This keeps the logic hidden and secure
+  - For example, this will NOT work:
+
+```java
+Robot r = new Robot(1);
+Robot.Brain b = r.new Brain();  // ❌ Compilation error: Brain is private
+```
+
+---
+
+## ✅ Summary Table
+
+| Concept        | Description                                                                 |
+|----------------|-----------------------------------------------------------------------------|
+| Inner class    | A class defined inside another class                                        |
+| Private inner class | Can only be accessed from inside the outer class                        |
+| Access to outer class | Inner class can directly access outer class members                   |
+| Usage example  | `Brain` class inside `Robot`, used only for internal thinking logic         |
+
+---
+
+## 🔁 Real-World Use Case
+
+Think of a `Car` class:
+- You might define a private `Engine` inner class
+- You don't want external code to mess with `Engine`, only `Car` should use it
+
+```java
+class Car {
+    private class Engine {
+        void start() { System.out.println("Engine started"); }
+    }
+
+    void startCar() {
+        Engine e = new Engine();
+        e.start();
+    }
+}
+```
+
+---
+
+Let me know if you'd like to learn about **static inner classes**, **anonymous inner classes**, or how to use inner classes with GUIs!
+
+
+
+
+-----------------------------------------
+|    	What is an Enum?                |
+-----------------------------------------
+
+
+You're learning about **Enums** in Java — a very powerful and clean way to handle a **fixed set of constant values**. Let me explain everything step by step in a super clear way:
+
+---
+
+## 🧾 What is an Enum?
+
+An **enum** (short for **enumeration**) is a special data type in Java that lets you define a list of **named constant values**.
+
+### ✅ Example:
+
+```java
+enum Rank {
+    SOLDIER,
+    SERGEANT,
+    CAPTAIN
+}
+```
+
+This creates an enum called `Rank`, which has **three constant values**:
+- `SOLDIER`
+- `SERGEANT`
+- `CAPTAIN`
+
+---
+
+## 🔍 How to Use It
+
+You can create a variable of type `Rank` and assign one of the enum constants like this:
+
+```java
+Rank a = Rank.SOLDIER;
+```
+
+You can also do this:
+
+```java
+Rank b = Rank.CAPTAIN;
+System.out.println(b);  // Output: CAPTAIN
+```
+
+---
+
+## 🧠 Why Use Enums?
+
+Enums are great when:
+- You have a fixed list of options
+- You want to **avoid using plain strings or numbers**
+- You want **type safety** (only valid values allowed)
+
+---
+
+## 📌 Real-World Example:
+
+```java
+enum Day {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Day today = Day.SUNDAY;
+
+        if (today == Day.SUNDAY) {
+            System.out.println("It's a holiday!");
+        } else {
+            System.out.println("It's a workday.");
+        }
+    }
+}
+```
+
+### 🖨️ Output:
+```
+It's a holiday!
+```
+
+---
+
+## ✅ Summary Table
+
+| Feature         | Description                                  |
+|------------------|----------------------------------------------|
+| `enum` keyword   | Used to define an enum                       |
+| Enum constants   | Are `public static final` by default         |
+| Usage            | Safer and cleaner than using `String` or `int`|
+| Access constant  | Using `EnumName.CONSTANT`                   |
+
+---
+
+## 🧪 Bonus: Enums with Switch
+
+```java
+enum Color {
+    RED, GREEN, BLUE
+}
+
+class Main {
+    public static void main(String[] args) {
+        Color c = Color.GREEN;
+
+        switch (c) {
+            case RED:
+                System.out.println("Red color");
+                break;
+            case GREEN:
+                System.out.println("Green color");
+                break;
+            case BLUE:
+                System.out.println("Blue color");
+                break;
+        }
+    }
+}
+```
+
+🖨️ Output:
+```
+Green color
+```
+
+---
+
+Let me know if you want to add **custom values**, **methods inside enums**, or use them in a real mini project!
+
+EXAMPLE:
+---------
+public class Program {
+    enum Rank {
+        SOLDIER,
+        SERGEANT,
+        CAPTAIN
+    }
+    public static void main(String[] args) {
+        Rank a = Rank.SOLDIER;
+                
+        switch(a) {
+            case SOLDIER:
+                System.out.println("Soldier says hi!");
+                break;
+            case SERGEANT:
+                System.out.println("Sergeant says Hello!");
+                break;
+            case CAPTAIN:
+                System.out.println("Captain says Welcome!");
+                break;
+        }
+    }
+}
+
+O/P: Soldier says hi!
+
+
+
+
+String Concepts
+================
+
+1.Reverse a String:
+--------------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Enter any string:");
+            
+        String name = scan.next();
+        String reverse = "";
+        for(int i=name.length()-1;i>=0;i--){
+            reverse +=name.charAt(i);
+        }
+        System.out.println(reverse);
+    }
+}
+
+
+o/p:
+Enter any string:
+ranga
+agnar
+
+
+2.Palindrome or not:
+--------------------
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Enter any string:");
+            
+        String name = scan.next();
+        String reverse = "";
+        for(int i=name.length()-1;i>=0;i--){
+            reverse +=name.charAt(i);
+        }
+        if(name.equals(reverse)){
+            System.out.println("Palindrome");
+        }
+        else{
+            System.out.println("Not a Palindrome");
+        }
+        
+    }
+}
+
+
+
+3.Counting No of Vowels and Consonants:
+---------------------------------------
+
+
+class Main {
+    public static void main(String[] args) {
+        String s = "ranga reddy";
+        int countv = 0;
+        int countc = 0;
+        String name = s.toLowerCase();
+        
+        for(int i=0;i<name.length();i++){
+            if(name.charAt(i)== 'a' || name.charAt(i)=='e' || name.charAt(i)=='i' || name.charAt(i)=='o' ||name.charAt(i)== 'u'){
+                countv++;
+            }
+            else if(name.charAt(i)== ' '){
+                continue;
+            }
+            else{
+                countc++;
+            }
+            
+        }
+        System.out.println("Count of vowels is:"+countv);
+        System.out.println("Count of consonants is:"+countc);
+    }
+}
+o/p:
+Count of vowels is:3
+Count of consonants is:8
+
+
+4.frequency of a character in a string:
+-----------------------------------------
+class Main {
+    public static void main(String[] args) {
+        String a = "rangareddy";
+        StringBuffer s  = new StringBuffer(a);
+        for(int i=0;i<s.length();i++){
+            
+            if(s.charAt(i)==' '){
+                continue;
+            }
+            else{
+                int count = 1;
+                for(int j=i+1;j<s.length();j++){
+                
+                    if(s.charAt(i)==s.charAt(j)){
+                        count++;
+                        s.setCharAt(j,' ');
+                    } 
+            
+                }
+                System.out.println(s.charAt(i) +"is repeating"+count+"times");
+            }
+            
+        }
+    }
+}
+
+o/p:
+----
+ris repeating2times
+ais repeating2times
+nis repeating1times
+gis repeating1times
+eis repeating1times
+dis repeating2times
+yis repeating1times
+
+
+
+5.Removing spaces between the String:
+-------------------------------------
+
+
+class Main {
+    public static void main(String[] args) {
+        String s = "ra nga re d ddy";
+        String str = "";
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)==' '){
+                continue;
+            }
+            else{
+                str += s.charAt(i);
+            }
+        }
+        
+        System.out.println(str);
+    }
+}
+
+
+		(or)
+
+class Main {
+    public static void main(String[] args) {
+        String s = "ra nga re d ddy";
+        String str = s.replaceAll( " ", "");
+        System.out.println(str);
+    }
+}
+
+o/p:
+----
+rangaredddy
+
+
+6.Length of String:
+--------------------
+
+class Main {
+    public static void main(String[] args) {
+        String s = "rangareddy";
+        System.out.println(s.length());
+    }
+}
+
+o/p:
+
+10
+
+
+7.To concatenate to strings:
+----------------------------
+
+class Main {
+    public static void main(String[] args) {
+        String s1="veeresh";
+        String s2 = "Bhar";
+        String s3 = s1+s2;
+        System.out.println(s3);
+    }
+}
+
+o/p:
+
+veereshBhar
+
+8.TO convert to uppercase and lowercase:
+----------------------------------------
+
+class Main {
+    public static void main(String[] args) {
+        String s1="veeresh";
+        String s2 = "RANGAREDDY";
+        System.out.println(s1.toUpperCase());
+        System.out.println(s2.toLowerCase());
+    }
+}
+
+o/p:
+
+VEERESH
+rangareddy
+
+9.Finding the longest word in a string:
+---------------------------------------
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        String s1="kveeresh is a good student";
+        StringTokenizer str = new StringTokenizer(s1," ");
+        String word = "";
+        int max = 0;
+        String maxWord = "";
+        while(str.hasMoreTokens()){
+            word = str.nextToken();
+            if(word.length()>max){
+                max = word.length();
+                maxWord = word;
+            }
+            
+        }
+        System.out.println(maxWord);
+        
+    }
+}
+
+o/p:
+
+kveeresh
+
+
+10:TO CHECK TWO STRINGS ARE ANAGRAMS OR NOT
+--------------------------------------------
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        String s1 = "abcde";
+        String s2 = "dceab";
+        char[] str1 = s1.toCharArray();
+        char[] str2 = s2.toCharArray();
+        Arrays.sort(str1);
+        Arrays.sort(str2);
+        if(Arrays.equals(str1,str2)){
+            System.out.println("Two arrays are anagrams");
+        }
+        else{
+            System.out.println("Two arrays are not anagrams");    
+        }
+    }
+}
+
+O/P:
+Two arrays are anagrams
+
+11: TO FIND THE FIRST NON REPEATING CHARACTER IN A STRING
+---------------------------------------------------------
+
+class Demo{
+    public static void main(String[] args){
+        String s = "rangareddy";
+        for(int i=0;i<s.length();i++){
+            int count = 0;
+            for(int j=0;j<s.length();j++){
+                if(s.charAt(i)==s.charAt(j)){
+                    count++;
+                }
+            }
+            if(count==1){
+                System.out.println(s.charAt(i));
+                System.exit(0);
+            }
+        }
+    }
+}
+
+O/P:
+----
+n
+
+
+
+12:TO CHECK WHEATHER STRING CONTAINS ONLY DIGITS OR NOT
+-------------------------------------------------------
+
+
+class Demo{
+    public static void main(String[] args){
+        String s = "1246a6324556";
+        boolean isOnlyDigits = true;
+        
+        for(int i=0;i<s.length();i++){
+            if(!Character.isDigit(s.charAt(i))){
+                isOnlyDigits = false;
+                break;
+            }
+        }
+        if(isOnlyDigits){
+          System.out.println("String contains only numbers ");  
+        }
+        else{
+            System.out.println("String does not contains only numbers ");
+        }
+        
+    }
+}
+
+O/P:
+String does not contains only numbers
+
+
+
+15. REVERSE THE WORDS IN A SENTENCE
+-------------------------------------
+
+class Main {
+    public static void main(String[] args) {
+       String s = "hi hello this is ranga reddy";
+       String[] str = s.split(" ");
+       for(int i=str.length-1;i>0;i--){
+           System.out.print(str[i]+" ");
+       }
+    }
+}
+
+O/P:
+----
+reddy ranga is this hello
+
+
+
+16:DUPLICATE CHARACTERS IN STRING(same as frequency of character)
+-----------------------------------------------------------------
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       String a = "rangareddy";
+       StringBuffer s  = new StringBuffer(a);
+       System.out.println("Duplicates chara ters in  a given string are: ");
+       for(int i=0;i<s.length();i++){
+           if(s.charAt(i)==' '){
+               continue;
+           }
+           else{
+               int count = 1;
+               for(int j=i+1;j<s.length();j++){
+                   if(s.charAt(i)==s.charAt(j)){
+                       count++;
+                       s.setCharAt(j,' ');
+                   }
+               }
+               if(count>=2){
+                  System.out.println(s.charAt(i)); 
+               }
+           }
+       }
+    }
+}
+
+O/P:
+
+Duplicates chara ters in  a given string are: 
+r
+a
+d
+
+17:FIRST REPEATING CHARACTER IN A STRING
+----------------------------------------
+class Main {
+    public static void main(String[] args) {
+       String s = "rangareddy";
+       System.out.println("First repeating character in  a given string is: ");
+       for(int i=0;i<s.length();i++){
+        
+            int count = 1;
+            for(int j=i+1;j<s.length();j++){
+                if(s.charAt(i)==s.charAt(j)){
+                    count++;
+                }
+            }
+            if(count>=2){
+                System.out.println(s.charAt(i)); 
+                System.exit(0);
+            }
+       }
+    }
+}
+
+O/P:
+
+First repeating character in  a given string is: 
+r
+
+
+18:TO CAPITALIZE THE FIRST LETTER OF EACH WORD IN A GIVEN SENTENCE:
+--------------------------------------------------------------------
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       String s = "my name is rangareddy";
+       String[] str = s.split(" ");
+       String result = "";
+       for(int i=0;i<str.length;i++){
+           String word = str[i];
+           if(word.length()>0){
+                result += Character.toUpperCase(word.charAt(0))+word.substring(1)+" ";
+           }
+       }
+       System.out.println(result);
+    }
+}
+
+O/P:
+My Name Is Rangareddy 
+
+
+
+
+
+
+										HACKERRANK==SQL
+==>									   ==========================
+Shortest city (alphabetically first among ties):
+
+SELECT CITY, LEN
+FROM (
+    SELECT CITY, LENGTH(CITY) AS LEN
+    FROM STATION
+    WHERE LENGTH(CITY) = (SELECT MIN(LENGTH(CITY)) FROM STATION)
+    ORDER BY CITY
+)
+WHERE ROWNUM <= 1;
+
+Longest city (alphabetically first among ties)
+SELECT CITY, LEN
+FROM (
+    SELECT CITY, LENGTH(CITY) AS LEN
+    FROM STATION
+    WHERE LENGTH(CITY) = (SELECT MAX(LENGTH(CITY)) FROM STATION)
+    ORDER BY CITY
+)
+WHERE ROWNUM <= 1;
+
+
+==>
+Find the difference between the total number of CITY entries in the table and the number of distinct CITY entries in the table.SELECT COUNT(CITY) - (SELECT DISTINCT COUNT(CITY)) FROM STATION;
+SELECT COUNT(CITY) - COUNT(DISTINCT CITY)
+FROM STATION;
+
+==>
+SELECT DISTINCT CITY
+FROM STATION
+WHERE MOD(ID, 2) = 0;
+
+==>
+
+Cleaner with REGEXP_LIKE (recommended in Oracle)
+SELECT DISTINCT CITY
+FROM STATION
+WHERE REGEXP_LIKE(CITY, '^[aeiou].*[aeiou]$', 'i');
+
+
+^ → start of string.
+
+[aeiou] → first char must be a vowel.
+
+.* → anything in between.
+
+[aeiou]$ → last char must be a vowel.
+
+'i' → case-insensitive (matches both lowercase & uppercase).
+
+
+==>
+
+Cleaner with REGEXP_LIKE (recommended in Oracle)
+SELECT DISTINCT CITY
+FROM STATION
+WHERE REGEXP_LIKE(CITY, '^[^aeiou].*[^aeiou]$', 'i');
+
+
+^ → start of string.
+
+[^aeiou] → NOT a vowel at the beginning.
+
+.* → any characters in between.
+
+[^aeiou]$ → NOT a vowel at the end.
+
+'i' → case-insensitive (so A/E/I/O/U are also handled).
+
+DISTINCT → removes duplicates.
+
+
+==>
+Q)Query the Name of any student in STUDENTS who scored higher than  Marks. Order your output by the last three characters of each name. If two or more students both have names ending in the same last three characters (i.e.: Bobby, Robby, etc.), secondary sort them by ascending ID.
+
+SELECT NAME
+FROM STUDENTS
+WHERE MARKS > 75
+ORDER BY SUBSTR(NAME, -3), ID;
+Explanation:
+SUBSTR(NAME, -3) → extracts the last 3 characters of the student’s name.
+
+ORDER BY SUBSTR(NAME, -3) → sorts by those characters.
+
+, ID → ensures secondary sorting by ID in ascending order if there’s a tie.
+
+
+
+
+
+
+
+SQL> select max(esal) as second_highest from emp where esal<(select max(esal) from emp);
+
+SECOND_HIGHEST
+--------------
+         32000
+
+
+(or)
+
+select esal
+from (
+    select esal, rownum rn
+    from (
+        select esal 
+        from emp 
+        order by esal desc
+    )
+)
+where rn = 2;
+
+
+Q) to print char by char
+SELECT SUBSTR('Ranga Reddy', LEVEL, 1) AS each_character
+FROM dual
+CONNECT BY LEVEL <= LENGTH('Ranga');
+
+Q) to print first and last names
+SELECT 
+  REGEXP_SUBSTR(NAME, '^\S+') AS FIRST_NAME,
+  REGEXP_SUBSTR(NAME, '\S+$') AS LAST_NAME
+FROM friends;
+
+
+
+
+
+
+
+Q)Write a program to diaplay in how many steps we can equate both numbers i.e (A==B) by using  only two steps they are +3 and  -2.  
+
+import java.util.*;
+
+public class Demo12 {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      System.out.println("Enter A:");//10      18
+      int a = sc.nextInt();
+      System.out.println("Enter B:");//14      12
+      int b = sc.nextInt();
+      if(a==b){
+        System.out.println("0");
+      }
+      else if(a>b){
+        System.out.println(m1(a,b));
+      }
+      else if(a<b){
+        System.out.println(m2(a,b));
+      }
+  }
+  public static int m1(int a,int b){
+    int d = a-b;
+    int count=0;
+    while(d>0){
+      if(d%2==0){
+        d-=2;
+        count++;
+      }
+      else{
+        d+=3;
+        count++;
+      }
+    }
+    return count;
+  }
+  public static int m2(int a,int b){
+    int d = a-b;//10-14
+    int count=0;
+    while(d<0){
+      if((-(d))>=3){
+		  d+=3;
+		  count++;
+	  }
+	  else{
+		  d-=2;
+		  count++;
+	  }
+	  
+    }
+    return count;
+  }
+}
+
+
+Q) Write a program to check given number is power of 2 or not?
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int n = 12;
+      for(int i=0;i<n/2;i++){
+        if(n==Math.pow(2,i)){
+          System.out.println("true");
+          System.exit(0);
+        }
+      }
+      System.out.println("false");
+      
+    }
+}
+
+Q) Sum of digits of a given number until we get single digit?
+import java.util.*;
+
+public class Demo13 {
+    public static void main(String[] args) {
+      Scanner sc = new Scanner(System.in);
+      System.out.println("Enter number:");
+      int n = sc.nextInt();
+      int result = sum(n);
+	  System.out.println(result);
+      
+      
+    }
+    public static int sum(int n){
+      int r=0;
+      while(n>0){
+        int rem = n%10;
+        r+=rem;
+        n=n/10;
+      }
+	  if(r>10){
+        return sum(r);
+      }
+      else{
+        return r;
+      }
+      
+    }
+}
+
+Q) Count no of Zeros from 1 to 100?
+public class Demo14 {
+    public static void main(String[] args) {
+      int n = 100;
+      int count=0;
+      for(int i=1;i<=100;i++){
+        String s = Integer.toString(i);
+		int num=i;
+        if(s.contains("0")){
+          while(num>=10){
+            count++;
+            num=num/10;
+          }
+        }
+      }
+      System.out.println(count);
+    }
+}
+
+	(or)
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int n=100;
+		
+		StringBuffer sb = new StringBuffer();
+		
+		for(int i=1;i<=n;i++)
+		{
+			sb.append(i);	
+		}
+		
+		//count number of 2's
+		int cnt=0;
+		for(int i=0;i<sb.length();i++)
+		{
+			if(sb.charAt(i)=='0')
+			{
+				cnt++;
+			}
+		}
+		System.out.println(cnt);
+	}
+}
+

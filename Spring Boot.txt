@@ -1,0 +1,4695 @@
+Limitations with Spring Framework 
+=================================
+In spring framework , a programmer is responsible for following things.
+
+1) Adding the dependencies or jar files.
+
+2) Performing configurations inside applicationContext.xml file.
+
+3) Arranging physical server like Tomcat.
+
+4) Managing physical database like Oracle.
+
+To ovecome these above limitations we need to use Spring Boot.
+
+ex:
+		Developer
+		   |
+		   |
+		Spring Boot 
+		   |
+		   |
+		Spring Framework  
+
+Spring Boot 
+===========
+It is a java based application framework developed by Pivotal Team.
+
+It provides RAD (Rapid Application Development) features for spring based applications.
+
+It is standalone , production ready grade spring based applications with minimum configurations. 
+ 
+In short spring boot is a combination of 
+
+ex:
+	Spring Framework + Embedded Server + Embedded Database
+
+
+
+Advantages of Spring Boot 
+=========================
+1) It does not support xml configurations instead we will use annotations.
+
+2) We can develop standalone application which can be run by using java -jar.
+
+3) It provides optionate starters to simplify the maven development process.
+
+4) It provides production ready grade features like metrics, Healthcheck, externalized configurations and etc.
+
+5) It helps to test the web application by using HTTP servers like Tomcat, Jetty and Undertow.
+
+6) It gives in-memory databases like H2, HSQL and Derby.
+
+7) It contains CLI (Command Line Interface) tool for developing and testing spring boot application.
+
+
+Interview Questions 
+===================
+1) How many components are there in spring boot?
+
+We have four components in spring boot.
+
+1) Autoconfiguration 
+
+2) Starters 
+
+3) Actuators 
+
+4) CLI Tool 
+
+
+
+
+Q) What is dependency injection?
+
+It is a design pattern in which objects will recieve their dependencies from external source rather then creating them internally. 
+
+It promotes loose coupling, easy testing and better code maintainability.
+
+It is a programming technique which makes our class independent to it's dependencies.
+
+To perform dependency injection in spring boot we need to use @Autowired annotation.
+
+ex:
+	class Student 
+	{
+		@Autowired
+		Recording r;
+	}
+	class Recording 
+	{
+		- // some logic 
+	}
+
+Q) What is the difference between spring framework and spring boot?
+
+Spring Framework				Spring Boot
+---------------					------------
+It is a java based application framework which 	It is built-on top of spring framework
+is widely used to develop enterprise 		which is widely used to develop REST 
+applications.					API's. 
+
+The main feature of spring framework is		The main feature of spring boot is  
+dependency injection.				autoconfiguration.
+
+A programmer is responsible to add 		A spring boot component called starter
+dependencies manually.				is responsible to add dependencies.
+
+It supports xml configurations.			It does not support xml configurations.			
+To test web application a programmer is		It comes with embedded servers like  
+responsible to manage the servers. 		Tomcat, Jetty and Undertow.
+
+It does not provide in-memory databases.	It provides in-memory databases like 
+						H2, HSQL and Derby.
+
+It is used to develop loosely coupled		It is used to develop standalone  
+application.					application.
+
+
+
+Q) Ways to create spring boot application?
+
+There are two ways to create spring boot application.
+
+1) Using Spring Intializr 
+
+2) Using IDE's (Spring Tool Suit / Intellij) 
+
+
+Spring Intializr
+=================
+It is a web based tool for creating spring boot project structure.
+
+It creates spring boot project structure in a zip file.
+
+We need to extract that zip and must open in a IDE.
+
+To use spring initializr we need to use below link.
+ex:
+	https://start.spring.io
+	
+STS 
+======
+Environment		:	Java
+
+Format			:	Zip 
+
+Download link		:	https://spring.io/tools
+
+
+Steps to develop first spring boot application 
+==============================================
+
+Project Structure 
+-----------------
+FirstSB 
+|
+|---src/main/java
+	|
+	|---com.ihub.www (base pkg)
+		|	
+		|---FirstSbApplication.java
+ 
+|---src/main/resources
+	|
+	|---application.properties
+
+|---src/test/java
+|
+|---pom.xml 
+
+
+step1:
+------
+	Launch STS IDE by choosing workspace location.
+
+step2:
+------
+	Create a spring starter project i.e FirstSB.
+	ex:
+		File --> new --> Spring Starter Project --> 
+		Name : FirstSB
+		Type : Maven		packaging : jar 
+		Java Version : 17 	Language : Java 
+		Group : com.ihub.www
+		Artifact : FirstSB 
+		Description : Demo project for Spring Boot
+		package : com.ihub.www 
+		--> next --> next --> finish.
+	
+step3:
+-----
+	Write custom logic inside "FirstSbApplication.java" file.
+
+FirstSbApplication.java
+-----------------------
+package com.ihub.www;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class FirstSbApplication {
+
+	public static void main(String[] args) 
+	{
+		SpringApplication.run(FirstSbApplication.class, args);
+		
+		System.out.println("I Love Spring Boot");
+	}
+
+}
+
+step4:
+------
+	Run spring boot starter project.
+	ex:
+		Right click to FirstSB (project) --> run as --> spring boot app.
+
+
+Q.What is Annotation?
+
+"Annotation in Java is a form of metadata that gives extra information to the compiler or framework about the code.
+For example, @Override tells the compiler a method is overriding another one.
+
+In Spring Boot, annotations are used extensively to simplify configuration — 
+Example: 1.@RestController tells Spring that the class handles web requests, and 
+	 2.@Autowired is used for dependency injection."
+
+Q) What is @SpringBootApplication annotation?
+
+This annotation is used to mark the main class of a Spring Boot application. 
+
+It is a combination of three annotations.
+
+1) @EnableAutoConfiguration 
+--------------------------
+	It is used to enable auto configuration mechanism in spring boot.
+
+2) @ComponentScan 
+-------------
+	It is used to scan on packages in which our project is located.
+
+3) @Configuration 
+-----------------
+	It is used to add extra beans to context.
+	It is used to perform extra configurations.
+
+
+								DAY=2
+								======
+
+Spring boot Starters 
+====================
+It is one of the component of spring boot.
+
+It is used to simplify dependency management by grouping common dependencies in a single starter.
+
+Spring boot contains many built-in starters to develop applications rapidly and easily.
+
+It is also known as dependency descriptor.
+
+All spring boot built-in starters follow below naming pattern.
+
+syntax:
+	spring-boot-starter-* 
+
+	Here '*' means name of the application
+ex:
+	spring-boot-starter-web 
+	spring-boot-starter-thymeleaf 
+	spring-boot-starter-data-jpa
+	spring-boot-starter-validation 
+	spring-boot-starter-security 
+	and etc.
+
+
+
+Spring Web Dependency 
+=====================
+Spring Web dependency is used to develop web applications in spring boot.
+
+It contains REST,Spring MVC and Tomcat as a embedded server.
+
+To develop web application we need to add below dependency inside pom.xml file.
+ex:
+	<dependency>
+    		<groupId>org.springframework.boot</groupId>
+    		<artifactId>spring-boot-starter-web</artifactId>
+    	</dependency>
+
+There are two important features of spring web dependency.
+
+1) It is compatible for web application.
+
+2) It performs autoconfigurations.
+
+Spring web dependency performs following things as autoconfigurations.
+
+1) DispatcherServlet 
+
+2) ErrorPage
+
+3) Manage static dependent dependencies
+
+4) Servlet Container 
+
+
+Example1:
+---------
+
+Project Structure 
+----------------
+SecondSB 
+|
+|---src/main/java
+	|
+	|---com.ihub.www (base pkg)
+		|
+		|--SecondSbApplication.java
+	|	
+	|---com.ihub.www.controller
+		|
+		|---HomeController.java
+
+|---src/main/resources
+	|
+	|---application.properties
+
+|---src/test/java
+|
+|-----src
+	|	
+	|-----main
+		|
+		|----webapp (custom folder)
+			|
+			|---index.jsp  
+|
+|---pom.xml 
+|
+
+
+step1:
+------
+	Create a spring boot starter project i.e SecondSB.
+	ex:
+		starters:
+				Spring Web 
+
+step2:
+-----
+	Add tomcat jasper dependency inside pom.xml file.
+	ex:
+		<dependency>
+    			<groupId>org.apache.tomcat.embed</groupId>
+    			<artifactId>tomcat-embed-jasper</artifactId>
+   		</dependency>
+
+step3:
+------
+	Create a "webapp" custom folder inside "src/main" folder.
+
+step4:
+------
+	Create a "index.jsp" file inside "webapp" folder.
+
+index.jsp 
+---------
+<center>
+	<h1>
+		I Love Spring Boot 
+	</h1>	
+</center>
+
+step5:
+------	
+	Create a "com.ihub.www.controller" package inside "src/main/java" folder.
+
+step6:
+------
+	Create a HomeController.java file inside "com.ihub.www.controller" package.
+	
+HomeController.java
+--------------------
+package com.ihub.www.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+@Controller
+public class HomeController 
+{
+	//handler method 
+	@RequestMapping("/msg")
+	public String home()
+	{
+		return "index.jsp";
+	}
+}
+
+step7:
+------
+	Configure application name and server port in application.properties file.
+
+application.properties 
+-----------------------
+spring.application.name=SecondSB
+server.port=9090
+
+
+step8:
+------
+	Run spring boot starter project.
+
+step9:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:9090/msg
+
+
+Example2:
+---------
+
+Project Structure 
+----------------
+SecondSB 
+|
+|---src/main/java
+	|
+	|---com.ihub.www (base pkg)
+		|
+		|--SecondSbApplication.java
+	|	
+	|---com.ihub.www.controller
+		|
+		|---HomeController.java
+
+|---src/main/resources
+	|
+	|---application.properties
+
+|---src/test/java 
+|
+|---pom.xml 
+|
+
+
+step1:
+------
+	Create a spring boot starter project i.e SecondSB.
+	ex:
+		starters:
+				Spring Web 
+
+
+step2:
+------	
+	Create a "com.ihub.www.controller" package inside "src/main/java" folder.
+
+step3:
+------
+	Create a HomeController.java file inside "com.ihub.www.controller" package.
+	
+HomeController.java
+--------------------
+package com.ihub.www.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+@Controller
+public class HomeController 
+{
+	//handler method 
+	@RequestMapping("/msg")
+	@ResponseBody
+	public String home()
+	{
+		return "I Love Spring Boot Once Again";
+	}
+}
+
+step4:
+------
+	Configure application name and server port in application.properties file.
+
+application.properties 
+-----------------------
+spring.application.name=SecondSB
+server.port=9090
+
+
+step5:
+------
+	Run spring boot starter project.
+
+step6:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:9090/msg
+
+
+
+Interview Questions 
+====================
+
+Q) What is @Controller annotation?
+
+It is a class level annotation.
+
+It is a stereotype annotation.
+
+It indicates that a perticular class serves as a controller and takes all incoming requests. 
+
+
+Q) What is @RequestMapping Annotation?
+
+It is a class level and method level annotation.
+It is used to handle all HTTP methods i.e GET, POST, PUT, DELETE and etc.
+It is used to map the request to controller or handler method.
+
+
+Q) What is @ResponseBody annotation?
+
+It is a method level annotation.
+It tells to the controller that return object automatically serialized to Text, JSON or XML.
+
+
+							DAY==3
+							======
+ 
+Spring Data JPA 
+===============
+Spring Data JPA is also known as Data Access Framework.
+
+Spring Data JPA is a sub module of spring framework which is used interact with relational databases in java application using JPA (Java Persistence API).
+
+Spring Data JPA is a part of a spring framework which helps to interact with databases using objects instead of writing complex SQL queries. 
+
+ex:
+
+	In order to fetch the data we need to write below query.
+	ex:
+		select * from student;
+
+	With the help of spring data jpa , we can use below method.
+	ex:
+		findAll() 
+
+It removes boiler plate code by providing some common database operations like 
+findAll(), findById(), save(), delete() and etc.
+
+It allows us to declare only method name , spring data jpa will write the query for you.
+
+It works with JPA provider like Hibernate to handle all object relational mapping.
+
+Spring Data JPA provides several repository interfaces, we can extend in our project to perfrom database operations, paging , sorting and etc.
+
+
+We have following core repository interfaces commonly used in Spring Data JPA.
+
+1. Repository<T, ID>
+---------------------
+> The base interface for all Spring Data repositories.
+> Not intended to be used directly.
+
+
+2. CrudRepository<T, ID>
+-------------------------
+> It extends Repository.
+> Provides basic CRUD operations.
+  ex:
+	save(), findById(), findAll(), deleteById(), etc.
+
+
+3. PagingAndSortingRepository<T, ID>
+--------------------------------------
+> It extends CrudRepository and adds pagination and sorting functionality.
+  ex:
+	findAll(Pageable pageable)
+	findAll(Sort sort)
+
+
+4. JpaRepository<T, ID>
+------------------------
+> It is most commonly used in repository in Spring Data JPA.
+> It extends CrudRepository and PagingAndSortingRepository.
+> It adds JPA-specific methods.
+  ex:
+	flush(), saveAndFlush(), deleteAllInBatch(), etc.
+
+
+Diagram: sb3.1
+
+Project Structure 
+------------------
+ThirdSB 
+|
+|---src/main/java
+	|
+	|---com.ihub.www (base pkg)
+		|
+		|---ThirdSbApplication.java
+
+	|---com.ihub.www.controller
+		|
+		|---ProductController.java
+
+	|---com.ihub.www.service
+		|
+		|---ProductService.java
+
+	|---com.ihub.www.repository
+		|
+		|---ProductRepository.java (interface)
+
+	|---com.ihub.www.model 	
+		|
+		|---Product.java
+
+|---src/main/resources
+	|
+	|---application.properties
+
+|---src/test/java
+|
+|-----src
+	|
+	|----main
+		|
+		|---webapp (custom folder)
+			|
+			|---index.jsp 
+|---pom.xml
+|
+step1:
+------
+	Create a spring starter project i.e ThirdSB.
+	ex:
+		Starters:
+				Spring Web 
+				Spring Data JPA 
+				H2 Database 
+
+step2:
+------
+	Add Tomcat Embed Jasper dependency inside pom.xml file.
+	ex:
+		<dependency>
+    			<groupId>org.apache.tomcat.embed</groupId>
+    			<artifactId>tomcat-embed-jasper</artifactId>
+		</dependency>	
+
+step3:
+------
+	Create a model class i.e Product.java inside "com.ihub.www.model" package.
+
+Product.java
+------------
+package com.ihub.www.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table
+public class Product 
+{
+	@Id
+	private int prodId;
+	
+	@Column
+	private String prodName;
+	
+	@Column
+	private double prodPrice;
+
+	public int getProdId() {
+		return prodId;
+	}
+
+	public void setProdId(int prodId) {
+		this.prodId = prodId;
+	}
+
+	public String getProdName() {
+		return prodName;
+	}
+
+	public void setProdName(String prodName) {
+		this.prodName = prodName;
+	}
+
+	public double getProdPrice() {
+		return prodPrice;
+	}
+
+	public void setProdPrice(double prodPrice) {
+		this.prodPrice = prodPrice;
+	}
+}
+
+step4:
+-----
+	Create a Repository interface i.e ProductRepository.java inside "com.ihub.www.repository" package.
+
+ProductRepository.java
+----------------------
+package com.ihub.www.repository;
+
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.stereotype.Repository;
+import com.ihub.www.model.Product;
+
+@Repository
+public interface ProductRepository extends CrudRepository<Product, Integer>
+{
+
+}
+
+step5:
+------
+	Create a Controller i.e ProductController inside "com.ihub.www.controller" pkg.
+
+ProductController.java
+---------------------
+package com.ihub.www.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import com.ihub.www.model.Product;
+import com.ihub.www.service.ProductService;
+
+@Controller
+public class ProductController 
+{
+	@Autowired
+	ProductService productService;
+	
+	@RequestMapping("/")
+	public String home()
+	{
+		return "index.jsp";
+	}
+	
+	@RequestMapping("/addProd")
+	@ResponseBody
+	public String addProduct(Product product)
+	{
+		return productService.product);
+	}
+}addProduct(
+
+
+
+step6:
+------
+	Create a Service i.e ProductService.java file inside "com.ihub.www.service" pkg.
+
+ProductService.java
+-------------------
+package com.ihub.www.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.ihub.www.model.Product;
+import com.ihub.www.repository.ProductRepository;
+
+@Service
+public class ProductService 
+{
+	@Autowired
+	ProductRepository productRepository;
+	
+	
+	public String addProduct(Product product)
+	{
+		productRepository.save(product);
+		return "Record Inserted";
+	}
+}
+
+
+
+step7:
+------
+	Create a "webapp" folder inside "src/main" folder.
+
+step8:
+-----
+	Create a index.jsp file inside "src/main/webapp" folder.
+
+index.jsp
+---------
+
+<form action="addProd">
+
+	<table align="center">
+		<tr>
+			<td>Product Id :</td>
+			<td><input type="text" name="prodId"/></td>
+		</tr>
+		<tr>
+			<td>Product Name :</td>
+			<td><input type="text" name="prodName"/></td>
+		</tr>
+		<tr>
+			<td>Product Price :</td>
+			<td><input type="text" name="prodPrice"/></td>
+		</tr>
+		<tr>
+			<td><input type="reset" value="reset"/></td>
+			<td><input type="submit" value="submit"/></td>
+		</tr>
+	</table>
+			
+</form>
+
+step9:
+-----
+	Configure application name, server port, h2 database, hibernate properties 
+	inside application.properties file.
+
+application.properties 
+---------------------
+
+spring.application.name=ThirdSB
+server.port=9191
+
+spring.datasource.driver-class-name= org.h2.Driver
+spring.datasource.url= jdbc:h2:~/test
+spring.datasource.username= sa
+spring.datasource.password= 
+
+spring.h2.console.enabled=true
+
+spring.jpa.database-platform= org.hibernate.dialect.H2Dialect
+spring.jpa.hibernate.ddl-auto= update
+
+step10:
+-----
+	Run spring boot starter project.
+
+step11:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:9191 
+		http://localhost:9191/h2-console  
+
+						DAY==4
+						=======
+
+RestController
+==============
+It is used to create Restful Web Services using @RestController annotation.
+
+@RestController is a class level annotation and allows a class to intercept all incoming requests.
+
+@RestController annotation is a combination of two annotations i.e @Controller and @ResponseBody.
+
+We have following list of Rest Annotations.
+ex:
+	HTTP Method		Annotation 
+	-----------		----------
+	GET			@GetMapping 
+	POST			@PostMapping 
+	PUT			@PutMapping 
+	DELETE			@DeleteMapping 
+	and etc.	
+
+ex:					ex:
+---					---
+@Controller				@RestController
+class  HomeController			class HomeController
+{					{
+	@RequestMapping("/msg")			@GetMapping("/msg")	
+	@ResponseBody				public String home()
+	public String home()			{
+	{						return "Hi";
+		return "Hi";			}
+	}				}
+}
+
+Project Structure 
+-----------------
+FourthSB
+|
+|---src/main/java
+	|
+	|---com.ihub.www (base pkg)
+		|
+		|---FourthSbApplication.java
+	
+	|---com.ihub.www.controller
+		|
+		|---HomeController.java
+
+|---src/main/resources
+	|
+	|---application.yml 	
+
+|---src/test/java
+|
+|---pom.xml 
+
+step1:
+-----
+	Create a spring starter project i.e FourthSB.
+	ex:
+		Spring Web 
+
+step2:
+------
+	Create a "com.ihub.www.controller" package inside "src/main/java".
+
+step3:
+-----
+	Create a HomeController.java file inside "com.ihub.www.controller" package.
+
+HomeController.java
+------------------
+package com.ihub.www.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/home")
+public class HomeController 
+{
+	//handler method 
+	@GetMapping("/msg")
+	public String home()
+	{
+		return "Welcome to Spring Boot";
+	}
+}
+
+step4:
+-----	
+	Rename application.properties file to application.yml file.
+
+step5:
+-----
+	Configure application name and server port inside application.yml file.
+
+application.yml
+---------------
+spring:
+  application:
+    name: FourthSB 
+server:
+  port: 9191
+
+step6:
+-----
+	Run spring boot starter project.
+step7:
+-----
+	Test the application by using below request url.
+	ex:
+		http://localhost:9191/home/msg
+
+
+Q) What is the difference between @Controller and @RestController annotation?
+
+@Controller				@RestController
+-----------				----------------
+It is used to develop spring MVC based 	It is used to develop Restful web 
+web applications.			services.
+
+It is a specialized version of 		It is a specialized version of 
+@Component annotation.			@Controller annotation.
+
+For every handler method we need to 	It is a combination of @Controller and 
+declare @ResponseBody annotation.	@ResponseBody annotation.
+
+It returns view in spring MVC.		It does not return view.
+
+It is added in spring 2.5 version.	It is added in 4.0 version.
+
+
+
+
+Q) What is the difference between Monolithic Architecture vs Microservice Architecture?
+
+Monolithic Architecture 
+-----------------------
+Monolithic architecture is a software design pattern where all application components are tightly coupled and built as a single, unified unit. 
+
+In monolithic architecture we develop independent services and at the end of the development we pack all the services into a single war file. Later we deploy that war file in a server. 
+
+Diagram: sb4.1
+
+Advantages:
+
+1) Simple to Develop 
+
+2) Simple to Deploy 
+
+3) Simple to Test 
+
+Disadvantages:
+
+1) Large and Complex applications 
+
+2) It blocks contineous development 
+
+3) Slow Development 
+
+4) Inflexible 
+
+5) Inreliable 
+
+Microservice Architecture 
+-------------------------
+Microservice is a software development approach in which a large and complex application break downs into small or mini services where each service contains business compabilities.
+
+Diagram: sb4.2
+
+Advantages:
+
+1) Independent development 
+
+2) Independent deployment 
+
+3) Granular Scaling
+
+4) Mix Technology stack
+
+5) Fault Tolerance 
+
+
+Creating Microservice using Spring Boot 
+=======================================
+To create a microservice using spring boot we need to follow spring boot flow layered architecture.
+
+It is recommanded to take microservice name in lowercase.
+
+Diagram: sb4.3
+
+
+Project Structure 
+-----------------
+customer-service 
+|
+|---src/main/java
+	|
+	|---com.ihub.www (base pkg)
+		|
+		|---CustomerServiceApplication.java
+	|
+	|---com.ihub.www.controller
+		|
+		|---CustomerController.java
+
+	|---com.ihub.www.service
+		|
+		|----CustomerService.java
+
+	|---com.ihub.www.repo
+		|	
+		|---CustomerRepository.java (interface)
+
+	|---com.ihub.www.model 
+		|
+		|---Customer.java
+
+|---src/main/resources
+	|
+	|---application.yml
+
+|---src/test/java
+|
+|---pom.xml
+|
+
+
+								DAY==5
+								=======
+
+
+
+Project Structure 
+-----------------
+customer-service 
+|
+|---src/main/java
+	|
+	|---com.ihub.www (base pkg)
+		|
+		|---CustomerServiceApplication.java
+	|
+	|---com.ihub.www.controller
+		|
+		|---CustomerController.java
+
+	|---com.ihub.www.service
+		|
+		|----CustomerService.java
+
+	|---com.ihub.www.repo
+		|	
+		|---CustomerRepository.java (interface)
+
+	|---com.ihub.www.model 
+		|
+		|---Customer.java
+
+|---src/main/resources
+	|
+	|---application.yml
+
+|---src/test/java
+|
+|---pom.xml
+|
+
+step1:
+------
+	Download and install project lombok.
+	ex:
+		https://projectlombok.org/download
+
+
+step2:
+------
+	Create a spring starter project i.e customer-service.
+	ex:
+		Starters:
+				Spring Web 
+				Spring Data JPA 
+				MySQL Driver 
+				Lombok 
+
+step3:
+-----
+	Create a Customer model inside "com.ihub.www.model" package.
+
+Customer.java
+-------------
+package com.ihub.www.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name="customers")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Customer 
+{
+	@Id
+	private Integer custId;
+	
+	@Column
+	private String custName;
+	
+	@Column
+	private String custAddress;
+}
+
+step4:
+-------
+	Create a CustomerRepository inside "com.ihub.www.repo" package.
+
+CustomerRepository.java
+------------------------
+package com.ihub.www.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.ihub.www.model.Customer;
+
+@Repository
+public interface CustomerRepository extends JpaRepository<Customer, Integer>
+{
+
+}
+
+step5:
+------
+	Create and use schema in mysql database.
+	ex:
+		show databases;
+		drop schema batch51;
+		create schema batch51;
+		use batch51;
+
+step6:
+------
+	Rename application.properties file to application.yml file.
+
+
+step7:
+------
+	Configure server port, application name, database properties and hibernate properties 
+	inside application.yml file.
+
+
+application.yml
+---------------
+server:
+  port: 9191
+
+spring:
+  application:
+    name: CUSTOMER-SERVICE
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver 
+    url: jdbc:mysql://localhost:3306/batch51
+    username: root
+    password: root 
+  jpa:
+    hibernate.ddl-auto: update 
+    generate-ddl: true
+    show-sql: true
+
+step8:
+------
+	Create a CustomerController inside "com.ihub.www.controller" package.
+
+CustomerController.java
+-----------------------
+package com.ihub.www.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ihub.www.model.Customer;
+import com.ihub.www.service.CustomerService;
+
+@RestController
+@RequestMapping("/customer")
+public class CustomerController 
+{
+	@Autowired
+	CustomerService customerService;
+	
+	@PostMapping("/add")
+	public Customer addCustomer(@RequestBody Customer customer)
+	{
+		return customerService.addCustomer(customer);
+	}
+	
+	@GetMapping("/fetch")
+	public List<Customer> getAllCustomers()
+	{
+		return customerService.getAllCustomers();
+	}
+	
+	@GetMapping("/fetch/{custId}")
+	public Customer getCustomer(@PathVariable Integer custId)
+	{
+		return customerService.getCustomer(custId);
+	}
+	
+	@PutMapping("/update")
+	public ResponseEntity<Customer> updateCustomer(@RequestBody Customer customer)
+	{
+		return customerService.updateCustomer(customer);
+	}
+	
+	@DeleteMapping("/delete/{custId}")
+	public ResponseEntity<String> deleteCustomer(@PathVariable Integer custId)
+	{
+		return customerService.deleteCustomer(custId);
+	}
+}
+
+
+step9:
+------
+	Create a CustomerService inside "com.ihub.www.service" package.
+	
+CustomerService.java
+---------------------
+package com.ihub.www.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.ihub.www.model.Customer;
+import com.ihub.www.repo.CustomerRepository;
+
+@Service
+public class CustomerService 
+{
+	@Autowired
+	CustomerRepository customerRepository;
+	
+	public Customer addCustomer(Customer customer)
+	{
+		return customerRepository.save(customer);
+	}
+	
+	public List<Customer> getAllCustomers()
+	{
+		return customerRepository.findAll();
+	}
+	
+	public Customer getCustomer(Integer custId)
+	{
+		return customerRepository.findById(custId).get();
+	}
+	
+	public ResponseEntity<Customer> updateCustomer(Customer customer)
+	{
+		Customer old_cust = customerRepository.findById(customer.getCustId()).get();
+		old_cust.setCustName(customer.getCustName());
+		old_cust.setCustAddress(customer.getCustAddress());
+		customerRepository.save(old_cust);
+		return new ResponseEntity<>(old_cust,HttpStatus.OK);
+	}
+	
+	public ResponseEntity<String> deleteCustomer(Integer custId)
+	{
+		Customer customer = customerRepository.findById(custId).get();
+		customerRepository.delete(customer);
+		return new ResponseEntity<>("Record Deleted",HttpStatus.OK);
+	}
+}
+
+
+
+step10:
+-------
+	Download and install POSTMAN tool.
+	ex:
+		https://www.postman.com/downloads/
+
+step11:
+-------
+	Run spring boot starter project.
+
+step12:
+------
+	Test the application by using postman tool.
+	ex:
+		Http Method		URL
+		------------		-------
+		POST			http://localhost:9191/customer/add
+					Body 
+						Raw (JSON)
+					{	
+						"custId":101,
+    						"cu  stName":"Alan",
+    						"custAddress":"Florida"	
+					}
+
+		GET			http://localhost:9191/customer/fetch
+
+		GET			http://localhost:9191/customer/fetch/101
+
+		PUT			http://localhost:9191/customer/update 
+					Body
+						Raw(json)
+					{	
+						"custId":102,
+    						"custName":"Jessica",
+    						"custAddress":"Chicago"	
+					}
+
+		DELETE			http://localhost:9191/customer/delete/102 
+
+
+								DAY==6
+								=======
+
+
+Q) What is the difference between PUT and PATCH method?
+
+PUT 
+----
+	It is used to update all the fields of existing resource.
+
+PATCH
+-----
+	It is used to update perticular field of existing resource.
+
+CustomerController.java
+-----------------------
+package com.ihub.www.controller;
+
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ihub.www.model.Customer;
+import com.ihub.www.service.CustomerService;
+
+@RestController
+@RequestMapping("/customer")
+public class CustomerController 
+{
+	@Autowired
+	CustomerService customerService;
+	
+	@PostMapping("/add")
+	public Customer addCustomer(@RequestBody Customer customer)
+	{
+		return customerService.addCustomer(customer);
+	}
+	
+	@GetMapping("/fetch")
+	public List<Customer> getAllCustomers()
+	{
+		return customerService.getAllCustomers();
+	}
+	
+	@GetMapping("/fetch/{custId}")
+	public Customer getCustomer(@PathVariable Integer custId)
+	{
+		return customerService.getCustomer(custId);
+	}
+	
+	@PutMapping("/update")
+	public ResponseEntity<Customer> updateCustomer(@RequestBody Customer customer)
+	{
+		return customerService.updateCustomer(customer);
+	}
+	
+	@DeleteMapping("/delete/{custId}")
+	public ResponseEntity<String> deleteCustomer(@PathVariable Integer custId)
+	{
+		return customerService.deleteCustomer(custId);
+	}
+	
+	@PatchMapping("/update/{custId}")
+	public ResponseEntity<Customer> nameUpdate(@PathVariable Integer custId,@RequestBody Map<String,Object> update)
+	{
+		return customerService.nameUpdate(custId,update);
+	}
+}
+
+CustomerService.java
+-------------------
+package com.ihub.www.service;
+
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.ihub.www.model.Customer;
+import com.ihub.www.repo.CustomerRepository;
+
+@Service
+public class CustomerService 
+{
+	@Autowired
+	CustomerRepository customerRepository;
+	
+	public Customer addCustomer(Customer customer)
+	{
+		return customerRepository.save(customer);
+	}
+	
+	public List<Customer> getAllCustomers()
+	{
+		return customerRepository.findAll();
+	}
+	
+	public Customer getCustomer(Integer custId)
+	{
+		return customerRepository.findById(custId).get();
+	}
+	
+	public ResponseEntity<Customer> updateCustomer(Customer customer)
+	{
+		Customer old_cust = customerRepository.findById(customer.getCustId()).get();
+		old_cust.setCustName(customer.getCustName());
+		old_cust.setCustAddress(customer.getCustAddress());
+		customerRepository.save(old_cust);
+		return new ResponseEntity<>(old_cust,HttpStatus.OK);
+	}
+	
+	public ResponseEntity<String> deleteCustomer(Integer custId)
+	{
+		Customer customer = customerRepository.findById(custId).get();
+		customerRepository.delete(customer);
+		return new ResponseEntity<>("Record Deleted",HttpStatus.OK);
+	}
+	
+	public ResponseEntity<Customer> nameUpdate(Integer custId, Map<String,Object> update)
+	{
+		Customer customer = customerRepository.findById(custId).get();
+		if(customer==null)
+		{
+			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+		}
+		else
+		{
+			update.forEach((key,value)->{
+				switch(key)
+				{
+					case "custId" : customer.setCustId((Integer)value); break;
+					case "custName" : customer.setCustName((String)value);break;
+					case "custAddress" : customer.setCustAddress((String)value);break;
+				}
+			});
+			
+			customerRepository.save(customer);
+			return new ResponseEntity<>(customer,HttpStatus.OK);
+		}
+	}
+}
+
+Request url
+------------
+	Method		URL
+	-----		-----
+	PATCH		http://localhost:9191/customer/update/101
+			Body 
+				Raw(JSON)
+			{	
+    				"custName":"Alina"	
+			}
+
+Exception Handling in Spring Boot 
+=================================
+If we give bad request to the application then our controller will throw one exception.
+ex:
+	http://localhost:9191/customer/fetch/102 
+
+	{
+    		"timestamp": "2025-10-28T07:24:16.662+00:00",
+    		"status": 500,
+    		"error": "Internal Server Error",
+    		"path": "/customer/fetch/102"
+	}
+
+	Here 102 record is not present. Hence we will get exception.				
+Handling the exceptions in API and providing proper solution is always good for enterprise applications.
+
+We have two annotations to handle the exceptions in spring boot.
+
+1) @ControllerAdvice 
+--------------------
+	It is a class level annotation.
+	It is used to handle the exception globally.
+
+2) @ExceptionHandler 
+-------------------
+	It is a method level annotation.
+	It is used to handle perticular exception.
+
+Project Structure 
+-----------------
+customer-service 
+|
+|---src/main/java
+	|
+	|---com.ihub.www (base pkg)
+		|
+		|---CustomerServiceApplication.java
+	|
+	|---com.ihub.www.controller
+		|
+		|---CustomerController.java
+
+	|---com.ihub.www.service
+		|
+		|----CustomerService.java
+
+	|---com.ihub.www.repo
+		|	
+		|---CustomerRepository.java (interface)
+
+	|---com.ihub.www.model 
+		|
+		|---Customer.java
+	|
+	|---com.ihub.www.exception 
+		|
+		|---ErrorDetails.java
+		|---ResourceNotFoundException.java
+		|---GlobalExceptionHandler.java
+
+|---src/main/resources
+	|
+	|---application.yml
+
+|---src/test/java
+|
+|---pom.xml
+
+step1:
+------
+	Create a "com.ihub.www.exception" package.
+
+step2:
+-----
+	Create a "ErrorDetails.java" file inside "com.ihub.www.exception" package.
+
+ErrorDetails.java
+-----------------
+package com.ihub.www.exception;
+
+import java.util.Date;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class ErrorDetails 
+{
+	private Date timestamp;
+	private String message;
+	private String description;
+}
+
+
+
+step3:
+------
+	Create a "ResourceNotFoundException.java" file inside "com.ihub.www.exception" package.
+
+ResourceNotFoundException.java
+----------------------------
+package com.ihub.www.exception;
+
+public class ResourceNotFoundException extends RuntimeException 
+{
+	private static final long serialVersionUID = 1L;
+
+	public ResourceNotFoundException(String message)
+	{
+		super(message);
+	}
+}
+
+
+step4:
+-----
+	Create a "GlobalExceptionHandler.java" file inside "com.ihub.www.exception" package.
+
+GlobalExceptionHandler.java
+------------------------
+package com.ihub.www.exception;
+
+import java.util.Date;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.context.request.WebRequest;
+
+@ControllerAdvice
+public class GlobalExceptionHandler 
+{
+	@ExceptionHandler(ResourceNotFoundException.class)
+	public ResponseEntity<?> handleResourceNotFoundException(ResourceNotFoundException exception, WebRequest request)
+	{
+		ErrorDetails errorDetails = new ErrorDetails(new Date(),exception.getMessage(),request.getDescription(false));
+		return new ResponseEntity<>(errorDetails,HttpStatus.BAD_REQUEST);
+	}
+}
+
+
+step5:
+------	
+	Goto CustomerService.java file and handle the exceptions.
+
+CustomerService.java
+---------------------
+package com.ihub.www.service;
+
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+
+import com.ihub.www.exception.ResourceNotFoundException;
+import com.ihub.www.model.Customer;
+import com.ihub.www.repo.CustomerRepository;
+
+@Service
+public class CustomerService 
+{
+	@Autowired
+	CustomerRepository customerRepository;
+	
+	public Customer addCustomer(Customer customer)
+	{
+		return customerRepository.save(customer);
+	}
+	
+	public List<Customer> getAllCustomers()
+	{
+		return customerRepository.findAll();
+	}
+	
+	public Customer getCustomer(Integer custId)
+	{
+		return customerRepository.findById(custId).orElseThrow(()-> new ResourceNotFoundException("Id Not Found"));
+	}
+	
+	public ResponseEntity<Customer> updateCustomer(Customer customer)
+	{
+		Customer old_cust = customerRepository.findById(customer.getCustId()).orElseThrow(()-> new ResourceNotFoundException("Id Not Found"));
+		old_cust.setCustName(customer.getCustName());
+		old_cust.setCustAddress(customer.getCustAddress());
+		customerRepository.save(old_cust);
+		return new ResponseEntity<>(old_cust,HttpStatus.OK);
+	}
+	
+	public ResponseEntity<String> deleteCustomer(Integer custId)
+	{
+		Customer customer = customerRepository.findById(custId).orElseThrow(()-> new ResourceNotFoundException("Id Not Found"));
+		customerRepository.delete(customer);
+		return new ResponseEntity<>("Record Deleted",HttpStatus.OK);
+	}
+	
+	public ResponseEntity<Customer> nameUpdate(Integer custId, Map<String,Object> update)
+	{
+		Customer customer = customerRepository.findById(custId).orElseThrow(()-> new ResourceNotFoundException("Id Not Found"));
+		if(customer==null)
+		{
+			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+		}
+		else
+		{
+			update.forEach((key,value)->{
+				switch(key)
+				{
+					case "custId" : customer.setCustId((Integer)value); break;
+					case "custName" : customer.setCustName((String)value);break;
+					case "custAddress" : customer.setCustAddress((String)value);break;
+				}
+			});
+			
+			customerRepository.save(customer);
+			return new ResponseEntity<>(customer,HttpStatus.OK);
+		}
+	}
+}
+
+
+
+step6:
+------
+	Run spring boot starter project.
+
+step7:
+------
+	Test the application by using below request url.
+	ex:
+		HTTP Method 		URL
+		------------		--------
+		GET			http://localhost:9191/customer/fetch/102
+
+		{
+    			"timestamp": "2025-10-28T07:54:26.302+00:00",
+    			"message": "Id Not Found",
+    			"description": "uri=/customer/fetch/102"
+		}
+
+
+								DAY=7
+								=====
+
+
+Custom Queries in Spring Boot 
+=============================
+@Query annotation of spring data jpa is used to declare custom queries in JPQL (Java Persistence Query Language) and Native SQL.
+
+@Param annotation of spring data jpa is used to bind method parameters with query parameters.
+
+Diagram : sb7.1
+
+Project structure 
+-----------------
+item-service 
+|
+|---src/main/java
+|	|
+	|---com.ihub.www
+		|
+		|---ItemServiceApplication.java
+	|
+	|---com.ihub.www.controller
+		|
+		|---ItemController.java
+
+	|---com.ihub.www.service
+		|		
+		|---ItemService.java
+
+	|---com.ihub.www.repo
+		|
+		|---ItemRepository.java (interface)
+
+	|---com.ihub.www.model 
+		|
+		|---Item.java 
+	
+|---src/main/resources		
+	|
+	|---application.properties 
+|
+|---src/test/java
+|
+|---pom.xml 
+
+step1:
+------
+	Create a spring starter project i.e item-service.
+	ex:
+		starters : 
+				Spring Web 
+				Spring Data JPA 
+				MySQL Driver 
+				Lombok 
+
+step2:
+------
+	Create and use schema in mysql database.
+	ex:
+		MySQL> drop schema batch51;
+		MySQL> create schema batch51;
+		MySQL> use batch51;
+		
+
+step3:
+------
+	Create a Item table with records.
+	ex:
+	create table item(item_id int(3),item_name varchar(10),item_price int(6));
+	insert into item values(101,'OPPO',10000);
+	insert into item values(102,'LAVA',20000);
+	insert into item values(103,'VIVO',30000);
+	commit;
+	select * from item;
+
+step4:
+------	
+	Create a Item model inside "com.ihub.www.model" package.
+
+Item.java
+---------
+package com.ihub.www.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class Item 
+{
+	@Id
+	private Integer itemId;
+	
+	@Column
+	private String itemName;
+	
+	@Column
+	private Double itemPrice;
+}
+
+step5:
+-----
+	Create a ItemRepository inside "com.ihub.www.repo" package.
+
+ItemRepository.java
+-------------------
+package com.ihub.www.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import com.ihub.www.model.Item;
+
+@Repository
+public interface ItemRepository extends JpaRepository<Item, Integer>
+{
+	public Item findByItemName(String itemName);
+	
+	
+	@Query(value="select * from item where item_name = :itemName", nativeQuery =  true)
+	public Item findItemByName(@Param("itemName") String itemName);
+	
+	@Query("select i from Item i where i.itemPrice = :itemPrice")
+	public Item findItemByPrice(@Param("itemPrice") Double price);
+}
+
+
+	
+step6:
+-----
+	Rename application.properties file to application.yml file.
+
+step7:
+------
+	Configure server port, application name, mysql properties and hibernate 
+	properties inside application.yml file.
+
+application.yml 
+---------------
+server:
+  port: 8181
+
+spring:
+  application:
+    name: ITEM-SERVICE
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver 
+    url: jdbc:mysql://localhost:3306/batch51
+    username: root
+    password: root 
+  jpa:
+   hibernate.ddl-auto: update 
+   generate-ddl: true 
+   show-sql: true 
+
+step8:
+------
+	Create a ItemController inside "com.ihub.www.controller" package.
+
+ItemController.java
+------------------
+package com.ihub.www.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ihub.www.model.Item;
+import com.ihub.www.service.ItemService;
+
+@RestController
+@RequestMapping("/item")
+public class ItemController 
+{
+
+	@Autowired
+	ItemService itemService;
+	
+	@GetMapping("/first/{itemId}")
+	public Item getItem1(@PathVariable Integer itemId)
+	{
+		return itemService.getItem1(itemId);
+	}
+	
+	@GetMapping("/second/{itemName}")
+	public Item getItem2(@PathVariable String itemName)
+	{
+		return itemService.getItem2(itemName);
+	}
+	
+	@GetMapping("/third/{itemName}")
+	public Item getItem3(@PathVariable String itemName)
+	{
+		return itemService.getItem3(itemName);
+	}
+	
+	@GetMapping("/fourth/{itemPrice}")
+	public Item getItem4(@PathVariable Double itemPrice)
+	{
+		return itemService.getItem4(itemPrice);
+	}
+	
+}
+
+
+
+step9:
+------
+	Create a ItemService inside "com.ihub.www.service" package.
+
+ItemService.java
+-----------------
+package com.ihub.www.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.ihub.www.model.Item;
+import com.ihub.www.repo.ItemRepository;
+
+@Service
+public class ItemService 
+{
+	@Autowired
+	ItemRepository itemRepository;
+	
+	public Item getItem1(Integer itemId)
+	{
+		return itemRepository.findById(itemId).get();
+	}
+	
+	public Item getItem2(String itemName)
+	{
+		return itemRepository.findByItemName(itemName);
+	}
+	
+	public Item getItem3(String itemName)
+	{
+		return itemRepository.findItemByName(itemName);
+	}
+	
+	public Item getItem4(Double itemPrice)
+	{
+		return itemRepository.findItemByPrice(itemPrice);
+	}
+}
+
+
+
+step10:
+------
+	Run spring boot starter project.
+step11:
+------
+	Test the application using postman tool.
+	ex:
+		HTTP Method		URL 
+		-------------		------
+		GET 			http://localhost:8181/item/first/101
+
+		GET			http://localhost:8181/item/second/OPPO
+
+		GET			http://localhost:8181/item/third/LAVA
+
+
+
+
+									DAY=8
+									======
+
+
+Eureka Server 
+=============
+Eureka server is a service registry that plays central role in automatic detection of machines or services on network.
+
+In short, eureka server is also known Discovery Server.
+
+Eureka server is used to register client service applications (Microservices).
+
+The default port number for eureka server is 8761.
+
+Diagram: sb8.1
+
+step1:
+------
+	Create a spring boot starter project i.e service-registry.
+	ex:
+		starter:
+				Spring Web 
+				Eureka Server 
+
+step2:
+------
+	Add @EnableEurekaServer annotation on spring boot application main class.
+
+ServiceRegistryApplication.java
+-------------------------------
+package com.ihub.www;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.netflix.eureka.server.EnableEurekaServer;
+
+@SpringBootApplication
+@EnableEurekaServer
+public class ServiceRegistryApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(ServiceRegistryApplication.class, args);
+	}
+
+}
+
+step3:
+------
+	Configure following properties inside application.yml file.
+
+application.yml 
+---------------
+
+server:
+  port: 8761
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+	
+step4:
+-----
+	Run spring boot starter project.
+
+step5:
+-----
+	Test the application by using below request url.
+	ex:
+		http://localhost:8761
+step6:
+----
+	Keep ready "customer-service"  existing project.
+
+step7:
+------
+	Add the Eureka client dependency to "customer-service" project.
+	ex:
+		Right click to project --> spring --> Add starters--> select Eureka Discovery
+ 		client --> Next --> select pom.xml file --> Finish.
+step8:
+------
+	Add following properties to register customer-service in eureka server. 	
+
+application.yml
+---------------
+server:
+  port: 9191
+
+spring:
+  application:
+    name: CUSTOMER-SERVICE
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/batch46
+    username: root 
+    password: root 
+
+  jpa:
+    hibernate.ddl-auto: update 
+    generate-ddl: true 
+    show-sql: true  
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone : http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+
+step9:
+-----
+	Run customer-service project.
+
+step10:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:8761	
+
+		
+Spring Cloud API Gateway
+==========================
+Spring Cloud Gateway aims to provide a simple, effective way to 
+route to API's and provide cross cutting concerns to them such as 
+security,monitoring/metrics , authentication, autherization ,adaptor and etc.
+
+
+Diagram: sb8.2
+
+
+step1:
+-------
+	Create a "cloud-apigateway" project in STS.
+	starters:
+		eureka Discovery client
+		Spring boot Actuator
+		spring reactive web
+
+step2:
+--------
+	Add spring cloud dependency in pom.xml file.
+	ex:
+		
+	<dependency>
+    		<groupId>org.springframework.cloud</groupId>
+    		<artifactId>spring-cloud-starter-gateway</artifactId>
+    	</dependency>
+
+
+step3:
+-------
+
+	Register port number, set application name,and configure 
+	all microservices for routing in application.yml file.
+
+application.yml
+-------------------
+server:
+  port: 7171
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+  
+spring:
+  application:
+    name: API-GATEWAY   
+  cloud:
+    gateway:
+      routes:
+        - id: CUSTOMER-SERVICE
+          uri: lb://CUSTOMER-SERVICE
+          predicates: 
+            - Path=/customer/**
+
+
+step4:
+--------
+	Now Run the following applications sequentially.
+	"service-registry"
+	"customer-service"
+	"cloud-apigateway".
+
+
+step5:
+-------
+	Test the applications by using below urls.
+	ex:
+		http://localhost:9191/customer/fetch --> Request to customer 
+		http://localhost:7171/customer/fetch --> Request to API gateway
+
+
+
+										DAY==9
+										=======
+
+Spring Cloud Hystrix 
+=====================
+Spring cloud hystrix is a fault tolerance library provided by Netflix.
+
+Using spring cloud hystrix we can prevent deligation of failure from one microservice to another.
+
+Hystrix follows Circuit Breaker design pattern.
+
+Circuit breaker design pattern is used to check availability services like web service call, database connection and etc.
+
+Diagram: sb9.1
+
+
+notification-service
+========================
+
+step1:
+------
+	create a "notification-service" project in STS.
+	Starter:
+			Spring Web.
+
+step2:
+------
+	Add the following code in main sprping boot application.
+
+
+NotificationServiceApplication.java
+--------------------------------------	
+package com.ihub.www;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@SpringBootApplication
+@RestController
+@RequestMapping("/notification")
+public class NotificationServiceApplication {
+
+	@GetMapping("/send")
+	public String sendEmail()
+	{
+		return "Email sending method is called from notification-service";
+	}
+	public static void main(String[] args) {
+		SpringApplication.run(NotificationServiceApplication.class, args);
+	}
+
+}
+
+step3:
+------
+	convert application.properties file to application.yml file.
+
+
+step4:
+------
+	configure server port number in application.yml file.
+
+application.yml
+------------------
+server:
+  port: 7171
+
+
+step5:
+-------
+	Run "notification-service" project as spring boot application.
+
+
+step6:
+-----
+	Test the application with below request url.
+	ex:
+		http://localhost:7171/notification/send
+
+
+
+paytm-service
+========================
+
+step1:
+------
+	create a "paytm-service" project in STS.
+	Starter:
+			Spring Web.
+
+step2:
+------
+	Add the following code in main sprping boot application.
+
+
+PaytmServiceApplication.java
+--------------------------------------	
+package com.ihub.www;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@SpringBootApplication
+@RestController
+@RequestMapping("/paytm")
+public class PaytmServiceApplication {
+
+	@GetMapping("/pay")
+	public String paymentProcess()
+	{
+		return "Payment Pocess method called in paytm-service";
+	}
+	
+	
+	public static void main(String[] args) {
+		SpringApplication.run(PaytmServiceApplication.class, args);
+	}
+
+}
+
+
+step3:
+------
+	convert application.properties file to application.yml file.
+
+
+step4:
+------
+	configure server port number in application.yml file.
+
+application.yml
+------------------
+server:
+  port: 8181
+
+
+step5:
+-------
+	Run "paytm-service" project as spring boot application.
+
+
+step6:
+-----
+	Test the application with below request url.
+	ex:
+		http://localhost:8181/paytm/pay
+
+
+bookmyshow-service
+=====================
+
+step1:
+-----
+	create a "bookmyshow-service" project in STS.
+	Starter:	
+			Spring Web
+
+step2:
+-----
+	Add Spring Cloud Hystrix dependency in pom.xml file.
+
+	ex:
+	<dependency>
+	<groupId>org.springframework.cloud</groupId>
+	<artifactId>spring-cloud-starter-netflix-hystrix</artifactId>
+	<version>2.2.10.RELEASE</version>
+	</dependency>
+
+
+step3:
+------
+	Change <parent> tag inside pom.xml file for hystrix compatability.
+	ex:
+	<parent>
+    		<groupId>org.springframework.boot</groupId>
+    		<artifactId>spring-boot-starter-parent</artifactId>
+    		<version>2.3.3.RELEASE</version>
+    		<relativePath /> <!-- lookup parent from repository -->
+	</parent>
+
+step4:
+-----
+	Add the following code in main spring boot application.
+
+
+BookmyshowServiceApplication
+-----------------------------
+
+package com.ihub.www;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.netflix.hystrix.EnableHystrix;
+import org.springframework.context.annotation.Bean;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestTemplate;
+
+import com.netflix.hystrix.contrib.javanica.annotation.HystrixCommand;
+
+@SpringBootApplication
+@RestController
+@EnableHystrix
+public class BookmyshowServiceApplication {
+
+	@Autowired
+	RestTemplate restTemplate;
+	
+	@HystrixCommand(groupKey = "ihub" , commandKey = "ihub" ,fallbackMethod = "bookMyShowFallBack")
+	@GetMapping("/book")
+	public String bookShow()
+	{
+		String paytmServiceResponse=restTemplate.getForObject("http://localhost:8181/paytm/pay", String.class);
+		String notificationServiceResponse=restTemplate.getForObject("http://localhost:7171/notification/send",String.class);
+	
+		return paytmServiceResponse+"\n"+notificationServiceResponse;
+	}
+	
+	
+	public static void main(String[] args) {
+		SpringApplication.run(BookmyshowServiceApplication.class, args);
+		
+	}
+	
+	public String  bookMyShowFallBack()
+	{
+		return "service gateway failed";
+	}
+	
+	@Bean
+	public  RestTemplate    getRestTemplate() {
+	
+		return new RestTemplate();	
+		
+	}
+
+}
+
+
+step5:
+--------
+	convert application.properties file to application.yml file.
+
+
+step6:
+------
+	configure server port number inside application.yml file.
+
+application.yml
+---------------
+server:
+  port: 9191
+	
+
+step7:
+--------
+	Add spring core dependency inside pom.xml file.
+
+	ex:
+		<dependency>
+    			<groupId>org.springframework</groupId>
+    			<artifactId>spring-core</artifactId>
+    			<version>5.3.17</version>
+		</dependency>
+
+step8:
+-------
+	Run the "bookmyshow-service" application as spring boot application.	
+
+
+step9:
+-------
+	Test the application by using below request url.
+	ex:
+		http://localhost:9191/book
+
+
+step10:
+------
+	Now stop any micro service i.e notification-service or paytm-service.
+
+step11:
+--------
+	Test the "bookmyshow-service" application by using below url.
+	ex:
+		http://localhost:9191/book
+
+Note:
+----
+	Here fallback method will execute with the help of Hystrix.
+
+
+									DAY=10
+									=======
+Spring Security +
+===============
+Spring security is a framework which deals with various security features to build a secure java enterprise application.
+
+It is a sub-project of spring framework which is developed in 2003, by Ben Alex.
+
+Later in 2004, it was released  under the licence of Apache with name spring 2.0.0.
+
+This framework targets two major areas application i.e authentication and autherization.
+
+
+Example1:
+---------
+Project Structure
+-----------------
+security1
+|
+|---src/main/java
+	|
+	|---com.ihub.www
+		|
+		|---Security1Application.java
+	|
+	|---com.ihub.www.controller
+		|
+		|---HomeController.java
+		
+|---src/main/resources
+	|
+	|---application.properties 
+|
+|---src/test/java
+|
+|---pom.xml 
+ 
+step1:
+-----
+	Create a spring starter project i.e security1.
+	ex:
+		Starters:
+				Spring Web 
+				Spring Security 
+
+step2:
+------
+	Create a "com.ihub.www.controller" package inside "src/main/java".
+
+step3:
+------
+	Create a "HomeController" inside "com.ihub.www.controller" pkg.
+
+HomeController.java
+-------------------
+package com.ihub.www.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HomeController 
+{
+	@GetMapping("/msg")
+	public String  home()
+	{
+		return "I Love Spring Security";
+	}
+}
+
+step4:
+-----
+	Configure application name, server port, username and password 
+	inside application.properties.
+
+application.properties 
+------------------
+spring.application.name=security1
+server.port=9191
+spring.security.user.name=raja
+spring.security.user.password=rani
+	
+step5:
+------
+	Run spring boot starter project.
+	
+step6:
+-----
+	Test the application by using below request url.
+	ex:
+		http://localhost:9191/msg 
+
+
+Example2:
+---------
+security2
+|
+|---src/main/java
+	|
+	|---com.ihub.www
+		|
+		|---Security2Application.java
+
+	|---com.ihub.www.controller
+		|
+		|---DemoController.java
+	|
+	|---com.ihub.www.config
+		|
+		|---SecurityConfig.java	
+	
+|---src/main/resources
+	|
+	|---application.properties 
+|
+|---src/test/java
+|
+|---pom.xml 
+
+step1:
+-----
+	Create a spring starter project i.e security2.
+	ex:
+		spring starters:
+					Spring Web
+					Spring security 
+
+step2:
+------
+	Create a "com.ihub.www.controller" package inside "src/main/java" folder.
+
+step3:
+-----
+	Create a DemoController.java file inside "com.ihub.www.controller" package.
+
+DemoController.java
+-----------------
+package com.ihub.www.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class DemoController 
+{
+	@GetMapping("/public")
+	public String publicHandler()
+	{
+		return "This is Public Endpoint";
+	}
+	
+	@GetMapping("/user")
+	public String userHandler()
+	{
+		return "Hey! Welcome User";
+	}
+	
+	@GetMapping("/admin")
+	public String adminHandler()
+	{
+		return "Hey! Welcome Admin";
+	}
+}
+
+step4:
+------
+	Create a "com.ihub.www.config" package inside "src/main/java".
+
+step5:
+-----
+	Create a SecurityConfig.java file inside "com.ihub.www.config" package.
+
+SecurityConfig.java
+------------------
+package com.ihub.www.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+public class SecurityConfig
+{
+	@Bean
+	public UserDetailsService userDetailsService(PasswordEncoder encoder)
+	{
+		var UserDetailsManager = new InMemoryUserDetailsManager(); 
+		
+		var user = User.builder()
+				.username("user")
+				.password(encoder.encode("user123"))
+				.roles("USER")
+				.build();
+		
+		var admin = User.builder()
+				.username("admin")
+				.password(encoder.encode("admin123"))
+				.roles("ADMIN")
+				.build();
+		
+		UserDetailsManager.createUser(user);
+		UserDetailsManager.createUser(admin);
+		
+		
+		return UserDetailsManager;
+	}
+	
+	@Bean
+	public PasswordEncoder passwordEncoder()
+	{
+		return new BCryptPasswordEncoder();
+	}
+	
+	//defining security feature 
+	 @Bean
+	 public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception 
+	 {
+	        return http
+	                .csrf(csrf -> csrf.disable()) // Disable CSRF for simplicity
+	                .authorizeHttpRequests(auth -> auth
+	                        .requestMatchers("/public").permitAll()
+	                        .requestMatchers("/admin").hasRole("ADMIN")
+	                        .requestMatchers("/user").hasRole("USER")
+	                        .anyRequest().authenticated()
+	                )
+	                .httpBasic(Customizer.withDefaults()) // Enable basic authentication
+	                .build();
+	    }
+
+	
+}
+
+
+step6:
+-----
+	Configure application name and server port inside "application.properties" file.
+
+application.properties 
+-----------------------
+spring.application.name=security2
+server.port=9191
+
+
+step7:
+-----
+	Run spring boot starter project.
+
+step8:
+------
+	Test the application using postman tool.
+	ex:
+		HTTP MEthod		URL
+		----------		------
+		GET			http://localhost:9191/public 
+		
+
+		GET			http://localhost:9191/user 
+
+					Enter username : user 
+					Enter password : user123
+
+
+		GET			http://localhost:9191/admin
+
+					Enter username : admin 
+					Enter password : admin123
+
+
+
+									DAY=11
+									=======
+
+Spring Boot Thymeleaf 
+======================
+Thymeleaf is a Java template engine for rendering HTML (or XML) pages. It allows you to create web pages that can display dynamic data coming from your backend.It’s often used as a view layer in Spring MVC applications.
+
+Example1
+--------
+
+Project Structure 
+------------------
+thymeleaf1
+|
+|---src/main/java
+	|
+	|---com.ihub.www
+		|		
+		|--Thymeleaf1Application.java
+	|
+	|---com.ihub.www.controller
+		|
+		|---UserController.java
+|
+|---src/main/resources
+	|
+	|---application.properties 
+	|---static
+		|
+		|------css
+			|
+			|---mystyles.css
+	|---templates
+		|
+		|------index.html 
+|
+|---src/test/java
+|
+|---pom.xml 
+
+step1:
+------
+	Create a spring starter project i.e thymeleaf1.
+	ex:
+		starters:
+				Spring Web 
+				thymeleaf
+
+step2:
+------
+	Create a "com.ihub.www.controller" package inside "src/main/java" folder.
+
+step3:
+------
+	Create a UserController.java file inside "com.ihub.www.controller" pkg.
+
+UserController.java
+---------------------
+package com.ihub.www.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class UserController 
+{
+	@GetMapping("/index")
+	public String home()
+	{
+		return "index";
+	}
+}
+
+step4:
+------
+	Create a css folder inside "static" folder.
+
+step5:
+-----
+	Create a mystyles.css file inside "static/css" folder.
+
+mystyles.css
+------------
+h1
+{
+	text-align: center;
+	color: blue;	
+}
+p
+{
+	font-size: 40px;
+	background-color: aqua;	
+}
+
+step6:
+------
+	Create a index.html file inside "templates" folder.
+
+index.html
+----------
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">	
+	<head>
+			<title>MyPage!</title>
+			
+			<!-- add external css -->
+			<link rel="stylesheet" href="css/mystyles.css">
+	</head>
+	<body>
+			<h1> Welcome to ThymeLeaf </h1>
+			<p> Our First Application </p>
+	</body>
+</html>
+
+step7:
+------
+	Configure application name and server port inside application.properties file.
+
+application.properties 
+---------------------
+spring.application.name=thymeleaf1
+server.port=9191
+
+
+step8:
+-----
+	Run spring boot starter project.
+
+step9:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:9191/index
+
+
+
+Variable Expression 
+====================
+
+Project Structure 
+------------------
+thymeleaf2
+|
+|---src/main/java
+	|
+	|---com.ihub.www
+		|		
+		|--Thymeleaf2Application.java
+	|
+	|---com.ihub.www.controller
+		|
+		|---UserController.java
+	|
+	|---com.ihub.www.model
+		|	
+		|---User.java
+|
+|---src/main/resources
+	|
+	|---application.properties 
+	|---static
+	|---templates
+		|
+		|------index.html 
+|
+|---src/test/java
+|
+|---pom.xml 
+
+step1:
+------
+	Create a spring boot starter project i.e thymeleaf2.
+	ex:
+		starter:
+				Spring Web 
+				Thymeleaf  
+
+step2:
+------
+	Create a "com.ihub.www.model" package inside "src/main/java" folder.
+
+step3:
+-----
+	Create a User.java file inside "com.ihub.www.model" package.
+
+User.java
+--------
+package com.ihub.www.model;
+
+public class User 
+{
+	private int id;
+	private String email;
+	private String role;
+	
+	public User(int id, String email, String role) {
+		super();
+		this.id = id;
+		this.email = email;
+		this.role = role;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getRole() {
+		return role;
+	}
+
+	public void setRole(String role) {
+		this.role = role;
+	}
+}
+
+
+step4:
+------
+	Create a "com.ihub.www.controller" package inside "src/main/java" folder.
+
+step5:
+------
+	Create a UserController.java file inside "com.ihub.www.controller" package.
+
+UserController.java
+-------------------
+package com.ihub.www.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import com.ihub.www.model.User;
+
+@Controller
+public class UserController 
+{
+	@GetMapping("/index")
+	public String home(Model model)
+	{
+		User u = new User(101,"raja@gmail.com","admin");
+		model.addAttribute("user",u);
+		return "index";
+	}
+}
+
+
+step6:
+-----	
+	Create a index.html file inside "templates" folder.
+
+index.html 
+----------
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			User Details : <br>
+			<p th:text="${user.id}"></p>
+			<p th:text="${user.email}"></p>
+			<p th:text="${user.role}"></p>
+	</body>
+</html>
+
+step7:
+-----
+	Configure application name and server port inside application.properties file.
+
+application.properties 
+-------------------
+spring.application.name=thymeleaf2
+server.port=9191
+
+
+step8:
+------
+	Run spring boot starter project.
+
+step9:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:9191/index
+
+
+
+
+selection Expression 
+====================
+
+Project Structure 
+------------------
+thymeleaf2
+|
+|---src/main/java
+	|
+	|---com.ihub.www
+		|		
+		|--Thymeleaf2Application.java
+	|
+	|---com.ihub.www.controller
+		|
+		|---UserController.java
+	|
+	|---com.ihub.www.model
+		|	
+		|---User.java
+|
+|---src/main/resources
+	|
+	|---application.properties 
+	|---static
+	|---templates
+		|
+		|------index.html 
+|
+|---src/test/java
+|
+|---pom.xml 
+
+step1:
+------
+	Create a spring boot starter project i.e thymeleaf2.
+	ex:
+		starter:
+				Spring Web 
+				Thymeleaf  
+
+step2:
+------
+	Create a "com.ihub.www.model" package inside "src/main/java" folder.
+
+step3:
+-----
+	Create a User.java file inside "com.ihub.www.model" package.
+
+User.java
+--------
+package com.ihub.www.model;
+
+public class User 
+{
+	private int id;
+	private String email;
+	private String role;
+	
+	public User(int id, String email, String role) {
+		super();
+		this.id = id;
+		this.email = email;
+		this.role = role;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getRole() {
+		return role;
+	}
+
+	public void setRole(String role) {
+		this.role = role;
+	}
+}
+
+
+step4:
+------
+	Create a "com.ihub.www.controller" package inside "src/main/java" folder.
+
+step5:
+------
+	Create a UserController.java file inside "com.ihub.www.controller" package.
+
+UserController.java
+-------------------
+package com.ihub.www.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import com.ihub.www.model.User;
+
+@Controller
+public class UserController 
+{
+	@GetMapping("/index")
+	public String home(Model model)
+	{
+		User u = new User(101,"raja@gmail.com","admin");
+		model.addAttribute("user",u);
+		return "index";
+	}
+}
+
+
+step6:
+-----	
+	Create a index.html file inside "templates" folder.
+
+index.html 
+----------
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			User Details : <br>
+			<div th:object="${user}">
+				<p th:text="*{id}"></p>
+				<p th:text="*{email}"></p>
+				<p th:text="*{role}"></p>
+			</div>
+	</body>
+</html>
+
+step7:
+-----
+	Configure application name and server port inside application.properties file.
+
+application.properties 
+-------------------
+spring.application.name=thymeleaf2
+server.port=9191
+
+
+step8:
+------
+	Run spring boot starter project.
+
+step9:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:9191/index
+
+
+Message expression 
+==================
+
+Project Structure 
+------------------
+thymeleaf3
+|
+|---src/main/java
+	|
+	|---com.ihub.www
+		|		
+		|--Thymeleaf3Application.java
+	|
+	|---com.ihub.www.controller
+		|
+		|---UserController.java
+|
+|---src/main/resources
+	|
+	|---messages.properties 
+	|---application.properties 
+	|---static
+	|---templates
+		|
+		|------index.html 
+|
+|---src/test/java
+|
+|---pom.xml 
+
+step1:
+------
+	Create a spring boot starter project i.e thymeleaf3.
+	ex:
+		starter:
+				Spring Web 
+				Thymeleaf 
+
+step2:
+------
+	Create a com.ihub.www.controller package inside "src/main/java".
+
+step3:
+-----
+	Create a UserController.java file inside "com.ihub.www.controller" package.
+
+UserController.java
+-------------------
+package com.ihub.www.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class UserController 
+{
+	@GetMapping("/index")
+	public String home()
+	{
+		return "index";
+	}
+}
+
+
+step4:
+------
+	create a messages.properties file inside "src/main/resources" folder.
+
+messages.properties 
+--------------------
+application.name=thymeleaf3
+greetings=Hi,This is thymeleaf
+
+step5:
+------
+	Configure server port and application name inside application.properties file.
+
+application.properties 
+---------------------
+spring.application.name=thymeleaf3
+server.port=9191
+
+
+step6:
+------
+	Create a index.html file inside "templates" folder.
+
+index.html
+----------
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h1 th:text="#{application.name}"></h1>
+			<h1 th:text="#{greetings}"></h1>
+	</body>
+</html>
+
+step7:
+-----
+	Run spring boot starter project.
+
+step8:
+------
+	Test the application by using below request url
+	ex:
+		http://localhost:9191/index
+
+
+								DAY=12
+								=======
+
+API 
+====
+API stands for Application Programming Interface.
+
+API is a mechanism that enables two software components to communication with each other using set of rules and protocols.
+
+API acts like a interface between two software applications to exchange the data.
+
+Diagram: sb12.1
+
+
+We have four types of API's.
+
+1) public API 
+------------
+	It is open and available for use by any outside developers.
+	ex:
+		https://api.restful-api.dev/objects
+
+2) private API 
+----------------
+	It is also known as internal API.
+	It is available for use in enterprise to connect the system.
+
+3) partner API 
+-------------
+	It is available to specifically selected and authorized outside developers.
+
+4) Composite API 
+----------------
+	It is generally combination of two or more then two API's.
+
+
+
+Spring Boot API Validation 
+==========================
+API validation is a process of ensuring that the data recieved by the API is valid before it is processed. It helps in maintaining data integrity, prevent errors and improve overall reliability of the application.
+
+To perform API validation in spring boot we need to use DTO's.
+
+DTO stands for Data Transfer Object.
+
+DTO is essential in java applications to transfer the data between multiple layers and services.
+
+DTO encapsulate the data, reduces number of methods calls , improve performance and decoupling the layers.
+
+DTO is usedful in multi-layered architecture, microservices and when we are interacting with external API's.
+
+DTO makes our application maintainable, scalable and efficient.
+
+Project Structure 
+-----------------
+api-validation 
+|
+|---src/main/java
+	|
+	|---com.ihub.www
+		|
+		|---ApiValidationApplication.java
+	|
+	|---com.ihub.www.model 		
+		|
+		|---User.java
+ 
+	|---com.ihub.www.dto 
+		|
+		|---UserRequest.java
+
+	|---com.ihub.www.repo
+		|
+		|---UserRepository.java (interface)
+
+	|---com.ihub.www.service
+		|
+		|---UserService.java
+
+	|---com.ihub.www.controller
+		|
+		|---UserController.java
+
+	|---com.ihub.www.advice
+		|
+		|---ApplicationExceptionHandler.java
+|
+|---src/main/resources
+	|
+	|---application.yml 
+|
+|---src/test/java
+|
+|---pom.xml 
+
+step1:
+------
+	Create a spring starter project i.e api-validation.
+	ex:
+		Starters:
+				Spring Web
+				Spring Data JPA
+				Lombok 
+				MySQL Driver
+				Validation 
+
+step2:
+-----
+	Create a User model inside "com.ihub.www.model" package.
+
+User.java
+---------
+package com.ihub.www.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name="user_tbl")
+@Data
+@AllArgsConstructor(staticName="build")
+@NoArgsConstructor
+public class User 
+{
+	@Id
+	@GeneratedValue
+	private int id;
+	private String name;
+	private String email;
+	private String phone;
+	private int age;
+	private String gender;
+	private String nationality;
+}
+
+
+step3:
+-----
+	Create a UserRequest DTO inside "com.ihub.www.dto" package.
+
+UserRequest.java
+----------------
+package com.ihub.www.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor(staticName="build")
+@NoArgsConstructor
+public class UserRequest 
+{
+	@NotNull(message = "Name is mandatory")
+	private String name;
+	
+	@Email(message="Invalid Email")
+	private String email;
+	
+	@NotNull
+	@Pattern(regexp = "^\\d{10}$", message="Invalid Phone Number")
+	private String phone;
+	
+	@Min(18)
+	@Max(60)
+	private int age;
+	
+	@NotNull
+	private String gender;
+	
+	@NotBlank
+	private String nationality;
+}
+
+step4:
+-----
+	Create a UserRepository inside "com.ihub.www.repo" package.
+
+UserRepository.java
+-------------------
+package com.ihub.www.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.ihub.www.model.User;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Integer>
+{
+	
+}
+
+step5:
+------
+	Create a schema and use the schema in mysql database.
+	ex:
+		drop schema batch51;
+		create schema batch51;
+		use batch51;
+
+step6:
+------
+	Rename application.properties file to application.yml file.
+
+
+step7:
+------
+	Configure server port, database properties and hibernate properties inside 
+	application.yml file.
+	
+application.yml 
+---------------
+server:
+  port: 9191
+
+spring:
+  application:
+    name: API-VALIDATION 
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/batch51
+    username: root
+    password: root
+  jpa:
+    hibernate.ddl-auto: update
+    generate-ddl: true
+    show-sql: true  
+
+
+step8
+------
+	Create a com.ihub.www.controller package inside "src/main/java".
+
+step9:
+------
+	Create a UserController.java file inside "com.ihub.www.controller" package.
+
+UserController.java
+-------------------
+package com.ihub.www.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ihub.www.dto.UserRequest;
+import com.ihub.www.model.User;
+import com.ihub.www.service.UserService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/users")
+public class UserController 
+{
+	@Autowired
+	UserService userService;
+	
+	@PostMapping("/signup")
+	public ResponseEntity<User> saveUser(@RequestBody @Valid UserRequest userRequest)
+	{
+		return new ResponseEntity<>(userService.saveUser(userRequest),HttpStatus.CREATED);
+	}
+	
+	@GetMapping("/fetch")
+	public ResponseEntity<List<User>> findAllUsers()
+	{
+		return ResponseEntity.ok(userService.findAllUsers());
+	}
+}
+
+
+step10:
+------
+	Create a "com.ihub.www.service" package inside "src/main/java".
+
+step11:
+------
+	Create a UserService.java file inside "com.ihub.www.service" package.
+
+UserService.java
+--------------
+package com.ihub.www.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import com.ihub.www.dto.UserRequest;
+import com.ihub.www.model.User;
+import com.ihub.www.repo.UserRepository;
+
+import jakarta.validation.Valid;
+
+@Service
+public class UserService 
+{
+	@Autowired
+	UserRepository userRepository;
+	
+	public User saveUser(UserRequest userRequest)
+	{
+		User user = User.build(0, userRequest.getName(),
+							userRequest.getEmail(), 
+							userRequest.getPhone(),
+							userRequest.getAge(),
+							userRequest.getGender(),
+							userRequest.getNationality());
+		
+		return userRepository.save(user);
+	}
+	
+	public List<User> findAllUsers()
+	{
+		return userRepository.findAll();
+	}
+	
+}
+
+step12:
+-------
+	Create a "com.ihub.www.advice" package inside "src/main/java".
+
+step13:
+------
+	Creat a "ApplicationExceptionHandler.java" file inside "com.ihub.www.advice" pkg.
+
+ApplicationExceptionHandler.java
+---------------------------------
+package com.ihub.www.advice;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class ApplicationExceptionHandler 
+{
+	@ResponseStatus(value = HttpStatus.BAD_REQUEST)
+	@ExceptionHandler(MethodArgumentNotValidException.class)
+	public Map<String,String> handleInvalidArgument(MethodArgumentNotValidException ex)
+	{
+		Map<String,String> errorMap = new LinkedHashMap<String,String>();
+		ex.getBindingResult().getFieldErrors().forEach(error -> {
+			errorMap.put(error.getField(), error.getDefaultMessage());
+		});
+		
+		return errorMap;
+	}
+}
+
+step14:
+------
+	Run spring boot starter project.
+
+step15:
+------
+	Test the application by using below request url.
+	ex:
+		HTTP Method 		URL 
+		---------		-------
+		POST 			http://localhost:9191/users/signup
+					Body 
+						RAW(JSON)
+					{	
+    						"name":null,
+    						"email":"raja@gmail.com",
+    						"phone":12345,
+    						"age":25,
+    						"gender":"",
+    						"nationality": "indian"	
+					}
+
+		GET			http://localhost:9191/users/fetch
+
+								DAY=13
+								======
+
+
+
+Communicating with multiple databases
+=======================================
+
+Project structure 
+=================
+multiple-databases
+|
+|----src/main/java
+	|
+	|---com.ihub.www
+		|
+		|---MultipleDatabasesApplication.java
+
+	|---com.ihub.www.entity 
+	|	|
+		|---Employee.java
+
+	|---com.ihub.www.mysql
+		|
+		|---MySqlConfig.java
+		|---MySqlEmployeeRepository.java
+
+	|---com.ihub.www.oracle
+		|
+		|---OracleConfig.java
+		|---OracleEmployeeRepository.java
+
+	|---com.ihub.www.controller
+		|
+		|---EmployeeController.java
+|
+|---src/main/resources
+	|
+	|---application.properties
+|
+|---src/test/java
+|
+|---pom.xml 
+
+
+Step1:
+-----
+	Create a spring starter project i.e multiple-databases.
+	ex:
+		spring web
+		spring data jpa
+		lombok
+		mysql driver 
+		
+step2:
+------
+	Add oracle dependency manually in pom.xml file.
+	ex:
+		<dependency>
+        		<groupId>com.oracle.database.jdbc</groupId>
+        		<artifactId>ojdbc8</artifactId>
+        		<version>19.3.0.0</version>
+    		</dependency>
+
+
+step3:
+----
+	Create and use schema in mysql database.
+	ex:
+		drop schema batch51;
+		create schema batch51;
+		use batch51;
+
+step4:
+-----
+	Create a sequence in oracle database.
+	ex:
+		CREATE SEQUENCE EMP_SEQ START WITH 1 INCREMENT BY 1;
+
+
+step5:
+------
+	Create a Employee.java file inside "com.ihub.www.entity" package.
+
+Employee.java
+-------------
+package com.ihub.www.entity;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+@Entity
+@Table(name = "employees")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Employee 
+{
+    
+	@Id
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "emp_seq_gen")
+	@SequenceGenerator(name = "emp_seq_gen", sequenceName = "EMP_SEQ", allocationSize = 1)
+
+    private Long id;
+	@Column(length = 10)
+    private String name;
+	@Column(length = 10)
+    private String department;
+
+ 
+}
+
+
+step6:
+----
+	Configure application.properties file.
+
+application.properties
+-----------------------
+# port no
+server.port=9090
+
+# === MySQL Configuration ===
+spring.datasource.mysql.url=jdbc:mysql://localhost:3306/batch51
+spring.datasource.mysql.username=root
+spring.datasource.mysql.password=root
+spring.datasource.mysql.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.mysql.hikari.pool-name=MySQLPool
+
+# === Oracle Configuration ===
+spring.datasource.oracle.url=jdbc:oracle:thin:@localhost:1521:XE
+spring.datasource.oracle.username=system
+spring.datasource.oracle.password=admin
+spring.datasource.oracle.driver-class-name=oracle.jdbc.driver.OracleDriver
+spring.datasource.oracle.hikari.pool-name=OraclePool
+
+step7:
+------
+	create a MySqlEmployeeRepository.java file inside "com.ihub.www.mysql" package.
+
+MySqlEmployeeRepository.java
+------------------------------
+package com.ihub.www.mysql;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.ihub.www.entity.Employee;
+
+public interface MySqlEmployeeRepository extends JpaRepository<Employee, Long> {
+}	
+
+step8:
+------
+	create a OracleEmployeeRepository.java file inside "com.ihub.www.oracle" package.
+
+OracleEmployeeRepository.java
+-----------------------------
+package com.ihub.www.oracle;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.ihub.www.entity.Employee;
+
+public interface OracleEmployeeRepository extends JpaRepository<Employee, Long> {
+}
+
+step9:
+------
+	Create a MySqlConfig.java file inside "com.ihub.www.mysql" package.
+
+MySqlConfig.java
+--------------
+
+package com.ihub.www.mysql;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.sql.DataSource;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder; // ✅ Correct import
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.orm.jpa.JpaTransactionManager;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
+
+import jakarta.persistence.EntityManagerFactory;
+
+@Configuration
+@EnableTransactionManagement
+@EnableJpaRepositories(
+    basePackages = "com.ihub.www.mysql", // your MySQL repository package
+    entityManagerFactoryRef = "mysqlEntityManagerFactory",
+    transactionManagerRef = "mysqlTransactionManager"
+)
+public class MySqlConfig {
+
+    @Bean
+    @ConfigurationProperties(prefix = "spring.datasource.mysql")
+    public DataSourceProperties mysqlDataSourceProperties() {
+        return new DataSourceProperties();
+    }
+
+    @Bean
+    public DataSource mysqlDataSource() {
+        return mysqlDataSourceProperties()
+                .initializeDataSourceBuilder()
+                .build();
+    }
+	
+    //configure JPA Manually 
+     @Bean
+    public EntityManagerFactoryBuilder entityManagerFactoryBuilder(JpaProperties jpaProperties) {
+        return new EntityManagerFactoryBuilder(
+            new HibernateJpaVendorAdapter(),
+            jpaProperties.getProperties(),
+            null
+        );
+    }	
+
+    @Bean
+    public LocalContainerEntityManagerFactoryBean mysqlEntityManagerFactory(
+            EntityManagerFactoryBuilder builder) {
+
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("hibernate.hbm2ddl.auto", "update");
+        properties.put("hibernate.dialect", "org.hibernate.dialect.MySQL8Dialect");
+
+        return builder
+                .dataSource(mysqlDataSource())
+                .packages("com.ihub.www.entity")
+                .persistenceUnit("mysql")
+                .properties(properties) //
+                .build();
+    }
+
+
+    @Bean
+    public PlatformTransactionManager mysqlTransactionManager(
+        @Qualifier("mysqlEntityManagerFactory") EntityManagerFactory factory) {
+        return new JpaTransactionManager(factory);
+    }
+}
+
+step10:
+-----
+	Create a OracleConfig.java file inside "com.ihub.www.oracle" package.
+
+OracleConfig.java
+------------------
+
+package com.ihub.www.oracle;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.sql.DataSource;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder; // ✅ Correct import
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.orm.jpa.JpaTransactionManager;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
+
+import jakarta.persistence.EntityManagerFactory;
+
+@Configuration
+@EnableTransactionManagement
+@EnableJpaRepositories(
+    basePackages = "com.ihub.www.oracle", // your Oracle repo package
+    entityManagerFactoryRef = "oracleEntityManagerFactory",
+    transactionManagerRef = "oracleTransactionManager"
+)
+public class OracleConfig {
+
+    @Bean
+    @ConfigurationProperties(prefix = "spring.datasource.oracle")
+    public DataSourceProperties oracleDataSourceProperties() {
+        return new DataSourceProperties();
+    }
+
+    @Bean
+    public DataSource oracleDataSource() {
+        return oracleDataSourceProperties()
+                .initializeDataSourceBuilder()
+                .build();
+    }
+
+    @Bean
+    public LocalContainerEntityManagerFactoryBean oracleEntityManagerFactory(
+            EntityManagerFactoryBuilder builder) {
+
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("hibernate.hbm2ddl.auto", "update");
+        properties.put("hibernate.dialect", "org.hibernate.dialect.OracleDialect");
+
+        return builder
+                .dataSource(oracleDataSource())  // use Oracle datasource bean here
+                .packages("com.ihub.www.entity") // shared entity package
+                .persistenceUnit("oracle")       // distinct persistence unit name
+                .properties(properties)
+                .build();
+    }
+
+
+    @Bean
+    public PlatformTransactionManager oracleTransactionManager(
+        @Qualifier("oracleEntityManagerFactory") EntityManagerFactory factory) {
+        return new JpaTransactionManager(factory);
+    }
+}
+
+step11:
+-----
+	Create EmployeeController.java file inside "com.ihub.www.controller" package.	
+
+EmployeeController.java
+------------------------
+package com.ihub.www.controller;
+
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ihub.www.entity.Employee;
+import com.ihub.www.mysql.MySqlEmployeeRepository;
+import com.ihub.www.oracle.OracleEmployeeRepository;
+
+@RestController
+@RequestMapping("/employees")
+public class EmployeeController {
+
+    private final MySqlEmployeeRepository mysqlRepo;
+    private final OracleEmployeeRepository oracleRepo;
+
+    public EmployeeController(MySqlEmployeeRepository mysqlRepo, OracleEmployeeRepository oracleRepo) {
+        this.mysqlRepo = mysqlRepo;
+        this.oracleRepo = oracleRepo;
+    }
+
+    @PostMapping("/save")
+    public String saveEmployee(@RequestBody Employee employee) {
+        // Save to Oracle first (ID will be generated from sequence)
+        Employee oracleSaved = oracleRepo.save(new Employee(null, employee.getName(), employee.getDepartment()));
+
+        // Then create a new instance for MySQL without the Oracle-generated ID
+        Employee mysqlEmployee = new Employee(null, employee.getName(), employee.getDepartment());
+        mysqlRepo.save(mysqlEmployee);
+
+        return "Saved to both DBs";
+    }
+
+
+    @GetMapping("/all")
+    public Map<String, List<Employee>> getAll() {
+        return Map.of(
+            "mysql", mysqlRepo.findAll(),
+            "oracle", oracleRepo.findAll()
+        );
+    }
+}
+	
+step12:
+-------
+	Run spring boot project.
+
+step13:
+------
+	Test the application by using below request url.
+	ex:
+		METHOD 			URL
+		------			------
+		POST			http://localhost:9090/employees/save
+					Body 
+						Raw (Json)
+
+					{	
+						"name":"Alan",
+    						"department":"CSE"
+	
+					}
+
+		GET			http://localhost:9090/employees/all
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+						
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,3238 @@
+JSP 
+====
+JSP stands for Java Server Pages.
+JSP is a dynamic web resource program which is used to develop web applications.
+
+Limitations with Servlets
+=========================
+> To work with servlets strong java knowledge is required.
+
+> It is not suitable for non-java programmers.
+
+> It does not give implicit objects.
+
+> Configuration of servlet program in web.xml file is mandatory.
+
+> Handling exceptions is mandatory.
+
+> We can't maintain HTML code and Java Code seperately.
+
+JSP 
+=====
+> To work with JSP strong java knowledge is not required.
+
+> It is suitable for java and non-java programmers.
+
+> It gives 9 implicit objects.
+
+> Configuration of JSP program in web.xml file is not mandatory.
+
+> Handling exceptions is optional.
+
+> We can maintain HTML code and Java Code seperately.
+
+> It supports tag based language.
+
+> It allows us to create custom tags and work with third party supplied tags.
+
+> It contains all the features of servlets.
+
+
+
+First Web Application Development Having JSP program as Web Resource program
+============================================================================
+Deployment Directory Structure 
+------------------------------
+JspApp1
+|
+|---Java Resources
+|	
+|---WebContent
+	|
+	|---ABC.jsp 
+	|---WEB-INF
+		|		
+		|---web.xml 
+Note:
+----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+ABC.jsp 
+-------
+<center>
+	<h1>
+		Current Date and Time : <br>
+		
+		<%
+			java.time.LocalDateTime date = java.time.LocalDateTime.now();
+			out.println(date);
+		%>
+		
+	</h1>
+</center>
+
+web.xml 
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+
+	<welcome-file-list>
+		<welcome-file>ABC.jsp</welcome-file>
+	</welcome-file-list>
+
+</web-app>
+
+Request url
+----------
+	http://localhost:2525/JspApp1/
+
+
+
+Configuration of JSP program in web.xml file 
+============================================
+Deployment Directory Structure 
+------------------------------
+JspApp1
+|
+|---Java Resources
+|	
+|---WebContent
+	|
+	|---ABC.jsp 
+	|---WEB-INF
+		|		
+		|---web.xml 
+Note:
+----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+ABC.jsp 
+-------
+<center>
+	<h1>
+		Current Date and Time : <br>
+		
+		<%
+			java.time.LocalDateTime date = java.time.LocalDateTime.now();
+			out.println(date);
+		%>
+		
+	</h1>
+</center>
+
+web.xml 
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+	
+	<servlet>
+		<servlet-name>ABC</servlet-name>
+		<jsp-file>/ABC.jsp</jsp-file>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>ABC</servlet-name>
+		<url-pattern>/test</url-pattern>
+	</servlet-mapping>
+</web-app>
+
+
+Request url
+----------
+	http://localhost:2525/JspApp1/test 
+	http://localhost:2525/JspApp1/ABC.jsp 
+
+
+How can we hide an applicable accessible by file name 
+=====================================================
+We can make our applicable accessible by url pattern by keeping ABC.jsp file inside WEB-INF folder.
+
+Deployment Directory Structure 
+------------------------------
+JspApp1
+|
+|---Java Resources
+|	
+|---WebContent
+	|
+	|---WEB-INF
+		|
+		|---ABC.jsp 		
+		|---web.xml 
+Note:
+----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+ABC.jsp 
+-------
+<center>
+	<h1>
+		Current Date and Time : <br>
+		
+		<%
+			java.time.LocalDateTime date = java.time.LocalDateTime.now();
+			out.println(date);
+		%>
+		
+	</h1>
+</center>
+
+web.xml 
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+	
+	<servlet>
+		<servlet-name>ABC</servlet-name>
+		<jsp-file>/WEB-INF/ABC.jsp</jsp-file>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>ABC</servlet-name>
+		<url-pattern>/test</url-pattern>
+	</servlet-mapping>
+</web-app>
+
+
+Request url
+----------
+	http://localhost:2525/JspApp1/test   --> valid 
+	http://localhost:2525/JspApp1/ABC.jsp  --> invalid 
+
+
+Q) What is the difference between Servlets and JSP ?
+
+Servlets				JSP 
+--------				--------
+It is faster.				It is slower.
+
+It does not support tags.		It supports tags.
+
+It supports annotations.		It does not support annotations.
+
+It does not give implicit objects.	It gives 9 implicit objects.
+
+Configuration of servlet program in 	Configuration of jsp program in web.xml 
+web.xml file is mandatory.		file is optional.
+
+Handling exceptions are mandatory.	Handling exceptions are optional.
+
+Not suitable for non-java programmers.	Suitable for java and non-java programmers.
+
+It takes all protocol requests.		It takes only Http request.
+
+We can't maintain HTML code and		We can maintain HTML code and java code  
+Java code seperately.			seperately.
+
+
+Note:
+----
+Servlet container executes servlet program directly.
+But JSP container can't execute JSP program directly. It takes the support servlet container for execution. Hence for every JSP program JES (Java Equivalent Servlet) class will be created.
+
+JSP Life Cycle methods 
+======================
+We have three life cycle methods in JSP.
+
+1) _jspInit()
+--------------
+	It is used for instantiation event.
+	This method will execute just before JES class creation. 
+
+2) _jspService()
+----------------
+	It is used for request arrival event.
+	This method will execute when request goes to JSP.
+
+3) _jspDestroy() 
+-----------------
+	It is used for destruction event.
+	This method will execute just before JES class destruction.
+
+
+Phases in JSP 
+==============
+We have two phases in JSP.
+
+1) Translation phase 
+--------------------
+	In translation phase , our JSP program converts to JES class.
+
+2) Request Processing phase 
+------------------------
+	In request processing phase, our JES class will be executed  and result 
+	sends to browser window as dynamic response.
+
+Diagram: jsp1.1
+
+
+Q) How to enable <load-on-startup> and what happens if we enable <load-on-startup>?
+
+We can enable <load-on-startup> inside web.xml file.
+
+<web-app>
+	<servlet>
+		<servlet-name>ABC</servlet-name>
+		<jsp-file>/ABC.jsp</jsp-file>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>ABC</servlet-name>
+		<url-pattern>/test</url-pattern>
+	</servlet-mapping>
+</web-app>
+
+If we enable <load-on-startup> then our container performs translation phase during the server startup or during the deployment of web application.
+
+In general, our JES class object will be ready before we give the request.
+
+
+Core Java Interview Question 
+============================
+Q) Write a java program to find out maximum integer value in a given string?
+
+input:
+	1kg of apple 100 rupees 2kg of mangoes 200 rupees
+
+output:
+	200
+
+
+public class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "1kg of apple 100 rupees 2kg of mangoes 200 rupees";
+		
+		int max = Integer.MIN_VALUE;
+		
+		String[] sarr = str.split("\\D+");
+		
+		for(String s : sarr)
+		{
+			int n = Integer.parseInt(s);
+			if(n>max)
+			{
+				max = n;
+			}
+		}
+		System.out.println(max);
+	}
+}
+
+
+								DAYY=2
+								======
+
+
+JSP Tags/Elements
+==================
+We have three tags in JSP.
+
+1) Scripting Tags 
+-----------------
+	i) Scriptlet tag
+		ex:
+			<%  code here  %> 
+
+	ii) Expression tag 
+		ex:
+			<%= code here %>
+
+	iii) Declaration tag 
+		ex:
+			<%! code here %>
+
+2) Directive Tags 
+-----------------
+	i) Page directive tag 
+		ex:
+			<%@page  attribute=value %>
+	
+	ii) Include directive tag 
+		ex:
+			<%@include  attribute=value %>
+
+3) Action Tags
+---------------
+	ex:
+		<jsp:include>
+		<jsp:forward>
+		<jsp:useBean>
+		<jsp:setProperty>
+		<jsp:getProperty>
+		and etc.
+
+Comment in JSP 
+--------------
+	<%-- comment --%>
+
+
+Scriptlet tag
+=============
+It is used to display java code.
+
+syntax:
+-------
+	<%  code here  %> 
+
+Deployment Directory Structure 
+-----------------------------
+JspApp2 
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---form.html
+	|---process.jsp 
+	|
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+form.html 
+---------
+<form action="process.jsp">
+	
+	Name : <input type="text" name="t1"/>
+ 	<input type="submit" value="submit"/>
+ 		
+</form>
+
+web.xml 
+-------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+  	<welcome-file>form.html</welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+process.jsp 
+-----------
+<center>
+	<h1>
+		<%
+			String name = request.getParameter("t1");
+			out.println("Welcome :"+name);
+		%>
+	</h1>
+</center>
+
+Request url 
+----------
+	http://localhost:2525/JspApp2/
+
+
+Expression tag 
+===============
+A code which is written in expression will return to the output stream of a response. It means we don't need to use out.println() to print the data.
+
+syntax:
+-------
+	<%= code here %>
+Note:
+-----
+	Expression tag does not allow semicolon.
+
+Deployment Directory Structure 
+----------------------------
+JspApp3
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---index.html 
+	|---process.jsp 
+	|
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+index.html 
+---------
+<center>
+	<h1>
+		<a href="process.jsp"> Get Message </a>
+	</h1>
+</center>
+
+web.xml 
+-------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+  	<welcome-file>index.html</welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+process.jsp
+----------
+
+<center>
+	<h1>
+		<%
+			java.util.Calendar c = java.util.Calendar.getInstance();
+			int h = c.get(java.util.Calendar.HOUR_OF_DAY);
+			if(h<=12)
+			{
+		%>
+				<%= "Good Morning" %>
+				
+		<% 
+			}
+			else if(h<=16)
+			{
+		%>
+			<%= "Good Afternoon" %>
+		<% 
+			}
+			else if(h<=20)
+			{
+		%>
+				<%= "Good Evening" %>
+		<% 
+			}
+			else
+			{
+		%>
+				<%= "Good Night" %>
+				
+		<% 
+			}
+		%>
+	</h1>
+</center>
+
+Request url
+----------
+	http://localhost:2525/JspApp3/
+
+
+
+
+
+
+Declaration tag 
+================
+It is used to declare fields and methods.
+
+syntax:
+-------
+	<%! code here %>
+
+Deployment Directory Structure 
+------------------------------
+JspApp4
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---index.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+index.jsp
+---------
+<%!
+	int i = 10;
+
+	int cube(int n)
+	{
+		return n*n*n;
+	}
+%>
+
+<%= "The value is ="+i %>
+<br>
+<%= "Cube of a given number is ="+cube(5) %>
+
+
+web.xml 
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+ 
+ <welcome-file-list>
+ 	<welcome-file>index.jsp</welcome-file>
+ </welcome-file-list>
+ 
+</web-app>
+
+
+Request url
+-----------
+	http://localhost:2525/JspApp4/
+
+
+
+
+Exception Handing in JSP 
+========================
+Runtime errors are called exceptions.
+
+Exceptions may raise any time in our application so handling exceptions is always safer side for the programmer.
+
+There are two ways to handle the exceptions in JSP.
+
+1) By using errorPage and isErrorPage attribute of page directive tag.
+
+2) By using <error-page> element in web.xml file.
+
+1) By using errorPage and isErrorPage attribute of page directive tag
+---------------------------------------------------------------------
+Deployment Directory Structure 
+------------------------------
+JspApp5
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---form.html 
+	|---process.jsp 
+	|---error.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+form.html
+----------
+<form action="process.jsp">
+	
+	No1: <input type="text" name="t1"/> <br>
+	No2: <input type="text" name="t2"/> <br>
+	<input type="submit" value="divide"/>
+	
+</form>
+
+web.xml
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+  	<welcome-file>form.html</welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+process.jsp
+-----------
+
+<%@page errorPage="error.jsp" %>
+<%
+	String sno1 = request.getParameter("t1");
+	String sno2 = request.getParameter("t2");
+	int a = Integer.parseInt(sno1);
+	int b = Integer.parseInt(sno2);
+	int c = a/b;
+%>
+<center>
+	<h2>
+		<%= "Division of two numbers is ="+c %>
+	</h2>
+</center>
+
+
+error.jsp
+----------
+<%@page isErrorPage="true" %>
+
+<center>
+<b><i>
+	Sorry! Exception Occurred!!!!
+</i></b>
+<br>
+<%= exception  %>
+</center>
+
+request url
+----------
+	http://localhost:2525/JspApp5/
+
+2) By using <error-page> element in web.xml file
+-----------------------------------------------
+This approach is recommanded to use because we don't need to defined errorPage attribute in each jsp page. Defining single entry of <error-page> element in web.xml file will handle all types of exceptions.
+
+
+Deployment Directory Structure 
+------------------------------
+JspApp5
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---form.html 
+	|---process.jsp 
+	|---error.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+form.html
+----------
+<form action="process.jsp">
+	
+	No1: <input type="text" name="t1"/> <br>
+	No2: <input type="text" name="t2"/> <br>
+	<input type="submit" value="divide"/>
+	
+</form>
+
+web.xml
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <error-page>
+  	<exception-type>java.lang.Exception</exception-type>
+  	<location>/error.jsp</location>
+  </error-page>
+  
+  <welcome-file-list>
+  	<welcome-file>form.html</welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+process.jsp
+-----------
+<%
+	String sno1 = request.getParameter("t1");
+	String sno2 = request.getParameter("t2");
+	int a = Integer.parseInt(sno1);
+	int b = Integer.parseInt(sno2);
+	int c = a/b;
+%>
+<center>
+	<h2>
+		<%= "Division of two numbers is ="+c %>
+	</h2>
+</center>
+
+
+error.jsp
+----------
+<%@page isErrorPage="true" %>
+
+<center>
+<b><i>
+	Sorry! Exception Occurred Once Again!!!!
+</i></b>
+<br>
+<%= exception  %>
+</center>
+
+request url
+----------
+	http://localhost:2525/JspApp5/
+
+
+						DAY==3
+						======
+
+JSP to Database Communication 
+=============================
+
+Deployment Directory Structure 
+------------------------------
+JspApp6
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---form.html
+	|---process.jsp 
+	|---WEB-INF
+		|
+		|------web.xml
+		|------lib 
+			|
+			|---ojdbc14.jar
+Note:
+-----
+In above application we need to add "servlet-api.jar" and "ojdbc14.jar" file in project 
+build path.
+
+student table 
+-------------
+drop table student;
+create table student(sno number(3),sname varchar2(10),sadd varchar2(12));
+
+
+form.html 
+--------
+
+<form action="process.jsp">
+	
+	<table align="center">
+	<caption>Enter the Details</caption>
+		<tr>
+			<td>No:</td>
+			<td><input type="text" name="t1" autocomplete="off" required/></td>
+		</tr>
+		<tr>
+			<td>Name:</td>
+			<td><input type="text" name="t2" autocomplete="off" required/></td>
+		</tr>
+		<tr>
+			<td>Address:</td>
+			<td><input type="text" name="t3" autocomplete="off" required/></td>
+		</tr>
+		<tr>
+			<td><input type="reset" value="reset"/></td>
+			<td><input type="submit" value="submit"/></td>
+		</tr>
+	</table>
+	
+</form>
+
+web.xml 
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+  	<welcome-file>form.html</welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+process.jsp
+-----------
+
+<%@page import="java.sql.*"  buffer="8kb"  language="java" %>
+
+<%
+	//reading form data 
+	String sno = request.getParameter("t1");
+	int no = Integer.parseInt(sno);
+	String name = request.getParameter("t2");
+	String add = request.getParameter("t3");
+	
+	//insert data into database 
+	Connection con = null;
+	PreparedStatement ps = null;
+	int result = 0;
+	String qry = null;
+	try
+	{
+		Class.forName("oracle.jdbc.driver.OracleDriver");
+		con = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:XE","system","admin");
+		qry = "insert into student values(?,?,?)";
+		ps  = con.prepareStatement(qry);
+		
+		//set the values 
+		ps.setInt(1,no);
+		ps.setString(2,name);
+		ps.setString(3,add);
+		
+		//execute 
+		result = ps.executeUpdate();
+		if(result==0)
+		{
+%>
+			<center>
+			<%= "Record Not Inserted" %>
+			</center>
+<% 
+		}
+		else
+		{
+%>
+	
+			<center>
+				<%= "Record Inserted" %>
+			</center>
+<%		
+		}
+		
+		ps.close();
+		con.close();
+	}
+	catch(Exception e)
+	{
+		out.println(e.getMessage());
+	}
+%>
+
+Request url
+------------
+	http://localhost:2525/JspApp6/	
+
+
+JSP Application to display the data in a tabular format
+========================================================
+Diagram: jsp3.1
+
+Deployment Directory Structure 
+------------------------------
+JspApp7
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---index.jsp 
+	|---WEB-INF
+		|
+		|------web.xml 
+		|------lib
+			|
+			|---ojdbc14.jar 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file and "ojdbc14.jar" file in project build path.
+
+index.jsp
+---------
+<%@page import="java.sql.*" %>
+<center>
+	<h3>
+		<a href="index.jsp?flag=true" style="text-decoration:none;color:red;">   </a>
+	</h3>
+	
+	<hr/>
+	
+</center>
+
+<%
+	if("true".equals(request.getParameter("flag")))
+	{
+%>		
+		<table align="center" border="1" width="100%">
+			<tr>
+				<th>No</th>
+				<th>Name</th>
+				<th>Address</th>
+			</tr>
+				
+<%	
+		Connection con = null;
+		Statement st = null;
+		ResultSet rs = null;
+		String qry = null;
+		try
+		{
+			Class.forName("oracle.jdbc.driver.OracleDriver");
+			con = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:XE","system","admin");
+			st = con.createStatement();
+			qry = "select * from student";
+			rs = st.executeQuery(qry);
+			while(rs.next())
+			{
+%>
+					<tr>
+						<td><%= rs.getInt(1) %></td>
+						<td><%= rs.getString(2) %></td>
+						<td><%= rs.getString(3) %></td>
+					</tr>
+<%
+			}
+			rs.close();
+			st.close();
+			con.close();
+		}
+		catch(Exception e)
+		{
+			out.println(e.getMessage());	
+		}
+%>		
+		</table>		
+<%
+	}
+%>
+
+web.xml 
+-------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+  	<welcome-file>index.jsp</welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+Request url
+----------
+	http://localhost:2525/JspApp7/
+
+
+Include Directive Tag 
+======================
+
+
+Deployment Directory Structure 
+------------------------------
+JspApp8
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---header.jsp 
+	|---Home.jsp
+	|---About.jsp
+	|---Service.jsp
+	| 
+	|---WEB-INF
+		|
+		|------web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+header.jsp
+----------
+
+<center>
+	<h1>
+			<a href="home.jsp" style="text-decoration:none;color:brown;"> Home </a>	 &nbsp;&nbsp;
+			<a href="about.jsp" style="text-decoration:none;color:brown;"> About </a>	  &nbsp;&nbsp;
+			<a href="service.jsp" style="text-decoration:none;color:brown;"> Service </a>  &nbsp;&nbsp;
+	</h1>
+</center>
+
+
+home.jsp 
+---------
+<%@include file="header.jsp" %>
+
+<hr/>
+
+<center>
+	<h1 style="color:orange">
+		 Home Page
+	</h1>
+</center>
+
+
+about.jsp 
+---------
+
+<%@include file="header.jsp" %>
+
+<hr/>
+
+<center>
+	<h1 style="color:orange">
+		 About Page
+	</h1>
+</center>
+
+service.jsp 
+-----------
+
+<%@include file="header.jsp" %>
+
+<hr/>
+
+<center>
+	<h1 style="color:orange">
+		 Service Page
+	</h1>
+</center>
+
+web.xml 
+-------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+  	<welcome-file> header.jsp </welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+Request url
+---------
+	http://localhost:2525/JspApp8/
+
+							DAY=4
+							======
+
+Action tags 
+===========
+Action tags are used to perform perticular task.
+
+Action tags are used to control the flow of pages and uses java beans.
+
+Action tags internally uses servlet API functionality.
+
+Action tags are executed dynamically at runtime.
+
+Action tags are divided into two types.
+
+1) Standard Action Tags 
+
+2) Custom Action Tags 
+
+1) Standard Action Tags 
+------------------------
+Built-In tags are called standard action tags.
+ex:
+	<jsp:forward>
+	<jsp:include>
+	<jsp:useBean>
+	<jsp:setProperty>
+	<jsp:getProperty>
+	and etc.
+
+Action Forward tag 
+==================
+In action forward tag, the output of source JSP program discarded and output of destination JSP program goes to browser window as dynamic response.
+
+It internally uses servlet API functionality called rd.forward(req,res).
+
+syntax:
+------	
+	<jsp:forward  page="page_name" />
+
+
+Deployment Directory Structure 
+------------------------------
+JspApp9
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---A.jsp
+	|---B.jsp
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+A.jsp
+-----
+<b><i> Beginning of A.jsp file</i></b>
+<br>
+<jsp:forward page="B.jsp"/> 
+<br>
+<b><i> Ending of A.jsp file</i></b>
+
+B.jsp 
+-----
+<b><i>  This is B.jsp file </i></b>
+
+web.xml 
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd" id="WebApp_ID" version="3.0">
+  
+  <welcome-file-list>
+  	<welcome-file>A.jsp</welcome-file>
+  </welcome-file-list> 
+  
+
+</web-app>
+
+Request url 
+----------
+	http://localhost:2525/JspApp9/
+
+
+
+
+Action include tag 
+==================
+In action include tag, the output of source JSP program and destination JSP program combinely goes to browser window as dynamic response.
+
+It internally uses servlet API functionality called rd.include(req,res).
+
+syntax:
+-------
+	<jsp:include page="page_name" />
+
+
+Deployment Directory Structure 
+------------------------------
+JspApp9
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---A.jsp
+	|---B.jsp
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+A.jsp
+-----
+<b><i> Beginning of A.jsp file</i></b>
+<br>
+<jsp:include page="B.jsp"/> 
+<br>
+<b><i> Ending of A.jsp file</i></b>
+
+B.jsp 
+-----
+<b><i>  This is B.jsp file </i></b>
+
+web.xml 
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd" id="WebApp_ID" version="3.0">
+  
+  <welcome-file-list>
+  	<welcome-file>A.jsp</welcome-file>
+  </welcome-file-list> 
+  
+
+</web-app>
+
+Request url 
+----------
+	http://localhost:2525/JspApp9/
+
+
+JSP to Java Bean Communication 
+===============================
+JSP to java bean communication is possible by using following three tags.
+
+1) <jsp:useBean> tag 
+---------------------
+	It is used to create and locate bean class object.
+
+2) <jsp:setProperty> tag 
+-----------------------
+	It is used to set the data to bean object and calls setter methods.
+
+3) <jsp:getProperty> tag
+-------------------------
+	it is used to get the data from bean object and calls getter methods.
+
+Note:
+-----
+	All the above tags are independent tags.
+
+Example1:
+---------
+
+Deployment Directory Structure 
+------------------------------
+JspApp10
+|
+|---Java Resources
+	|
+	|------src
+		|
+		|---com.ihub.www
+			|
+			|---CubeNumber.java	
+|---WebContent
+	|
+	|---process.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+----
+In above application we need to add "servlet-api.jar" file in project.
+
+CubeNumber.java
+---------------
+package com.ihub.www;
+
+public class CubeNumber 
+{
+	public int cube(int n)
+	{
+		return n*n*n;
+	}
+}
+
+process.jsp
+----------
+<jsp:useBean id="cn"  class="com.ihub.www.CubeNumber"></jsp:useBean>
+
+<center>
+<h1>
+<%=  "Cube of a given number is = "+cn.cube(5) %>
+</h1>
+</center>
+
+web.xml 
+-------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+  	<welcome-file>process.jsp</welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+Request url
+-----------
+	http://localhost:2525/JspApp10/
+
+Example2:
+---------
+
+Deployment Directory Structure 
+------------------------------
+JspApp11
+|
+|---Java Resources
+	|
+	|------src
+		|
+		|----com.ihub.www
+			|
+			|---User.java
+|---WebContent
+	|
+	|---form.html
+	|---process.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" in project build path.
+
+form.html 
+----------
+
+<form action="process.jsp">
+
+	<table align="center">
+		<tr>
+			<td>UserName:</td>
+			<td><input type="text" name="username" required/></td>
+		</tr>
+		<tr>
+			<td>Password:</td>
+			<td><input type="password" name="password" required/></td>
+		</tr>
+		<tr>
+			<td>Email:</td>
+			<td><input type="email" name="email" required/></td>
+		</tr>
+		<tr>
+			<td><input type="reset" value="reset"/></td>
+			<td><input type="submit" value="submit"/></td>
+		</tr>
+	</table>
+
+</form>
+
+User.java
+---------
+package com.ihub.www;
+
+public class User 
+{
+	private String username;
+	private String password;
+	private String email;
+	
+	public String getUsername() {
+		return username;
+	}
+	public void setUsername(String username) {
+		this.username = username;
+	}
+	public String getPassword() {
+		return password;
+	}
+	public void setPassword(String password) {
+		this.password = password;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
+	}
+}
+
+process.jsp
+----------
+<jsp:useBean id="u" class="com.ihub.www.User"></jsp:useBean>
+
+<%-- setter methods --%>
+<jsp:setProperty property="*" name="u"/>
+
+<%-- getter methods --%>
+Records Are : <br>
+<jsp:getProperty property="username" name="u"/> <br>
+<jsp:getProperty property="password" name="u"/> <br>
+<jsp:getProperty property="email" name="u"/> <br>
+
+web.xml 
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+  	<welcome-file>form.html</welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+Request url 
+----------
+	http://localhost:2525/JspApp11/
+
+
+2) Custom Action Tags 
+======================
+Tags which are created by the user based on the application requirement are called custom action tags.
+ex:
+	<ihub:student> 
+	<qt:trainer>
+
+To create custom tags in JSP we need to use taglib directive.
+
+syntax:
+-------
+	<%@taglib uri = "uriOfTagLibrary" prefix = "prefixOfTagLibrary" %>
+
+All custom tags configuration we need to perform inside TLD file.
+
+TLD stands for Tag Library Discriptor.
+
+
+Deployment Directory Structure 
+------------------------------
+JspApp12
+|
+|---Java Resources
+|	|
+	|------src
+		|
+		|---com.ihub.www
+			|
+			|---CubeNumber.java
+
+|---WebContent
+	|
+	|---process.jsp
+	|---WEB-INF
+		|	
+		|------mytags.tld
+		|------web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" and "jsp-api.jar" file in project build path.
+
+
+process.jsp
+-----------
+<%@taglib uri="/WEB-INF/mytags.tld" prefix="ihub" %>
+
+Cube Of A Given Number Is : <ihub:cube number="5"/>
+
+web.xml
+-------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+	<welcome-file>process.jsp</welcome-file>  
+  </welcome-file-list> 
+
+</web-app>
+
+mytags.tld 
+----------
+<?xml version="1.0" encoding="ISO-8859-1" ?>  
+<!DOCTYPE taglib  
+        PUBLIC "-//Sun Microsystems, Inc.//DTD JSP Tag Library 1.2//EN"  
+    "http://java.sun.com/j2ee/dtd/web-jsptaglibrary_1_2.dtd">  
+  
+<taglib>  
+  <tlib-version>1.0</tlib-version>  
+  <jsp-version>1.2</jsp-version>  
+  <short-name>simple</short-name>  
+  <uri>http://tomcat.apache.org/example-taglib</uri>  
+  
+  <tag>
+  	<name>cube</name>
+  	<tag-class>com.ihub.www.CubeNumber</tag-class>
+  	<attribute>
+  		<name>number</name>
+  		<required>true</required>
+  	</attribute>
+  </tag>
+  
+  
+</taglib>
+
+CubeNumber.java
+---------------
+package com.ihub.www;
+
+import javax.servlet.jsp.JspException;
+import javax.servlet.jsp.JspWriter;
+import javax.servlet.jsp.tagext.TagSupport;
+
+public class CubeNumber extends TagSupport
+{
+	private int number;
+	
+	//setter method 
+	public void setNumber(int number)
+	{
+		this.number=number;
+	}
+	
+	public int doStartTag()throws JspException
+	{
+		JspWriter out = pageContext.getOut();
+		try
+		{
+			out.println(number*number*number);
+		}
+		catch(Exception e)
+		{
+			e.printStackTrace();
+		}
+		
+		return SKIP_BODY;
+	}
+}
+
+Request url
+-----------
+	http://localhost:2525/JspApp12/
+
+							JSP=5
+							======
+
+
+MVC in JSP 
+===========
+MVC stands for Model View Controller.
+
+It is one the design pattern which seperates business logic, persistence logic and data.
+
+Controller acts like a interface between Model and View.
+
+Controller is used to intercept all incoming request.
+
+Model contains logics and data.
+
+View represent presentation i.e UI (User Interface).
+
+Diagram: jsp5.1
+
+Deployment Directory Structure 
+------------------------------
+JspApp13
+|
+|---Java Resources
+	|
+	|------src
+		|
+		|---com.ihub.www
+			|
+			|---LoginController.java
+			|---LoginBean.java 
+|---WebContent
+	|	
+	|---form.html
+	|---view.jsp 
+	|---error.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+form.html
+---------
+
+<form action="test" method="POST">
+	
+	<table align="center">
+		<caption>Login Here </caption>
+		<tr>
+			<td>UserName:</td>
+			<td><input type="text" name="username" autocomplete="off" required/></td>
+		</tr>
+		<tr>
+			<td>Password:</td>
+			<td><input type="password" name="password" required/></td>
+		</tr>
+		<tr>
+			<td><input type="reset" value="refresh"/></td>
+			<td><input type="submit" value="Login"/></td>
+		</tr>
+	</table>
+	
+</form>
+
+
+LoginBean.java
+-------------
+package com.ihub.www;
+
+public class LoginBean 
+{
+	private String username;
+	private String password;
+	
+	public String getUsername() {
+		return username;
+	}
+	public void setUsername(String username) {
+		this.username = username;
+	}
+	public String getPassword() {
+		return password;
+	}
+	public void setPassword(String password) {
+		this.password = password;
+	}
+	
+	
+}
+
+web.xml 
+-------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+ 
+ <welcome-file-list>
+ 	<welcome-file>form.html</welcome-file>
+ </welcome-file-list>
+ 
+</web-app>
+
+
+LoginController.java
+---------------------
+package com.ihub.www;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet(name = "LoginController", urlPatterns = "/test", loadOnStartup = 1)
+public class LoginController extends HttpServlet
+{
+	protected void doPost(HttpServletRequest req,HttpServletResponse res)throws ServletException,IOException
+	{
+		PrintWriter pw =res.getWriter();
+		res.setContentType("text/html");
+		
+		//reading form data 
+		String name = req.getParameter("username");
+		String pass = req.getParameter("password");
+		
+		LoginBean lb = new LoginBean();
+		lb.setUsername(name);
+		lb.setPassword(pass);
+		
+		//add bean object to HttpServletRequest
+		req.setAttribute("bean", lb);
+		
+		if(pass.equals("admin"))
+		{
+			RequestDispatcher rd = req.getRequestDispatcher("view.jsp");
+			rd.forward(req, res);
+		}
+		else
+		{
+			RequestDispatcher rd = req.getRequestDispatcher("error.jsp");
+			rd.forward(req, res);
+		}
+		pw.close();
+	}
+}
+
+view.jsp
+-------
+<%@page import="com.ihub.www.LoginBean" %>
+<%
+	LoginBean lb = (LoginBean) request.getAttribute("bean");
+%>
+<center>
+	<p>Login Done Successfully!!!</p>
+	<p>	
+		UserName : <%= lb.getUsername() %> <br>
+		Password : <%= lb.getPassword() %> <br>
+	</p>
+</center>
+
+error.jsp 
+---------
+
+<center>
+	<b style='color:red'>
+		Sorry! Incorrect username or password
+	</b>
+</center>
+
+<%@include  file="form.html" %>
+
+
+Request url
+---------
+	http://localhost:2525/JspApp13/
+
+
+Maven 
+=====
+Maven is a project building management tool.
+
+It is used to simplify the project development process.
+
+Maven project contains pom.xml file which contains goals,dependencies, packages and etc.
+
+POM stands for Project Object Model.
+
+
+Steps to develop Maven project for web application
+==================================================
+
+step1:
+------
+	Create a maven project i.e MavenProj.
+	ex:
+		File --> New --> Maven Project --> Next --> 
+		Group Id : org.apache.maven.archetype
+		Artificat Id : maven-archetype-webapp
+		Version : 1.0  ---> Next --> 	
+		Group Id :  com.ihub.www
+		Artificact Id : MavenProj
+		package : com.ihub.www  ---> Finish.
+
+step2:
+-----
+	Add servlet dependency inside pom.xml file.
+	ex:
+
+		pom.xml 
+		-------
+		-
+		-
+		<dependencies>
+			<dependency>
+    				<groupId>javax.servlet</groupId>
+    				<artifactId>servlet-api</artifactId>
+    				<version>2.5</version>
+    				<scope>provided</scope>
+			</dependency>
+		</dependencies>
+
+step3:
+------
+	Add some logic inside index.jsp file.
+
+index.jsp
+---------
+<center>
+	<h1>
+		<a href="test"> clickMe </a>
+	</h1>
+</center>
+
+
+step4:
+-----
+	Configure welcome file list inside web.xml file.
+
+web.xml 
+-------
+<!DOCTYPE web-app PUBLIC
+ "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+ "http://java.sun.com/dtd/web-app_2_3.dtd" >
+
+<web-app>
+
+   <servlet>
+   	<servlet-name>TestSrv</servlet-name>
+   	<servlet-class>com.ihub.www.TestSrv</servlet-class>
+   </servlet>
+   
+   <servlet-mapping>
+   	<servlet-name>TestSrv</servlet-name>
+   	<url-pattern>/test</url-pattern>
+   </servlet-mapping>
+  
+  <welcome-file-list>
+  	<welcome-file>index.jsp</welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+
+step5:
+------
+	Create a "java" folder inside "src/main" folder.
+
+step6:
+------
+	Create a "com.ihub.www" package inside "src/main/java" folder.
+step7:
+------
+	Create a TestSrv.java file inside "com.ihub.www" package.
+
+TestSrv.java
+------------
+package com.ihub.www;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+public class TestSrv extends HttpServlet 
+{
+	protected void doGet(HttpServletRequest req,HttpServletResponse res)throws ServletException,IOException
+	{
+		PrintWriter pw =res.getWriter();
+		res.setContentType("text/html");
+		
+		pw.println("<center><h1>This is Servlet</h1></center>");
+		
+		pw.close();
+	}
+}
+
+step8:
+-----
+	Run maven project.
+
+step9:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:2525/MavenProj/
+
+
+
+					Day==6
+					=======
+
+Implicit objects
+================
+Object which can be used directly without any configuration is called implicit object.
+
+Implicit objects are created by the web container which are available for every JSP page.
+
+JSP provides 9 implicit objects as given below.
+
+ex:
+	Object 			Type
+	-------			-------
+	out			JspWriter 
+	request			HttpServletRequest 
+	response		HttpServletResponse 	
+	config 			ServletConfig
+	application 		ServletContext 
+	session			HttpSession 
+	pageContext 		PageContext 
+	exception 		Throwable 	
+	page 			Object 
+
+
+response object 
+================
+It is a implicit object of type HttpServletResponse.
+
+It is created by the web container.
+
+It is used to send the response to other resources, sends errors and etc.
+
+Deployment Directory Structure 
+------------------------------
+JspApp14
+|
+|---Java Resources
+|	
+|---WebContent 
+	|
+	|---index.html
+	|---process.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+index.html 
+----------
+<center>
+	<h1>
+		<a href="process.jsp"> Facebook </a>
+	</h1>
+</center>
+
+process.jsp
+-----------
+<%
+	response.sendRedirect("http://www.facebook.com/login");
+%>
+
+web.xml 
+--------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+  	<welcome-file>index.html</welcome-file>
+  </welcome-file-list> 
+  
+</web-app>
+
+Request url
+--------
+	http://localhost:2525/JspApp14/
+
+config object
+==============
+It is a implicit object of type ServletConfig.
+
+It is created by the web container.
+
+It is used to read initialized parameters from web.xml file.
+
+Deployment Directory Structure 
+------------------------------
+JspApp15
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---index.html 
+	|---process.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+index.html
+----------
+<center>
+	<h1>
+		<a href="test"> click Me </a>
+	</h1>
+</center>
+
+web.xml 
+---------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+ 
+ <servlet>
+ 	<servlet-name>ABC</servlet-name>
+ 	<jsp-file>/process.jsp</jsp-file>
+ 	<init-param>
+ 		<param-name>driver</param-name>
+ 		<param-value>oracle.jdbc.driver.OracleDriver</param-value>
+ 	</init-param>
+ </servlet>
+ <servlet-mapping>
+ 	<servlet-name>ABC</servlet-name>
+ 	<url-pattern>/test</url-pattern>
+ </servlet-mapping>
+ 
+ <welcome-file-list>
+ 	<welcome-file>index.html</welcome-file>
+ </welcome-file-list>
+ 
+</web-app>
+
+
+process.jsp
+-----------
+<%@page import="java.util.*" %>
+<%
+	String val = config.getInitParameter("driver");
+	out.println(val);
+%>
+
+	<br>
+	
+<% 
+	Enumeration<String> e = config.getInitParameterNames();
+	while(e.hasMoreElements())
+	{
+		String s = e.nextElement();
+		if(s.equals("driver"))
+		{
+			out.println(s);
+		}
+		
+	}
+%>
+
+Request url
+----------
+	http://localhost:2525/JspApp15/
+
+
+application object
+-------------------
+It is a implicit object of type ServletContext.
+
+It is created by the web container.
+
+It is used to read configuration information from web.xml file.
+
+
+Deployment Directory Structure 
+------------------------------
+JspApp16
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---index.html 
+	|---process.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+index.html
+----------
+<center>
+	<h1>
+		<a href="test"> click Me </a>
+	</h1>
+</center>
+
+web.xml 
+---------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+ 
+ <servlet>
+ 	<servlet-name>ABC</servlet-name>
+ 	<jsp-file>/process.jsp</jsp-file>
+  </servlet>
+ <servlet-mapping>
+ 	<servlet-name>ABC</servlet-name>
+ 	<url-pattern>/test</url-pattern>
+ </servlet-mapping>
+ 
+ <context-param>
+ 	<param-name>driver</param-name>
+ 	<param-value>oracle.jdbc.driver.OracleDriver</param-value>
+ </context-param> 
+
+ <welcome-file-list>
+ 	<welcome-file>index.html</welcome-file>
+ </welcome-file-list>
+ 
+</web-app>
+
+
+process.jsp
+-----------
+<%@page import="java.util.*" %>
+<%
+	String val = application.getInitParameter("driver");
+	out.println(val);
+%>
+
+	<br>
+	
+<% 
+	Enumeration<String> e = application.getInitParameterNames();
+	while(e.hasMoreElements())
+	{
+		String s = e.nextElement();			
+		out.println(s);
+	}
+%>
+
+Request url
+----------
+	http://localhost:2525/JspApp16/
+
+
+session	object 
+----------------
+It is a implicit object of type HttpSession.
+
+It is created by the web container.
+
+It is used to add, remove and read attributes to/from session.
+
+Deployment Directory Structure 
+-------------------------------
+JspApp17
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---form.html 
+	|---first.jsp
+	|---second.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path. 
+	
+form.html
+---------
+
+<form action="first.jsp">
+	
+	Name: <input type="text" name="t1"/> 
+	
+	<input type="submit" value="submit"/>
+	
+</form>
+
+first.jsp 
+----------
+
+<%
+	String name = request.getParameter("t1");
+
+    session.setAttribute("pname",name);
+%>
+<br>
+<a href="second.jsp"> Click Here </a>
+
+second.jsp
+-----------
+<%
+	String name = (String)session.getAttribute("pname");
+	out.println("Welcome :"+name);
+%>
+
+web.xml 
+---------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  
+  <welcome-file-list>
+  	<welcome-file>form.html</welcome-file>
+  </welcome-file-list>
+  
+</web-app>
+
+Request url
+----------
+	http://localhost:2525/JspApp17/
+
+
+pageContext object
+---------------------
+It is a implicit object of type PageContext.
+
+It is created by the web container.
+
+It is used to add, remove and read attributes to/from session with following scopes.
+
+ex:
+	1) Page Scope 
+	2) Request Scope 
+	3) Session Scope 
+	4) Application Scope 
+
+
+Deployment Directory Structure 
+-------------------------------
+JspApp18
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---form.html 
+	|---first.jsp
+	|---second.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path. 
+	
+form.html
+----------
+<form action="first.jsp">
+	
+	Name: <input type="text" name="t1"/> 
+	
+	<input type="submit" value="submit"/>
+	
+</form>
+
+first.jsp 
+---------
+<%
+	String name = request.getParameter("t1");
+
+    pageContext.setAttribute("pname",name,pageContext.SESSION_SCOPE);
+%>
+<br>
+<a href="second.jsp"> Click Here </a>
+
+second.jsp
+-----------
+<%
+	String name = (String)pageContext.getAttribute("pname",pageContext.SESSION_SCOPE);
+	out.println("Hey! Welcome :"+name);
+%>
+
+Request url
+-----------
+	http://localhost:2525/JspApp17/
+
+
+
+
+
+How to deploy web application in Tomcat server 
+===============================================
+step1:
+-----
+	Make sure maven/dynamic web project is ready.
+
+step2:
+------
+	Convert maven/dynamic web project to war file.	
+
+step3:
+------
+	Goto Tomcat "config/server.xml" file and change HTTP-Connector port to 2525.
+
+
+step4:
+-----
+	Launch Tomcat server from "Tomcat/bin" folder.
+	
+step5:
+-----
+	Goto Tomcat admin console page.
+	ex:
+		http://localhost:2525	
+
+step6:
+-----
+	Goto Manager App and login to tomcat server.
+	ex:
+		username : admin 
+		password : admin 
+
+step7:
+------
+	Deploy the war file in Tomcat server.
+
+step8:
+------
+	Click to the project which is deploy. 
+
+
+					DAY==7
+					======
+
+Q) What is the difference between GIT and GITHUB ? 
+
+GIT					GITHUB 
+-----					-------
+It is a distributed version control 	It is a hosting server for GIT.
+system which is used to track the 
+changes in each file of a project.
+
+It is a software.			It is a service.
+
+It is locally need to be installed.	It is hosted on web.
+
+It is a command Line.			It is a GUI (Graphica User Interface). 
+
+It contains local repository.		It contains remote repository.
+
+
+GIT Stages 
+==========
+We have three stages in GIT.
+
+1) Working Directory 
+
+2) Staging Area 
+
+3) Repository 
+
+Diagram: jsp7.1
+
+Steps to push the code to GITHUB 
+================================
+step1:
+------
+	Create a account in GITHUB.
+	ex:
+		https://github.com	
+
+step2:
+------
+	Login to GITHUB using credentials.
+	ex:
+		Enter username : NiyazulHasan
+		Enter password : *******
+
+step3:
+------
+	Create a remote repository.
+	ex:
+		https://github.com/NiyazulHasan/batch51
+
+step4:
+-----
+	Download and install GIT Software.
+	ex:
+		https://git-scm.com/downloads
+
+step5:
+------
+	Create a "myfolder" on desktop.
+
+step6:
+------
+	Open GIT bash from "myfolder".
+	
+step7:
+------
+	Initialized empty GIT repository.
+	ex:
+		git init 
+
+step8:
+------
+	Add the files inside myfolder(working directory).
+
+step9:
+------
+	Check GIT status.
+	ex:
+		git status 
+
+step10:
+------
+	Change GIT branch.
+	ex:
+		git branch --move master main 
+step11:
+-------
+	Add the files from working directory to staging area.
+	ex:	
+		git add .
+
+step12:
+------
+	Commit the changes.
+	ex:
+		git commit -m "core java notes"
+
+step13:
+-------
+	Add remote repository to origin main.
+	ex:
+		git remote add origin https://github.com/NiyazulHasan/batch51
+
+step14:
+------
+	Push the code to remote repository.
+	ex:
+		git push -f origin main 
+
+step15:
+------
+	Refresh the remote repository in GITHUB.
+
+
+Steps to pull the code from GITHUB 
+==================================
+step1:
+-----
+	Create a "demo" folder on desktop.
+
+step2:
+-----
+	Open GIT Bash from "demo" folder.
+
+step3:
+------
+	Initialized git empty repository.
+	ex:
+		git init 
+step4:
+------
+	Make a pull request.
+	ex:
+		git pull https://github.com/NiyazulHasan/batch51
+
+
+
+Junit 
+=====
+Junit is a unit testing framework.
+
+Junit is used to perform unit testing in java.
+
+Unit testing means a piece of code working as per requirement or not.
+
+The latest version is Junit5.
+
+Junit is very important for TDD (Test Driven Development).
+
+To perform unit testing we need to create test cases or test suit.
+
+
+Project Structure 
+-----------------
+JunitProject 
+|
+|---src/main/java
+|	|
+	|---com.ihub.www
+		|
+		|---Demo.java
+
+|---src/main/resources
+|
+|---src/test/java
+	|
+	|----com.ihub.www
+		|
+		|---DemoTest.java
+|	
+|---pom.xml 
+
+
+Steps to perform unit testing
+=============================
+step1:
+------
+	Create a simple maven archetype project.
+
+step2:
+-------
+	create a com.ihub.www package inside "src/main/java".
+
+step3:
+------
+	Create a App.java file inside "com.ihub.www" package.
+
+Demo.java
+---------
+package com.ihub.www;
+
+public class Demo 
+{
+	public int sum(int a,int b)
+	{
+		return a+b;
+	}
+	
+	public String concatinate(String str1,String str2)
+	{
+		return str1+str2;
+	}
+}
+
+
+step4:
+-----
+	Create a Test file i.e DemoTest.java.
+	ex:
+		right click to App.java file --> new --> others -->
+		Junit --> test case --> Next --> select the methods for 
+		test cases --> finish.
+
+
+step5:
+-----
+	Add unit testing logic inside DemoTest.java file.
+
+AppTest.java
+------------
+package com.ihub.www;
+
+import static org.junit.Assert.*;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
+public class DemoTest {
+
+	Demo d=null;
+	
+	@Before
+	public void setUp() throws Exception {
+		d=new Demo();
+	}
+
+	@After
+	public void tearDown() throws Exception {
+		
+		
+	}
+
+	@Test
+	public void testSum() {
+		int result=d.sum(10,20);
+		assertEquals(50, result);
+	}
+
+	@Test
+	public void testConcatinate() {
+		String result=d.concatinate("ihub", "talent");
+		assertEquals("ihubtalent",result);
+	}
+
+}
+
+
+step6:
+-----
+	Run the junit test cases.
+	ex:
+		Right click to AppTest.java file --> run as --> Junit test case.
+
+Note:
+-----
+	Green color indicates unit test case is passed.
+	Brown color indicates unit test case is failed.
+
+
+
+
+								Day==8
+								=======
+
+
+
+Q) How to display multiple pages in a single page?
+
+Diagram: jsp8.1
+
+Deployment Directory Structure 
+-------------------------------
+JspApp19
+|
+|---Java Resources
+|
+|---WebContent
+	|
+	|---header.jsp
+	|---footer.jsp 
+	|---left.jsp 
+	|---welcome.jsp 
+	|---mainpage.jsp 
+	|---sports.jsp 
+	|---news.jsp 
+	|---WEB-INF
+		|
+		|---web.xml 
+Note:
+-----
+In above application we need to add "servlet-api.jar" file in project build path.
+
+header.jsp 
+-----------
+<center>
+	<h2 style="color:blue;"> QualityThought</h2>
+</center>
+
+footer.jsp 
+----------
+<center>
+	<small style="color:blue;"> CopyRight &copy; All Right Reserved - 2025 </small>
+</center>
+
+left.jsp 
+--------
+<center>
+	<h3>
+		<a href="mainpage.jsp?t1=sports"> sports </a>
+	</h3>
+	
+	<h3>
+		<a href="mainpage.jsp?t1=news"> news </a>
+	</h3>
+</center>
+
+welcome.jsp 
+------------
+<center>
+	<h2> Welcome to QualityThought </h2>
+</center>
+
+sports.jsp
+-----------
+<center>
+	<h2>
+		 Tomorrow India and Australia ODI Match 
+	</h2>
+</center>
+
+news.jsp 
+----------
+<center>
+	<h2>
+		 All schools and colleges are closed due to Diwali Festival
+	</h2>
+</center>
+
+mainpage.jsp 
+------------
+
+<table width="100%" height="100%" border="1">
+		<tr height="20%" bgcolor="cyan">
+			<td colspan="2">
+				<jsp:include page="header.jsp"/>
+			</td>
+		</tr>
+		<tr height="70%">
+			<td width="30%" bgcolor="#dfe6e9">
+				<jsp:include page="left.jsp"/>
+			</td>
+			<td width="70%">
+			<%
+				String value = request.getParameter("t1");
+				if(value==null)
+				{
+			%>
+					<jsp:include page="welcome.jsp"/>
+			<% 
+				}
+				else if(value.equals("sports"))
+				{
+			%>
+					<jsp:include page="sports.jsp"/>
+			<%	
+				}
+				else if(value.equals("news"))
+				{
+			%>
+					<jsp:include page="news.jsp"/>
+			<% 	
+				}
+			%>
+			</td>	
+		</tr>
+		<tr height="10%" bgcolor="cyan">
+			<td colspan="2">
+				<jsp:include page="footer.jsp"/>
+			</td>
+		</tr>
+</table>
+
+web.xml 
+-------
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+ 
+ <welcome-file-list>
+ 	<welcome-file>mainpage.jsp</welcome-file>
+ </welcome-file-list> 
+ 
+</web-app>
+
+Request url
+-----------
+	http://localhost:2525/JspApp19/
+
+
+
+
+Q) What is the difference between map() and flatMap() in Stream API?
+
+map()					flatMap()
+------					----------
+It is used for mapping.			It is used for mapping and flatenning.
+
+It produces stream of value.		It produces stream of stream value.
+
+ex:
+---
+package com.ihub.www;
+
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+public class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = new ArrayList<>();
+		list.add(5);
+		list.add(2);
+		list.add(9);
+		list.add(4);
+		
+		List<Integer> newList = list.stream().map(i-> i+10).collect(Collectors.toList());
+		newList.forEach(ele -> System.out.print(ele+" "));
+	}
+}
+
+
+ex:
+--
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+public class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<List<Integer>> list = new ArrayList<>();
+		list.add(Arrays.asList(1,2,3));
+		list.add(Arrays.asList(4,5));
+		list.add(Arrays.asList(6));
+		
+		List<Integer> newList = list.stream().flatMap(i-> i.stream()).collect(Collectors.toList());
+		newList.forEach(ele -> System.out.print(ele+" "));
+	}
+}
+
+
+
+Mobile Pattern 
+==============
+
+First 9 lines consists the numbers in lock pattern (3*3 matrix)
+10th line of input consits of one value which represent phone lock pattern
+
+output:
+	print valid if the pattern lock matches else print invalid
+
+constraints: 
+	given value input must consists of only 5 characters. if not print invalid input.
+
+The given value consists of only numerics characters (0-9)
+
+For better understanding you can look below
+
+1 2 3
+4 5 6
+7 8 9
+
+ex:
+---
+
+import java.util.LinkedHashSet;
+import java.util.Scanner;
+import java.util.Set;
+public class Test  
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		
+		Set<Integer> matrix = new LinkedHashSet<>();
+		
+		for(int i=1;i<=9;i++)
+		{
+			int n = sc.nextInt();
+			matrix.add(n);
+		}
+		
+		//consume new line 
+		sc.nextLine();
+		
+		String pattern = sc.nextLine().trim();  // 17356
+		
+		if(pattern.length()!=5)
+		{
+			System.out.println("Invalid");
+			return;
+		}
+		
+		//check pattern contains only digit 
+		for(int i=0;i<pattern.length();i++)
+		{
+			char ch = pattern.charAt(i);
+			if(!Character.isDigit(ch))
+			{
+				System.out.println("Invalid");
+				return;
+			}
+			
+			//check pattern matching in the matrix 
+			int digit = Character.getNumericValue(ch);
+			if(!matrix.contains(digit))
+			{
+				System.out.println("Invalid");
+				return;
+			}
+		}
+		
+		System.out.println("Valid");
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

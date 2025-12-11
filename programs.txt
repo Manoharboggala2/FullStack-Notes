@@ -1,0 +1,129 @@
+1.HCF Without Recursion
+=========================
+
+import java.util.Scanner;
+
+public class HCFWithoutRecursion {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter first number: ");
+        int a = sc.nextInt();
+
+        System.out.print("Enter second number: ");
+        int b = sc.nextInt();
+
+        // Using Euclidean Algorithm (Loop)
+        while (b != 0) {
+            int temp = b;
+            b = a % b;
+            a = temp;
+        }
+
+        System.out.println("HCF = " + a);
+    }
+}
+
+2.Remove Outermost Parentheses
+Example 1:
+
+Input: s = "(()())(())"
+Output: "()()()"
+Explanation: 
+The input string is "(()())(())", with primitive decomposition "(()())" + "(())".
+After removing outer parentheses of each part, this is "()()" + "()" = "()()()".
+Example 2:
+
+Input: s = "(()())(())(()(()))"
+Output: "()()()()(())"
+Explanation: 
+The input string is "(()())(())(()(()))", with primitive decomposition "(()())" + "(())" + "(()(()))".
+After removing outer parentheses of each part, this is "()()" + "()" + "()(())" = "()()()()(())".
+Example 3:
+
+Input: s = "()()"
+Output: ""
+Explanation: 
+The input string is "()()", with primitive decomposition "()" + "()".
+After removing outer parentheses of each part, this is "" + "" = "".
+ 
+solution:
+=========
+
+class Solution {
+    public String removeOuterParentheses(String s) 
+    {
+        StringBuilder sb=new StringBuilder();
+        int level=0;
+        for(char ch:s.toCharArray())
+        {
+            if(ch=='(')
+            {
+                if(level>0){
+                    sb.append(ch);
+                }
+                level++;
+            }
+            else if(ch==')')
+            {
+                level--;
+                if(level>0)
+                {
+                    sb.append(ch);
+                }
+            }
+            
+
+        }
+        return sb.toString();
+        
+    }
+}
+
+
+3.Given an array arr[]. Rotate the array to the left (counter-clockwise direction) by d steps, where d is a positive integer. Do the mentioned change in the array in place.
+
+Note: Consider the array as circular.
+
+Examples :
+
+Input: arr[] = [1, 2, 3, 4, 5], d = 2
+Output: [3, 4, 5, 1, 2]
+Explanation: when rotated by 2 elements, it becomes 3 4 5 1 2.
+Input: arr[] = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20], d = 3
+Output: [8, 10, 12, 14, 16, 18, 20, 2, 4, 6]
+Explanation: when rotated by 3 elements, it becomes 8 10 12 14 16 18 20 2 4 6.
+Input: arr[] = [7, 3, 9, 1], d = 9
+Output: [3, 9, 1, 7]
+Explanation: when we rotate 9 times, we'll get 3 9 1 7 as resultant array.
+
+Answer
+=======
+class Solution {
+    static void rotateArr(int arr[], int d) {
+        int n = arr.length;
+        d = d % n;
+
+        int[] temp = new int[n];
+
+        // Copy elements from d to n-1
+        for(int i = 0; i < n - d; i++) {
+            temp[i] = arr[d + i];
+        }
+
+        // Copy elements from 0 to d-1
+        for(int i = 0; i < d; i++) {
+            temp[n - d + i] = arr[i];
+        }
+
+        // Copy rotated array back to arr
+        for(int i = 0; i < n; i++) {
+            arr[i] = temp[i];
+        }
+
+        // Print final rotated array (single line)
+        for(int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}

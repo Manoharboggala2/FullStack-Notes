@@ -1,0 +1,6446 @@
+JavaScript 
+======================
+
+Q) What is the difference between Java and JavaScript?
+
+Java						JavaScript
+-------------					---------------
+It is a non-scripting language.			It is a scripting language.
+
+It is a strongly typed checking language.	It is a weakly typed checking language.
+
+We can run individually.			We can't run invidually.
+
+It is a object oriented programming language.	It is a object based programming language.
+
+It does not required browser window for 	It requires browser window for execution.
+execution.
+
+It is a complex language.			It is a simple language.
+
+
+
+History of JavaScript 
+=====================
+Original name JavaScript is LiveScript.
+
+LiveScript was developed by Netscape Corporation in the year of 1991.
+
+In 1995,Branden Eich a popular scientist of Netscape Corporation  renamed LiveScript to JavaScript.
+
+The official name of JavaScript is ECMA Script.
+
+ECMA stands for Europeon Company Manufacturer Association.
+
+
+
+
+Advantages of JavaScript 
+========================
+1) It is used to develop interactive web pages.
+
+2) It is used to display dialog boxes and pop-up boxes.
+
+3) It is used to perform client side form validation.
+
+4) It is used to add dynamic content in our web page.
+
+5) It supports objects like Arrays, Strings, RegularExpression, Date and etc.
+
+6) It supports cookies.
+
+7) It is easy to learn and use.
+
+8) Rich User Interfaces.
+
+9) Asynchronous operations.
+
+and etc.
+
+
+
+JavaScript Syntax
+================
+<script type="text/javascript"   lang="javascript">
+	-
+	- // set of statements 
+	-
+</script>
+
+Note:
+-----
+	Here type and lang attributes are optional.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+</head>
+<body>
+		<script type="text/javascript" lang="javascript">
+			
+			document.write("Welcome to JavaScript");
+
+		</script>
+</body>
+</html>
+
+Note:
+-----
+	Markup language we can't use in scripting language directly. 
+	To overcome that limitation we need to use below code.
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+</head>
+<body>
+		<script>
+			
+			document.write("Welcome to JavaScript")
+			document.write("<br>");
+			document.write("This is Niyaz sir class")
+
+		</script>
+</body>
+</html>
+
+Note:
+-----
+	We can declare HTML and CSS code inside Javascript as given below.
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+</head>
+<body>
+		<script>
+			
+		document.write("<h1 style='text-align:center'>Welcome to JavaScript</h1>")
+			document.write("<br>");
+			document.write("<p style='font-size:50px;'>This is Niyaz sir class</p>")
+
+		</script>
+</body>
+</html>
+
+Note:
+----
+	If we keep HTML, CSS and JavaScript is a single place then it is called DHTML.
+	DHTML stands for Dynamic Hypertext Markup Language.
+
+
+
+
+JavaScript Engine 
+=================
+It allows to execute JavaScript code in a browser window.
+
+It is used to convert user understandable scripting language to machine understandable scripting language.
+
+Every browser contains javascript engine.
+
+We have following list of javaScript engines.
+
+ex:
+	Browser 	JavaScript Engine 
+	-------		-----------------
+	Chrome		V8 Engine 
+	Mozilla 	SpiderMonkey 
+	Edge		Chakra 
+	and etc.	 		
+
+
+
+
+Comments in JavaScript 
+======================
+Comments are created for documentation purpose.
+
+Comments are used to improve readability of our code.
+
+JavaScript engine does not display comments in a web page or a browser.
+
+We have two types of comments in JavaScript.
+
+1) Single Line Comment 
+---------------------
+	It is used to comment a single line.
+	ex:
+		// comment here 
+
+2) Multiple Line Comment 
+--------------------
+	It is more convenient because we can comment a single line as well as multiple lines.
+	ex:
+		/*
+			-
+			-  comment here 
+			-
+		*/
+
+					DAY==2
+					=======
+
+JavaScript output statement
+===========================
+It is used to display variables, expressions or userdefined statements.
+
+There are two output statements in JavaScript.
+
+1) document.write()
+------------------
+It is used to display the output on browser.
+ex:
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.write("First Output");
+		</script>
+	</body>	
+</html>
+
+2) console.log() 
+---------------
+It is used to display the output on browser console.
+To see the browser console we need to press F12 Function key.
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			console.log("Second Output");
+		</script>
+	</body>	
+</html>
+
+JavaScript variables 
+=====================
+A name given to a memory location is called variable.
+
+Purpose of variable is used to store the data.
+
+In JavaScript, variable is also known as identifier.
+
+We have same rules for variables as we have for identifiers.
+
+Rules to declare a variable 
+---------------------------
+Rule1:
+------
+	A variable name must and should starts with alphabet, underscore 
+	or dollar symbol but not with digit.
+	ex:
+		var a=10;
+		var _=20;
+		var $=30;
+
+Rule2:
+------
+	After first alphabet it can have any number of digits.
+	ex:
+		var a1234;
+
+Rule3:
+------
+	Every variable is a case sensitive.
+	ex:
+		var a;
+		var A;
+
+In JavaScript, we have two types of variables.
+
+1) Local variable
+
+2) Global variable 
+
+1) Local variable
+-----------------
+If we declare any variable inside a function or a block is called local variable.
+Local variable we can access with in the function.
+
+ex:1
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			function f1()
+			{
+				//local variable 
+				var i=10;
+				document.write(i);
+			}
+
+			f1();
+		</script>
+	</body>	
+</html>
+
+ex:2
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			function f1()
+			{
+				//local variable 
+				var i=10;
+				document.write(i+"<br>");
+			}
+			function f2()
+			{
+				document.write(i+"<br>");
+			}
+
+			f1();
+			f2(); // Error 
+		</script>
+	</body>	
+</html>
+
+2) Global variable
+-------------------
+If we declare a variable outside a function or a block is called global variable.
+Global variable we can access within the function and outside the function.
+
+ex:1
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			//global variable 
+			var i = 20;
+
+			function f1()
+			{
+				document.write(i+"<br>");
+			}
+
+			f1();
+		</script>
+	</body>	
+</html>
+
+ex:2
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			//global variable 
+			var i = 20;
+
+			function f1()
+			{
+				document.write(i+"<br>");
+			}
+			function f2()
+			{
+				document.write(i+"<br>");
+			}
+
+			f1();
+			f2();
+		</script>
+	</body>	
+</html>
+
+Types of JavaScript 
+===================
+We have two types of JavaScript.
+
+1) Internal JavaScript / Embedded JavaScript 
+
+2) External JavaScript / Seperate JavaScript 
+
+1) Internal JavaScript
+----------------------
+In internal JavaScript we will declare HTML code and JavaScript code in .html file.
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.write("Internal JavaScript");
+		</script>
+	</body>	
+</html>
+
+Advantages:
+
+> There is no confusion of multiple files.
+
+> We can understand HTML code and JavaScript code easily.
+
+Disadvantages:
+
+> If code is increase then it will increase the complexity.
+
+
+2) External JavaScript
+-----------------------
+In external JavaScript, we will declare HTML code in ".html" file and JavaScript code in ".js" file.
+
+ex:
+---
+
+index.html
+---------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+
+		<!-- add external javascript -->
+		<script lang="javascript" src="myscript.js"></script>
+		
+	</head>
+	<body>
+		<button onclick="f1()"> clickMe </button>
+	</body>	
+</html>
+
+myscript.js
+-----------
+function f1()
+{
+	document.write("External JavaScript");
+}
+
+Advantages:
+
+1) We can maintain HTML code and JavaScript code seperately.
+
+2) If code is increases then it won't increase the complexity.
+
+Disadvantages:
+
+1) There is a confusion of multiple files.
+
+JavaScript Datatypes 
+=====================
+JavaScript is a dynamically typed language so we don't need to define datatype at the time of variable declaration.
+
+To declare a variable we will use "var" keyword.
+
+JavaScript engine determines the datatype based on the assigned value.
+
+In JavaScript, datatypes are classified into two types.
+
+1) Primitive Datatypes 
+
+2) Non-Primitive Datatypes 
+
+
+1) Primitive Datatypes 
+-----------------------
+We have following list of primitive datatypes.
+ex:
+	Datatype	Description
+	--------	-----------
+	number 		It is used to represent number.
+	boolean 	It is used to represent boolean value.
+	string 		It is used to represent collection of characters.
+	null 		It is used to represent null.
+	undefined 	It is used to represent undefined.
+	bigInt		It is used to represent large number.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i = 10;
+			document.write(i+"<br>");
+
+			var j = 10.56;
+			document.write(j+"<br>");	
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i = true;
+			document.write(i+"<br>");
+
+			var j = false;
+			document.write(j+"<br>");	
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i = "Hi";
+			document.write(i+"<br>");
+
+			var j = 'Bye';
+			document.write(j+"<br>");	
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i = null;
+			document.write(i+"<br>");
+
+			var j ;
+			document.write(j+"<br>");	
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i = 99999999999999999n;
+			document.write(i);	
+		</script>
+	</body>	
+</html>
+
+
+
+
+
+2) Non-Primitive Datatypes
+--------------------------
+We have following list of non-primitive datatypes.
+
+ex:
+	Datatype	Description 
+	---------	----------
+	Object 		It is used to represent an instance through which we can 
+			access the members.
+
+	Array 		It is used to represent elements.
+		
+	RegEx 		It is used to represent regular expression.
+
+
+
+Q) What is the difference between null and undefined?
+
+null
+-----
+	It indicates a variable has been initialized as null.
+	ex:
+		var i = null;
+		document.write(i); 
+
+undefined 
+---------
+	It indicates a variable has not been initialized.
+	ex:
+		var i;
+		document.write(i);	
+
+Operators 
+=========
+Operator is a symbol which is used to perform some operations on operands.
+ex:
+	var c = a + b; 
+	
+	Here a, b and c are operands.
+	Here = and + are operators.
+
+We have following list of operators in JavaScript.
+
+1) Arithmetic operators 
+
+2) Conditional operators 
+
+3) Bitwise operators 
+
+4) Logical operators 
+
+5) Assignment operators 
+
+6) Special operators 
+
+1) Arithmetic operators 
+-----------------------
+We have following list of arithmetic operators.
+
+ex:
+	Operator	Description
+	--------	-----------
+	%		Modules 
+	/		Division 
+	*		Multiplication 
+	+		Addition
+	-		Subtraction 
+	++		Increment 
+	--		Decrement 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.write((10%3)+"<br>"); // 1 
+
+			document.write((10%2)+"<br>"); // 0
+
+			document.write((10%20)+"<br>"); //10 
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.write((10/3)+"<br>"); // 3.3
+
+			document.write((10/2)+"<br>"); // 5
+
+			document.write((10/20)+"<br>"); //0.5 
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.write((10*3)+"<br>"); // 30
+
+			document.write((10+2)+"<br>"); // 12
+
+			document.write((10-20)+"<br>"); //-10
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i = 5;
+
+			var j = i++ + i++; // 5 + 6 
+
+			document.write(i+" "+j); // 7  11
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i = 5;
+
+			var j = ++i + ++i; //  6 + 7 
+
+			document.write(i+" "+j); // 7  13
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i = 2;
+
+			var j = i-- + i--; // 2 + 1 
+
+			document.write(i+" "+j); // 0 3
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i = 2;
+
+			var j = --i + --i; // 1 + 0 
+
+			document.write(i+" "+j); // 0 1 
+		</script>
+	</body>	
+</html>
+
+
+									DAY=3
+									======
+
+
+6) Special operators
+====================
+We have following list of special operators.
+ex:
+	Operator	Description 
+	------		-----------
+	?:		Conditional 
+	new		It is used to create a instance
+	typeof		It is used to check type of an object.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+				(true)?document.write("Welcome"):document.write("Bye");
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+				(0)?document.write("Welcome"):document.write("Bye");
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+				(-1)?document.write("Welcome"):document.write("Bye");
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+				var i = 10;
+				document.write(typeof(i)+"<br>"); // number 
+
+				var j = "Hi";
+				document.write(typeof(j)+"<br>"); // String 
+
+				var k = true;
+				document.write(typeof(k)+"<br>"); // boolean 	
+
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+				var i = 10n;
+				document.write(typeof(i)+"<br>"); // bigint
+
+				var j = null;
+				document.write(typeof(j)+"<br>"); // Object 
+
+				var k ;
+				document.write(typeof(k)+"<br>"); // undefined	
+		</script>
+	</body>	
+</html>
+
+
+Q) Write a program to find out given number is even or odd?
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var str = prompt("Enter the number :");	
+			var n = parseInt(str);
+
+	((n&1)==0)?document.write("It is even"):document.write("It is odd");				
+
+		</script>
+	</body>	
+</html>
+
+JavaScript If Else Stmt 
+========================
+We have three forms of JavaScript If Else stmt.
+
+1) If stmt 
+
+2) If Else stmt 
+
+3) If Else IF stmt 
+
+1) If stmt 
+-----------
+It evaluates the code only if our condition is true.
+
+syntax:
+-------
+	if(condition)
+	{
+		-
+		-  //code to be execute 
+		-
+	}
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			if(0,1,2,3,4,5)
+			{
+				document.write("Hi"); // Hi 
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			if(5,4,3,2,1,0)
+			{
+				document.write("Hi");
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			if(0 === false)
+			{
+				document.write("Hi");
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var a=5,b=10;
+			if(a>b)
+				document.write(a+" is greatest");
+
+			if(b>a)
+				document.write(b+" is greatest")
+		</script>
+	</body>	
+</html>
+
+
+2) If Else stmt 
+-----------------
+It is used to evaluate the code either our condition is true or false.
+
+syntax:
+------
+	if(condition)
+	{
+		- // code to be execute if cond is true 
+	}
+	else
+	{
+		- // code to be execute if cond is false 
+	}
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			if((5>2) && (6<10))
+				document.write("Welcome");
+			else
+				document.write("Thankyou");
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			if((5>20) && (6<10))
+				document.write("Welcome");
+			else
+				document.write("Thankyou");
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			if(document.write("hello"))
+				document.write("Welcome");
+			else
+				document.write("Thankyou");
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i = document.write("ihub");
+			document.write(i); // ihubundefined
+
+		</script>
+	</body>	
+</html>
+
+
+Q) Write a program to find out given number is positive or negative?
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var n = parseInt(prompt("Enter the number "));
+			if(n!=0)
+			{
+				if(n>0)
+				{
+					document.write("It is positive number <br>");
+					throw new Error("Exiting the script");
+				}
+				document.write("It is negative number <br>");
+			}
+
+		</script>
+	</body>	
+</html>
+
+3) If Else If stmt 
+------------------
+It is used to evaluate the code based on multiple conditions.
+
+syntax:
+------
+	if(cond1)
+	{
+		- //code to be execute if cond1 is true 
+	}
+	else if(cond2)
+	{
+		- //code to be execute if cond2 is true 
+	}
+	else if(cond3)
+	{
+		- //code to be execute if cond3 is true 
+	}
+	else
+	{
+		- //code to be execute if all conditions are false.
+	}
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var n = parseInt(prompt("Enter the option :"));
+			if(n==100)
+				document.write("It is a police number");
+			else if(n==103)
+				document.write("It is a enquiry number");
+			else if(n==108)
+				document.write("It is emergency number");
+			else
+				document.write("Invalid option");
+
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var ch = prompt("Enter the alphabet :");
+			if(ch=='a')
+				document.write("It is a vowel");
+			else if(ch=='e')
+				document.write("It is a vowel");
+			else if(ch=='i')
+				document.write("It is a vowel");
+			else if(ch=='o')
+				document.write("It is a vowel");
+			else if(ch=='u')
+				document.write("It is a vowel");
+			else
+				document.write("It is not a vowel");
+
+		</script>
+	</body>	
+</html>
+
+JavaScript switch case 
+======================
+It is used to evaluate the code based on multiple conditions.
+It is similar to if else if stmt.
+A switch case used to read options from the enduser.
+syntax:
+------
+	switch(condition/expression)
+	{	
+		case value1: //code to be execute
+			     break stmt;	
+		case value2: //code to be execute
+			     break stmt;
+
+		-
+		-
+		default:  //code to be execute if all cases are false.
+	}
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var n = parseInt(prompt("Enter the number"));
+			switch(n)
+			{
+				case 100: 	document.write("It is police number");
+					  		break;
+				case 103: 	document.write("It is enquiry number");
+					  		break;
+				case 108: 	document.write("It is emergency number");
+					  		break;
+				default :   document.write("invalid option");
+			}
+
+		</script>
+	</body>	
+</html>
+
+Note:
+-----
+Declaration of break stmt is optional in switch case . But if we won't declare break statement then from where our condition is satisfied from there all cases will be executed.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var n = parseInt(prompt("Enter the option"));
+			switch(n)
+			{
+				case 100: 	document.write("It is police number <br>");
+					  		//break;
+				case 103: 	document.write("It is enquiry number <br>");
+					  		//break;
+				case 108: 	document.write("It is emergency number <br>");
+					  		//break;
+				default :   document.write("invalid option");
+			}
+
+		</script>
+	</body>	
+</html>
+
+JavaScript Loops 
+=================
+We have four types of loops in JavaScript.
+
+1) do while loop
+
+2) while loop 
+
+3) for loop 
+
+4) for in loop 
+
+1) do while loop
+------------------
+It evaluates the code how long our condition is true.
+
+syntax:
+------
+	do
+	{	
+		-
+		-//code to be execute
+		-
+	}while(condition);
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i=1;
+			do
+			{
+				document.write(i+" "); // infinite 1 
+				
+			}while(i<=10);
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i=1;
+			do
+			{
+				document.write(i+" ");//1 2 3 4 5 6 7 8 9 10
+
+				i++;
+
+			}while(i<=10);
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i=11;
+			do
+			{
+				document.write(i+" ");//11
+
+				i++;
+
+			}while(i<=10);
+		</script>
+	</body>	
+</html>
+
+Q) Write a program to perform sum of 10 natural numbers?
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i=1,sum=0;
+			do
+			{
+				sum+=i;
+				i++;
+			}while(i<=10);
+			
+			document.write(sum);
+		</script>
+	</body>	
+</html>
+
+									DAY=4
+									======
+
+2) while loop 
+===========
+It evalutes the code how long our condition is true.
+
+syntax:
+-------
+	while(condition)
+	{
+		-
+		- // code to be execute 
+		-	
+	}
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i=1;
+			while(i<=10)
+			{
+				document.write(i+" ");//1 2 3 4 5 6 7 8 9 10
+				i++;
+			}
+		</script>
+	</body>	
+</html>
+
+Q) Write a program to display reverse of a given number?
+
+input:
+	123
+output:
+	321
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var n = parseInt(prompt("Enter the number "));
+			var rem,rev=0;
+			while(n>0)
+			{
+				rem = n%10;
+				rev = rev*10+rem;
+				n = parseInt(n/10);	
+			}
+			document.write(rev);
+		</script>
+	</body>	
+</html>
+
+3) for loop 
+===========
+It evaluates the code how long our condition is true.
+
+syntax:
+-------
+	for(initialization;condition;increment/decrement)
+	{
+		-
+		- //code to be execute
+		-
+	}
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			for(var i=1;i<=10;i++)
+			{
+				document.write(i+" ");
+			}
+		</script>
+	</body>	
+</html>
+
+Q) Write a program to find out factorial of a given number?
+
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var n = parseInt(prompt("Enter the number :")); // 5
+			var fact = 1;
+			for(var i=n;i>=1;i--)
+			{
+				fact *=i;
+			}
+			document.write(fact);
+		</script>
+	</body>	
+</html>
+
+4) for IN loop 
+================
+It is used to iterate the elements from array.
+
+syntax:
+-------
+	for (var var_name in array_name)
+	{
+		-
+		- // code to be execute 
+		-
+	}
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var arr  = [10,20,30];
+
+			for(var i in arr)
+			{
+				document.write(arr[i]+" ");
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var arr  = ["hi","hello","bye"];
+
+			for(var i in arr)
+			{
+				document.write(arr[i]+" ");
+			}
+		</script>
+	</body>	
+</html>
+
+Loop Patterns
+=============
+1)
+* * * * 
+* * * * 
+* * * * 
+* * * * 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			//rows
+			for(var i=1;i<=4;i++)
+			{
+				//cols
+				for(var j=1;j<=4;j++)
+				{
+					document.write("* ");
+				}
+				//new line 
+				document.write("<br>");
+			}
+		</script>
+	</body>	
+</html>
+
+2)
+*
+* *
+* * * 
+* * * * 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			//rows
+			for(var i=1;i<=4;i++)
+			{
+				//cols
+				for(var j=1;j<=i;j++)
+				{
+					document.write("* ");
+				}
+				//new line 
+				document.write("<br>");
+			}
+		</script>
+	</body>	
+</html>
+
+3)
+      * 
+    * * 
+  * * * 
+* * * * 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			//rows
+			for(var i=1;i<=4;i++)
+			{
+				//space 
+				for(var j=4;j>i;j--)
+				{
+					document.write("&nbsp;&nbsp; ");
+				}
+				//cols
+				for(var j=1;j<=i;j++)
+				{
+					document.write("* ");
+				}
+				//new line 
+				document.write("<br>");
+			}
+		</script>
+	</body>	
+</html>
+
+4)
+      *
+    * * * 
+  * * * * * 
+* * * * * * * 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			//rows
+			for(var i=1;i<=4;i++)
+			{
+				//space 
+				for(var j=4;j>i;j--)
+				{
+					document.write("&nbsp;&nbsp; ");
+				}
+				//cols
+				for(var j=1;j<=i;j++)
+				{
+					document.write("* ");
+				}
+				//cols
+				for(var j=i-1;j>=1;j--)
+				{
+					document.write("* ");
+				}
+				//new line 
+				document.write("<br>");
+			}
+		</script>
+	</body>	
+</html>
+
+JavaScript Functions 
+====================
+A function is a block of code which is enclosed in a curly braces i.e {}.
+
+To declare a function in JavaScript we will use function keyword followed by a name and paranetheses i.e ().
+
+JavaScript function name can have alphabets, underscore or dollar symbol as we have same rules for identifiers.
+
+JavaScript function is executed in following ways.
+
+1) When it is called 
+
+2) When event is occured 
+
+3) Self invocation
+
+1) When it is called 
+--------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			function f1()
+			{
+				document.write("F1-Function");
+			}
+
+			//calling 
+			f1();
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			function f1()
+			{
+				document.bgColor="#FFFF00";
+			}
+
+			//calling 
+			f1();
+		</script>
+	</body>	
+</html>
+
+2) When event is occured 
+------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<button onclick="f1()"> click me </button>
+		<script>
+			function f1()
+			{
+				document.write("F1-Function");
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<script>
+			function f1()
+			{
+				document.write("F1-Function");
+			}
+		</script>
+	</head>
+	<body>
+		<button onclick="f1()"> click me </button>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<script>
+			function f1()
+			{
+				document.bgColor="#FFFF00";
+			}
+		</script>
+	</head>
+	<body>
+		<button onclick="f1()"> click me </button>
+	</body>	
+</html>
+
+In JavaScript , every function is a case sensitve.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			function f1()
+			{
+				document.write("F1-Function");
+			}
+			//calling 
+			f1();
+			F1();
+		</script>
+	</body>	
+</html>
+
+In JavaScript, one function can called to another function.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			function f1()
+			{
+				document.write("F1-Function <br>");
+				f2();
+			}
+			function f2()
+			{
+				document.write("F2-Function <br>");
+			}
+
+			//calling 
+			f1();
+
+		</script>
+	</body>	
+</html>
+
+There are four ways to declare JavaScript functions.
+
+1) No returntype with No argument function 
+
+2) No returntype with argument function 
+
+3) With returntype with No argument function
+
+4) With returntype with argument function 
+
+1) No returntype with No argument function
+-------------------------------------------
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			function f1()
+			{
+				document.write("Function1");
+			}
+			f1();
+		</script>
+	</body>	
+</html>
+
+2) No returntype with argument function 
+--------------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			function f2(a,b)
+			{
+				document.write(a+b);
+			}
+			f2(10,20);
+		</script>
+	</body>	
+</html>
+
+3) With returntype with No argument function
+-------------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			function f3()
+			{
+				return "Welcome to JavaScript";
+			}
+			document.write(f3());
+		</script>
+	</body>	
+</html>
+
+4) With returntype with argument function 
+------------------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			function f3(a,b)
+			{
+				return a+b;
+			}
+			document.write(f3(10,20));
+		</script>
+	</body>	
+</html>
+
+											DAY=5
+											======
+
+JavaScript Recursion 
+====================
+Recursion is a programming technique in which a function call itself for many number of times to solve complex program by breaking down into small or subproblems.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			function f1(i)
+			{
+				if(i<=10)
+				{
+					document.write(i+" ");
+					f1(i+1);
+				}
+			}
+
+			f1(1);
+			
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var n = parseInt(prompt("Enter the number "));
+			function factorial(n)
+			{
+				if(n==0)
+					return 1;
+				return n * factorial(n-1);	
+			}
+			document.write(factorial(n));
+		</script>
+	</body>	
+</html>
+
+JavaScript Closure 
+==================
+JavaScript closure is a functions bundled together along with lexical scope.
+
+JavaScript closure is created whenever function is created.
+
+In JavaScript closure, inner function can access the data of outer function.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			//lexical scope 
+
+			var a=10;
+			function f1()
+			{
+				var b=20;
+				function f2()
+				{
+					var c=30;
+					document.write(a+" "+b+" "+c);	
+				}
+				f2();
+			}
+			f1();
+			
+		</script>
+	</body>	
+</html>
+
+Types of functions in JavaScript 
+================================
+We have three types of functions in JavaScript.
+
+1) Named Function 
+
+2) Anonymous Function 
+
+3) Arrow Function 
+
+1) Named Function 
+-----------------
+It contains name at the time of declaration.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			function f1()
+			{
+				document.writeln("Named Function");
+			}
+			f1();
+		</script>
+	</body>	
+</html>
+
+
+2) Anonymous Function
+----------------------
+It does not contains name at the time of declaration.
+Anonymous function is used by JavaScript dynamically.
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var f1=function()
+			{
+				document.writeln("Anonymous Function");
+			}
+			f1();
+		</script>
+	</body>	
+</html>
+
+
+3) Arrow Function 
+------------------
+According to ES6 standards it is recommanded to use arrow function.
+It is a concise ways to declare the functions in JavScript.
+Arrow functions are more secure when compare to named and anonymous function.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var f1=()=>
+			{
+				document.writeln("Arrow Function");
+			}
+			f1();
+		</script>
+	</body>	
+</html>
+
+JavaScript Object 
+=================
+JavaScript object is an entity having state and behaviours.
+
+In general, it is a collection of properties and functions.
+
+There are three ways to declare javascript functions.
+
+1) Using Object literal.
+
+2) By creating instance of an Object i.e using new operator 
+
+3) By creating Object constructor i.e using new operator  
+
+1) Using Object literal
+-----------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var emp = 
+			{
+				eid:101,
+				ename:"Alan",
+				esal:10000,
+				details	: function(){ return "My Details Function"}
+			}
+			document.write("Employee Id :"+emp.eid+"<br>");
+			document.write("Employee Name :"+emp.ename+"<br>");	
+			document.write("Employee Salary :"+emp.esal+"<br>");
+			document.write(emp.details()+"<br>");	
+		</script>
+	</body>	
+</html>
+
+2) By creating instance of an Object
+-------------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var emp = new Object();
+			emp.eid=201;
+			emp.ename="Jackline";
+			emp.esal=2000;
+			emp.details=function(){return "Details"}
+
+			document.write("Employee Id :"+emp.eid+"<br>");
+			document.write("Employee Name :"+emp.ename+"<br>");	
+			document.write("Employee Salary :"+emp.esal+"<br>");
+			document.write(emp.details()+"<br>");	
+		</script>
+	</body>	
+</html>
+
+3) By creating Object constructor 
+----------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			function emp(eid,ename,esal,details)
+			{
+				this.eid=eid;
+				this.ename=ename;
+				this.esal=esal;
+				this.details=details;
+			}
+		var e = new emp(301,"Jose",3000, function(){return "My Function"});
+
+			document.write("Employee Id :"+e.eid+"<br>");
+			document.write("Employee Name :"+e.ename+"<br>");	
+			document.write("Employee Salary :"+e.esal+"<br>");
+			document.write(e.details());
+				
+		</script>
+	</body>	
+</html>
+
+JavaScript Arrays 
+==================
+JavaScript array is a collection of similar elements.'
+
+Array index always starts with zero because it is a logical process.
+
+In JavaScript, there are three ways to create JavaScript Arrays.
+
+1) By using Array literal.
+
+2) By creating instance of an Array i.e using new operator.
+
+3) By creating Array constructor i.e using new operator 
+
+1) By using Array literal
+--------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var arr = [10,20,30];
+
+			for(var i in arr)
+			{
+				document.write(arr[i]+" ");
+			}				
+		</script>
+
+	</body>	
+</html>
+
+2) By creating instance of an Array
+----------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var arr = new Array();
+			arr[0]=10;
+			arr[1]=20;
+			arr[2]=30;
+			arr[3]=40;
+			
+			for(var i in arr)
+			{
+				document.write(arr[i]+" ");
+			}				
+		</script>
+
+	</body>	
+</html>
+
+3) By creating Array constructor
+---------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var arr = new Array(1,8,2,9);
+			
+			for(var i in arr)
+			{
+				document.write(arr[i]+" ");
+			}				
+		</script>
+
+	</body>	
+</html>
+
+Q) Write a javascript program to insert and remove array elements?
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var arr=[];
+			arr.push(10);
+			arr.push(20);
+			arr.push(30);
+
+			arr.pop();
+
+			for(var i in arr)
+			{
+				document.write(arr[i]+" ");
+			}
+
+		</script>
+
+	</body>	
+</html>
+
+Q) Write a javascript program to sort the array?
+
+input:
+	6 2 9 1 5
+output:
+	1 2 5 6 9 
+
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var arr = [6,2,9,1,5];
+			arr.sort();
+			for(var i in arr)
+			{
+				document.write(arr[i]+" ");
+			}
+
+		</script>
+
+	</body>	
+</html>
+
+Q) Write a javascript program to find out highest element from given array?
+
+
+input:
+	7 9 1 5 2 6 
+
+output:
+	9 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var arr = [7,9,1,5,2,6];
+			
+			var result = Math.max(...arr);
+
+			document.write(result);
+
+		</script>
+
+	</body>	
+</html>
+
+JavaScript String 
+=================
+JavaScript String is an object and it is a collection of characters. 
+
+There are two ways to create JavaScript String.
+
+1) By using String literal
+
+2) By creating instance of a String i.e using new operator 
+
+1) By using String literal
+-------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var str = "ihubtalent";
+			document.write(str);
+
+		</script>
+
+	</body>	
+</html>
+
+2) By creating instance of a String
+-----------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var str = new String("qualitythought");
+			document.write(str);
+
+		</script>
+
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var str = "ihub TALENT";
+			document.write(str.toUpperCase()+"<br>");
+			document.write(str.toLowerCase()+"<br>");
+			document.write(str.charAt(2)+"<br>");
+			document.write(str.length+"<br>");
+			document.write(str.replace("ihub","quality")+"<br>");
+		</script>
+
+	</body>	
+</html>
+
+
+Q) Write a javascript program to display reverse of a string?
+
+input:
+	hello 
+
+output:
+	olleh 
+
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var str = "hello";
+			var carr = str.split('');   
+
+			//reading reverse
+			var rev=""; 
+			for(var i = carr.length-1;i>=0;i--)
+			{
+				rev+=carr[i];
+			}
+			document.writeln(rev);
+		</script>
+
+	</body>	
+</html>
+
+Q) Write a javascript program to find out given string is palindrome or not?
+
+input:
+	racar 
+
+output :
+	It is a palindrome string 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			
+			var str = "racar";
+			var carr = str.split('');   
+
+			//reading reverse
+			var rev=""; 
+			for(var i = carr.length-1;i>=0;i--)
+			{
+				rev+=carr[i];
+			}
+			if(str === rev)
+				document.write("It is a palindrome string");
+			else
+				document.writeln("It is not a palindrome string");
+		</script>
+
+	</body>	
+</html>
+
+
+										DAY=6
+										======
+
+
+Q) Write a javascript program to sort array elements?
+
+input:
+	5 8 1 6 9 2 11
+output:
+	1 2 5 6 8 9 11
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<script>
+			var arr = [5,8,1,6,9,2,11];
+
+			arr.sort(function(a,b){
+				return a-b;
+			});
+
+			for(var i in arr)
+			{
+				document.write(arr[i]+" ");
+			}
+		</script>
+
+	</body>	
+</html>
+
+
+BOM 
+=====
+BOM 0stands for Browser Object Model.
+
+It is a collection of objects that is used to interact with browser.
+
+Every browser contains one default object called window.
+
+We can call all the properties of window object directly or by using window.
+
+ex:
+	alert("Hello World");	
+	or 
+	window.alert("Hello World");	
+
+
+window object 
+===============
+It is a default object for a browser.
+
+It is used to perform window related programming.
+
+It is not a object of javascript.It is a object of browser.
+
+Javascript objects are Arrays, Strings, Date, RegEx and etc.
+
+Using window object we can perform following things.
+
+1) We can display dialog and pop-up boxes.
+
+2) We can create and close a window.
+
+3) We can move and scroll the window.
+
+4) We can find height and width of the window.
+
+5) We can get javascript history.
+
+and etc.
+
+alert()
+=======
+It is used to display alert box. It has message with ok button.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<button onclick="f1()"> clickMe </button>	
+		<script>
+			function f1()
+			{
+				alert("You have clicked");
+			}
+		</script>
+
+	</body>	
+</html>
+
+ex: 
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<button onclick="alert('Yahoo! you have clicked')"> 
+			clickMe 
+		</button>
+	</body>	
+</html>
+
+confirm()
+=========
+It is used to display confirm dialog box. It has message with ok and cancel button.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<button onclick="f1()"> delete </button>
+		<script>
+			function f1()
+			{
+				var val = confirm("Are you sure ?");
+				if(val==true)
+				{
+					alert("ok");
+				}
+				else
+				{
+					alert("cancel");
+				}
+			}
+		</script>
+	</body>	
+</html>
+
+
+prompt() 
+========
+It is used to display prompt dialog box. It has message with textfield.
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<button onclick="f1()"> Click for Input </button>
+		<script>
+			function f1()
+			{
+				var name = prompt("Enter the name ");
+				alert("Welcome :"+name);
+			}
+		</script>
+	</body>	
+</html>
+
+innerHeight and innerWidth 
+===========================
+It is used to find width and height of the window.
+
+ex:
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+
+		<script>
+			var height = window.innerHeight;
+			var width = window.innerWidth;
+			document.writeln("Height :"+height+"<br>");
+			document.writeln("Width :"+width+"<br>");
+		</script>
+	</body>	
+</html>
+
+
+print() 
+=======
+The print() method prints the contents of the current window.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+	</head>
+	<body>
+		<table align="center" width="100%" border="1">
+			<tr>
+				<th>No</th>
+				<th>Name</th>
+				<th>Address</th>
+			</tr>
+			<tr>
+				<td>101</td>
+				<td>Alan</td>
+				<td>Florida</td>
+			</tr>
+			<tr>
+				<td>102</td>
+				<td>Nelson</td>
+				<td>Chicago</td>
+			</tr>
+			<tr>
+				<td>103</td>
+				<td>Kelvin</td>
+				<td>Washington</td>
+			</tr>
+			<tr>
+				<td>104</td>
+				<td>Lara</td>
+				<td>Vegas</td>
+			</tr>
+		</table>
+		<center>
+			<button onclick="window.print()"> print </button>
+		</center>
+	</body>	
+</html>
+
+open()
+========
+The open() method opens a new browser window, or a new tab, depending on the parameter values.
+
+
+ex:1
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<button onclick="f1()"> Open </button>
+			<script>
+				function f1()
+				{
+					open("http://www.google.com");
+				}
+			</script>
+	</body>	
+</html>
+
+ex:2
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<button onclick="f1()"> Open </button>
+			<script>
+				function f1()
+				{
+			open("http://www.google.com","_blank","width=200,height=200");
+				}
+			</script>
+	</body>	
+</html>
+
+ex:3
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<button onclick="f1()"> Open </button>
+			<script>
+				function f1()
+				{
+			open("","_blank","width=200,height=200");
+				}
+			</script>
+	</body>	
+</html>
+
+
+close()
+========
+It is used to close the window.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<button onclick="f1()"> Open </button>
+			<button onclick="f2()"> Close </button>
+			<script>
+			var myId;
+			function f1()
+			{
+		myId=open("http://www.ihubtalent.com","_blank","width=200,height=200");
+			}
+			function f2()
+			{
+				myId.close();
+			}
+			</script>
+	</body>	
+</html>
+
+moveTo()
+---------
+It moves these window from absoluate position.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<button onclick="f1()"> Open </button>
+			<button onclick="f2()"> MoveTo </button>
+			<script>
+			var myId;
+			function f1()
+			{
+				myId = open("","_blank","width=100,height=100");
+			}
+			function f2()
+			{
+				myId.moveTo(100,100);
+			}
+			</script>
+	</body>	
+</html>
+
+
+moveBy() 
+---------
+It moves the window from relative position.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<button onclick="f1()"> Open </button>
+			<button onclick="f2()"> MoveTo </button>
+			<script>
+			var myId;
+			function f1()
+			{
+				myId = open("","_blank","width=100,height=100");
+			}
+			function f2()
+			{
+				myId.moveBy(100,100);
+			}
+			</script>
+	</body>	
+</html>
+
+
+
+setTimeout()
+============
+This function will execute only for one time.
+
+The setTimeout() method calls a function after a number of milliseconds. 
+
+
+ex:1
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Wait for 4 Seconds 
+			<script>
+				setTimeout(function(){
+					document.writeln("Yahoo! Result Came");
+				},4000);
+			</script>
+	</body>	
+</html>
+
+ex:2
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Wait for 5 Seconds 
+			<script>
+				setTimeout(f1,5000);
+
+				function f1()
+				{
+					alert("Yahoo! finally came");
+				}
+			</script>
+	</body>	
+</html>
+
+
+clearTimeout()
+==============
+The clearTimeout() method clears/removes a timer set with the setTimeout() method.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<button onclick="f1()"> start </button>
+			<button onclick="f2()"> stop </button>
+			<script>
+				var myId;
+				function f1()
+				{
+					myId=setTimeout(Anim,5000);
+				}
+				function Anim()
+				{
+					alert("You have started");
+				}
+				function f2()
+				{
+					clearTimeout(myId);
+				}
+			</script>
+	</body>	
+</html>
+
+JavaScript History 
+-------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			a 
+			{
+				text-decoration: none;
+				display: inline-block;
+				margin: 100px 150px;
+			}
+		</style>
+	</head>
+	<body>
+			<a href="javascript:history.back()"> Previous </a>
+			<a href="javascript:history.forward()"> Next </a>
+	</body>	
+</html>
+
+
+								DAY=7
+								======
+setInterval()
+==============
+A setInterval() execute the function repeatedly.
+
+The setInterval() method calls a function at specified intervals (in milliseconds).
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:200px;
+				height:200px;
+			}
+		</style>
+	</head>
+	<body>
+			<img src="images/car.gif" id="cid"/>
+			<br>
+			<button onclick="f1()"> Start Race </button>
+
+			<script>
+				function f1()
+				{
+					var a = 0;
+					var target = document.getElementById('cid');
+					setInterval(f2,1000);
+					function f2()
+					{
+						a = a + 10;
+						target.style.marginLeft=a+"px";
+					}
+
+				}
+			</script>
+	</body>	
+</html>
+
+
+clearInterval()
+================
+The clearInterval() method clears a timer set with the setInterval() method. 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:200px;
+				height:200px;
+			}
+		</style>
+	</head>
+	<body>
+			<img src="images/car.gif" id="cid"/>
+			<br>
+			<button onclick="f1()"> Start Race </button>
+
+			<script>
+				function f1()
+				{
+					var a = 0;
+					var target = document.getElementById('cid');
+					var myId = setInterval(f2,1000);
+					function f2()
+					{
+						a = a + 10;
+						if(a==100)
+						{
+							clearInterval(myId);
+						}
+						target.style.marginLeft=a+"px";
+					}
+
+				}
+			</script>
+	</body>	
+</html>
+
+
+localStorage 
+============
+A localStorage properties allows us to save key/value pairs in a browser window.
+
+A localStorage allows us to store the data with no-expiry.It means our data will not be 
+delete even if we close the browser.It will be present for next day.
+
+A localSto+rage is a read-only.
+
+To add the data in a localStorage we need to use setItem(key,value) function.
+
+To read the data from localStorage we need to use getItem(key) function.
+
+To remove perticular data from localStorage we need to use removeItem(key) function.
+
+To remove all the data from localStorage we need to use clear() function.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<script>
+				localStorage.setItem("name","Alan");
+				localStorage.setItem("age",32);
+				document.writeln(localStorage.getItem("name")+"<br>");
+				document.writeln(localStorage.getItem("age")+"<br>");
+				localStorage.removeItem("age");
+				document.writeln(localStorage.getItem("name")+"<br>");
+				document.writeln(localStorage.getItem("age")+"<br>");
+				localStorage.clear();
+				document.writeln(localStorage.getItem("name")+"<br>");
+				document.writeln(localStorage.getItem("age")+"<br>");
+
+			</script>
+	</body>	
+</html>
+
+sessionStorage
+===============
+A sessionStorage properties allows us to save key/value pair in a browser window.
+
+A sessionStorage store the data with respect to one session.It means our data will be deleted
+once if we close the browser window.
+
+To add the data in a sessionStorage we need to use setItem(key,value) function.
+
+To read the data from sessionStorage we need to use getItem(key) function.
+
+To remove perticular data from sessionStorage we need to use removeItem(key) function.
+
+To remove all the data from sessionStorage we need to use clear() function.
+
+ex:
+---
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<script>
+				sessionStorage.setItem("name","Alan");
+				sessionStorage.setItem("age",32);
+				document.writeln(sessionStorage.getItem("name")+"<br>");
+				document.writeln(sessionStorage.getItem("age")+"<br>");
+				sessionStorage.removeItem("age");
+				document.writeln(sessionStorage.getItem("name")+"<br>");
+				document.writeln(sessionStorage.getItem("age")+"<br>");
+				sessionStorage.clear();
+				document.writeln(sessionStorage.getItem("name")+"<br>");
+				document.writeln(sessionStorage.getItem("age")+"<br>");
+			</script>
+	</body>	
+</html>
+
+Write a javascript program to store form data into localStorage
+================================================================
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<form  onsubmit="f1()">
+				Id : <input type="text" id="t1"/> <br>
+				Name: <input type="text" id="t2"/> <br>
+				Address: <input type="text" id="t3"/> <br>
+				<input type="submit" value="submit"/>
+			</form>
+			<script>
+				function f1()
+				{
+					var id = document.getElementById('t1').value;
+					var name = document.getElementById('t2').value;
+					var add = document.getElementById('t3').value;	
+					localStorage.setItem("sid",id);
+					localStorage.setItem("sname",name);
+					localStorage.setItem("sadd",add);
+				}
+			</script>
+	</body>	
+</html>
+
+DOM 
+====
+DOM stands for Document Object Model.
+
+Whenever HTML document is loaded in a browser it represents DOM.
+
+DOM is a tree node structure.
+
+A document is a root node for entire HTML document.
+
+DOM always looks for three nodes.
+
+1) Element Node 
+
+2) Attribute Node 
+
+3) Text Node 
+
+Diagram: frontend21.1
+
+Document object is used to add dynamic content in a web page.
+
+A document object contains following functions.
+
+1) document.write()
+
+2) document.writeln()
+
+3) document.getElementById()
+
+4) document.getElementsByName() 
+
+5) document.getElementsByTagName()
+
+6) document.getElementsByClassName()
+
+7) document.addEventListener()
+
+8) document.removeEventListener() 
+
+1) document.write()
+--------------------
+It is used to declare custom messages or data without space at the end.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<script>
+				document.write("IHUB");
+				document.write("TALENT");
+			</script>
+	</body>	
+</html>
+
+
+1) document.writeln()
+--------------------
+It is used to declare custom messages or data with space at the end.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<script>
+				document.writeln("IHUB");
+				document.writeln("TALENT");
+			</script>
+	</body>	
+</html>
+3) document.getElementById()
+--------------------------
+It is used to read the elements by using specified id.
+If element is not found then it will return null.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Name: <input type="text" id="t1"/> 
+			<button onclick="f1()"> submit </button>
+			<script>
+				function f1()
+				{
+					var name = document.getElementById('t1').value;
+					document.writeln("Welcome :"+name);
+				}
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Name: <input type="text" id="t1"/> 
+			<button onclick="f1()"> submit </button> 
+			<br>
+			Welcome : <span id="result"></span>
+			<script>
+				function f1()
+				{
+					var name = document.getElementById('t1').value;
+				document.getElementById('result').innerHTML=name;
+				}
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<table align="center">
+				<tr>
+					<td>No1:</td>
+					<td><input type="text" id="t1"/></td>
+				</tr>
+				<tr>
+					<td>No2:</td>
+					<td><input type="text" id="t2"/></td>
+				</tr>
+				<tr>
+					<td>&nbsp;</td>
+					<td><button onclick="f1()">ADD</button></td>
+				</tr>
+				<tr>
+					<td>Result:</td>
+					<td><span id="result"></span></td>
+				</tr>
+			</table>
+			<script>
+				function f1()
+				{
+					var val1 = document.getElementById('t1').value;
+					var val2 = document.getElementById('t2').value;
+					var c = parseInt(val1)+parseInt(val2);
+					document.getElementById('result').innerHTML=c;
+				}
+			</script>
+	</body>	
+</html>
+
+
+
+									DAY=8	
+									======
+
+How to hide and show portion of a form page using javscript
+============================================================
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<fieldset id="cur_id">
+			<legend>Current Address</legend>	
+			<table align="center">
+				<tr>
+					<td>Locality:</td>
+					<td><input type="text" id="t1"/></td>
+				</tr>
+				<tr>
+					<td>City:</td>
+					<td><input type="text" id="t2"/></td>
+				</tr>
+				<tr>
+					<td>State:</td>
+					<td><input type="text" id="t3"/></td>
+				</tr>
+			</table>
+			</fieldset>
+			<br>
+			<input type="checkbox" id="box" onclick="f1()" /> 
+			Current is same as permanent address?
+			<br><br>
+
+			<fieldset id="per_id">
+			<legend>Permanent Address</legend>	
+			<table align="center">
+				<tr>
+					<td>Locality:</td>
+					<td><input type="text" id="t1"/></td>
+				</tr>
+				<tr>
+					<td>City:</td>
+					<td><input type="text" id="t2"/></td>
+				</tr>
+				<tr>
+					<td>State:</td>
+					<td><input type="text" id="t3"/></td>
+				</tr>
+			</table>
+			</fieldset>
+
+			<script>
+				function f1()
+				{
+					if(document.getElementById('box').checked)
+					{
+					document.getElementById('per_id').style.display="none";
+					}
+					else
+					{
+					document.getElementById('per_id').style.display="block";	
+					}
+				}
+
+			</script>
+	</body>	
+</html>
+
+4) document.getElementsByName() 
+===============================
+It is used to select the elements based on specified name.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Name:  <input type="text" name="t1"/> 
+			<button onclick="f1()"> submit </button>
+
+			<script>
+				function f1()
+				{
+					var name = document.getElementsByName('t1')[0].value;
+					document.writeln("Welcome :"+name);
+				}
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Name:  <input type="text" name="t1"/> 
+			<button onclick="f1()"> submit </button>
+
+			<script>
+				function f1()
+				{
+					var cnt = document.getElementsByName('t1').length;
+					document.writeln("Count :"+cnt);
+				}
+			</script>
+	</body>	
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Name:  <input type="text" name="t1"/> 
+			<button onclick="f1()"> submit </button>
+
+			<script>
+				function f1()
+				{
+					var name = document.getElementsByName('t1')[0].tagName;
+					document.writeln("Tag Name  :"+name);
+				}
+			</script>
+	</body>	
+</html>
+
+How to select multiple checkboxes using javscript
+-------------------------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Course Completed?
+			<br>	
+			<button onclick="f1()"> select all </button>
+			<br><br>
+			<input type="checkbox" name="t1" value="html"/> HTML <br>
+			<input type="checkbox" name="t1" value="css"/> CSS <br>
+			<input type="checkbox" name="t1" value="js"/> JavaScript <br> 
+			<script>
+				function f1()
+				{
+					var x = document.getElementsByName('t1');
+					for(var i=0;i<x.length;i++)
+					{
+						if(x[i].type=="checkbox")
+						{
+							x[i].checked=true;
+						}
+					}
+				}
+			</script> 
+	</body>	
+</html>
+
+
+5) document.getElementsByTagName()
+==================================
+It is used to select the elements based on specified tag name.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Name: <input type="text"/>
+			<button onclick="f1()"> submit </button>
+			<script>
+				function f1()
+				{
+				var name = document.getElementsByTagName('input')[0].value;
+				document.writeln("Welcome :"+name);
+				}
+			</script>
+	</body>	
+</html>
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Name: <input type="text"/>
+			<button onclick="f1()"> submit </button>
+			<script>
+				function f1()
+				{
+				var cnt = document.getElementsByTagName('input').length;
+				document.writeln("Count :"+cnt);
+				}
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<div> Division Tag1 </div>
+			<div> Division Tag2 </div>
+			<div> Division Tag3 </div>
+			<button onclick="f1()"> Flip </button>
+			<script>
+				function f1()
+				{
+					var x = document.getElementsByTagName('div');
+					x[0].innerHTML="HTML class";
+					x[1].innerHTML="CSS class";
+					x[2].innerHTML="JS class";
+
+					x[0].style.backgroundColor="cyan";	
+					x[1].style.color="blue";
+					x[2].style.textAlign="center";
+					x[2].style.color="blue";
+					x[2].style.backgroundColor="cyan";
+				}
+			</script>
+	</body>	
+</html>
+
+6) document.getElementsByClassName() 
+====================================
+It is used to select the elements based on specified class name.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.mystyle
+			{
+				width:200px;
+				height:200px;
+				background-color:red;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="mystyle"></div>
+			<button onclick="f1()"> click me </button>
+			<script>
+				function f1()
+				{
+			var len = document.getElementsByClassName('mystyle').length;
+			document.writeln(len);
+				}
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.mystyle
+			{
+				width:200px;
+				height:200px;
+				border:2px solid black;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="mystyle"></div>
+			<button onclick="f1()"> click me </button>
+			<script>
+				function f1()
+				{
+					var x = document.getElementsByClassName('mystyle');
+					x[0].innerHTML="My Box";
+					x[0].style.color="blue";
+				}
+			</script>
+	</body>	
+</html>
+
+7) document.addEventListener()
+==============================
+It is used to add the event listener to HTML element in a DOM.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h2> Click Anywhere </h2>
+			<script>
+				document.addEventListener('click',function(){
+					alert("You have clicked");
+				})
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h2 id="hover"> Mouse Over Here  </h2>
+			<script>
+				var x = document.getElementById('hover');
+				x.addEventListener('mouseover',function(){
+					alert("Mouse Is Over");
+					})
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h2 id="hover"> Mouse Over Here  </h2>
+			<div id="result"></div>
+			<script>
+				var x = document.getElementById('hover');
+				x.addEventListener('mouseover',f1);
+
+				function f1()
+				{
+				document.getElementById('result').innerHTML="Mouse is Over";
+				}
+			</script>
+	</body>	
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h2 id="hover"> Mouse Over Here  </h2>
+			<div id="result"></div>
+			<script>
+				var x = document.getElementById('hover');
+				x.addEventListener('mouseout',f1);
+
+				function f1()
+				{
+				document.getElementById('result').innerHTML="Mouse is Out";
+				}
+			</script>
+	</body>	
+</html>
+
+
+
+							DAY=9
+							======
+
+
+How to convert Feet to Inches in JavaScript 
+===========================================
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h3
+			{
+				text-align: center;
+				text-decoration: underline;
+			}
+		</style>
+	</head>
+	<body>
+			<h3> Convertion Application</h3>	
+			<table align="center">
+				<tr>
+					<td>Feet</td>
+					<td>&nbsp;</td>
+					<td>Inches</td>
+				</tr>
+				<tr>
+					<td><input type="text" id="feet"/></td>
+					<td><big>=</big></td>
+					<td><input type="text" id="inches"/></td>
+				</tr>
+			</table>
+			<script>
+					var feet = document.getElementById('feet');
+					var inches = document.getElementById('inches');
+
+					feet.addEventListener('input',function(){
+						var f = this.value;
+						var i = f * 12;
+						inches.value=i;
+					});	
+
+					inches.addEventListener('input',function(){
+						var i = this.value;
+						var f = i/12;
+						if(!Number.isInteger(f))
+						{
+							f = f.toFixed(2);
+						}
+						feet.value=f;
+					})
+
+
+			</script>
+	</body>	
+</html>
+
+8) document.removeEventListener()
+=================================
+It is used to remove the event listener from HTML elements.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h2 id="hover"> Mouse Over and Out Here </h2>
+			<button onclick="f2()">stop</button>
+
+			<div id="result"></div>
+
+			<script>
+				var x = document.getElementById('hover');
+				x.addEventListener('mouseover',f1);
+
+				function f1()
+				{
+		document.getElementById('result').innerHTML+="<p>Mouse Over</p>"
+				}
+				function f2()
+				{
+					x.removeEventListener('mouseover',f1);	
+		document.getElementById('result').innerHTML+="<p>Mouse Out</p>"
+				}
+			</script>
+	</body>	
+</html>
+
+JavaScript Date 
+================
+JavaScript Date is an object which is used to display date and time.
+
+Using JavaScript Date we can display timer on the web page.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<script>
+				var date = new Date();	
+				var d = date.getDate();
+				var m = date.getMonth()+1;
+				var y = date.getFullYear();
+				document.writeln(d+"/"+m+"/"+y);
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<script>
+				var date = new Date();	
+				var h = date.getHours();
+				var m = date.getMinutes();
+				var s = date.getSeconds();
+				document.writeln(h+":"+m+":"+s);
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				height: 100vh;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				background: linear-gradient(red,yellow);
+			}
+			span
+			{
+				font-size:35px;
+				border:1px solid #FFF;
+				padding:10px;
+				border-radius: 5px;
+				color:#FFF;
+				font-weight: bold;
+			}
+		</style>
+	</head>
+	<body>
+			<span id="result">  <span>
+
+			<script>
+				window.onload=function(){getTime();}
+
+				function getTime()
+				{
+					var date = new Date();
+					var h = date.getHours();
+					var m = date.getMinutes();
+					var s = date.getSeconds();
+					m = check(m);
+					s = check(s);
+
+				document.getElementById('result').innerHTML=h+":"+m+":"+s;
+					setInterval(getTime,1000);
+				}
+				function check(i)
+				{
+					if(i<10)
+					{
+						i = "0"+i;
+					}
+					return i;
+				}
+			</script>
+	</body>	
+</html>
+
+
+Interview Questions 
+====================
+
+Q) What is the difference between innerText and innerHTML property?
+
+innerText
+---------
+It is used to display simple text in javascript dynamically.
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			 <button onclick="f1()"> click </button>
+			 <div id="result"></div>
+
+			 <script>
+			 	function f1()
+			 	{
+	document.getElementById('result').innerText="<p>Inner Text Property</p>";
+			 	}
+			 </script>
+	</body>	
+</html>
+
+innerHTML
+---------
+It is used to display simple text and HTML code in javascript dynamically.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			 <button onclick="f1()"> click </button>
+			 <div id="result"></div>
+
+			 <script>
+			 	function f1()
+			 	{
+	document.getElementById('result').innerHTML="<p style='color:red'>Inner HTML Property</p>";
+			 	}
+			 </script>
+	</body>	
+</html>
+
+
+Q) What is higher order function in javascript?
+
+Function which operates by another function by taking as an argument or by returing a function is called higher order function.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<script>
+				function f1(f2)
+				{
+					f2();	
+				}
+
+				f1(function(){document.write("Higher Order Function");});
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<script>
+				function f1()
+				{
+					return function()
+							{ 
+							document.writeln("Higher Order Function 2");
+							}
+				}
+
+				var f2=f1();
+				f2();
+			</script>
+	</body>	
+</html>
+
+
+										DAY=10
+										======
+
+How to hide and show password in JavaScript 
+===========================================
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+
+		 <!-- fontawesome icon cdn link -->
+    	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    	<style>
+    		#iconId
+    		{
+    			position: relative;
+    			right:25px;	
+    			cursor: pointer;
+    		}
+    		.pclass
+    		{
+    			padding-right:25px;
+    		}
+    	</style>
+
+	</head>
+	<body>
+			Password: <input type="password" id="pid" class="pclass"/>
+			<span class="fa fa-eye" id="iconId" onclick="f1()"></span>
+
+			<script>
+				function f1()
+				{
+					var x = document.getElementById('pid');
+					if(x.type=="password")
+					{
+						x.type="text"
+					}
+					else
+					{
+						x.type="password";
+					}
+				}
+			</script>
+	</body>	
+</html>
+
+Q) What is the difference between var , let and const ?
+
+var			let			const
+------			------			-------
+It is a function scope.	It is a block scope.	It is a block scope.
+
+We can declare without	We can declare without	We can't declare without   
+initialization.	 	initialization.		initialization.
+	
+It can be updatable.	It can be updatable.	It can't be updatable.
+
+It can be redeclared.	It can't be redeclared.	It can't be redeclared.
+
+We can access without 	We can access without 	We can't access without
+initialization but 	initialization but 	initialization.
+default value is 	default value is 
+undefined.		undefined.
+
+scopes
+-------
+1) 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.writeln(i); // undefined
+			i=10;
+			var i;
+		</script>
+	</body>	
+</html>
+
+2)
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.writeln(i); // can't access lexical declaration
+			i=10;
+			let i;
+		</script>
+	</body>	
+</html>
+
+3)
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.writeln(i); // can't access lexical declaration
+			i=10;
+			const i;
+		</script>
+	</body>	
+</html>
+
+
+
+Initialization
+---------------
+1) 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i;
+			document.writeln(i); // undefine 
+		</script>
+	</body>	
+</html>
+2)
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			let i;
+			document.writeln(i); // undefine 
+		</script>
+	</body>	
+</html>
+
+3)
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			const i;
+			document.writeln(i); // invalid
+		</script>
+	</body>	
+</html>
+
+updatable
+----------
+1) 
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i=10;
+			i=20;
+			document.writeln(i); // 20
+		</script>
+	</body>	
+</html>
+
+2)
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			let i=10;
+			i=20;
+			document.writeln(i); // 20
+		</script>
+	</body>	
+</html>
+
+3)
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			const i=10;
+			i=20;
+			document.writeln(i); // 20
+		</script>
+	</body>	
+</html>
+
+Redeclared
+----------
+1) 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var i =10;
+			var i = 20;
+			document.writeln(i); // 20
+		</script>
+	</body>	
+</html>
+
+2)
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			let i =10;
+			let i = 20;
+			document.writeln(i); // invalid
+		</script>
+	</body>	
+</html>
+
+3) 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			const i =10;
+			const i = 20;
+			document.writeln(i); // invalid
+		</script>
+	</body>	
+</html>
+
+JavaScript Spread Operator 
+=========================
+The JavaScript spread operator ( ... ) allows to spread the array, to copy array/object to modify array/object and to merge array/object.
+
+ex:1
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			function f1(arg1,arg2,arg3)
+			{
+				document.writeln(arg1+arg2+arg3);
+			}
+			var arr = [10,20,30];
+			f1(...arr);
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var arr = [10,20,30];
+			var newArr = [...arr];
+			for(var i in newArr)
+			{
+				document.writeln(newArr[i]);
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var arr = [10,20,30];
+			var newArr = [...arr,40];
+			for(var i in newArr)
+			{
+				document.writeln(newArr[i]);
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var arr1 = [10,20,30];
+			var arr2 = [40,50,60];
+			var newArr = [...arr1,...arr2];
+			for(var i in newArr)
+			{
+				document.writeln(newArr[i]);
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var emp = 
+			{
+				"eid":101,
+				"ename":"Alan",
+				"esal":1000	
+			}
+			var newEmp = {...emp};
+			document.writeln(newEmp.eid+"<br>");
+			document.writeln(newEmp.ename+"<br>");
+			document.writeln(newEmp.esal+"<br>");
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var emp = 
+			{
+				"eid":101,
+				"ename":"Alan",
+				"esal":1000	
+			}
+			var newEmp = {...emp,"ename":"Alina"};
+			document.writeln(newEmp.eid+"<br>");
+			document.writeln(newEmp.ename+"<br>");
+			document.writeln(newEmp.esal+"<br>");
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var emp = 
+			{
+				"eid":101,
+				"ename":"Alan",
+				"esal":1000	
+			}
+			var newEmp = {...emp,"dept":"IT"};
+			document.writeln(newEmp.eid+"<br>");
+			document.writeln(newEmp.ename+"<br>");
+			document.writeln(newEmp.esal+"<br>");
+			document.writeln(newEmp.dept+"<br>");
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var emp1 = 
+			{
+				"eid":101,
+				"ename":"Alan"
+			}
+			var emp2 = 
+			{
+				"esal":1000	
+			}
+			var newEmp = {...emp1,...emp2};
+			document.writeln(newEmp.eid+"<br>");
+			document.writeln(newEmp.ename+"<br>");
+			document.writeln(newEmp.esal+"<br>");
+		</script>
+	</body>	
+</html>
+
+
+
+Q) Explain Synchronous and Asynchronous in JavaScript?
+
+
+Synchronous
+------------
+Synchronous JavaScript is a programming approach that enables the blocking execution of tasks, allowing sequence operations, degrading responsiveness, and non-efficient handling of time-consuming operations in web applications.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.writeln("First Stmt");
+			document.writeln("<br>");
+			document.writeln("Second Stmt");
+			document.writeln("<br>");
+			document.writeln("Third Stmt");
+		</script>
+	</body>	
+</html>
+
+Asynchronous 
+------------
+Asynchronous JavaScript is a programming approach that enables the non-blocking execution of tasks, allowing concurrent operations, improved responsiveness, and efficient handling of time-consuming operations in web applications.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.writeln("First Stmt");
+			document.writeln("<br>");
+			setTimeout(function(){
+				document.writeln("Second Stmt");
+			},3000);
+			document.writeln("<br>");
+			document.writeln("Third Stmt");
+		</script>
+	</body>	
+</html>
+
+
+									DAY=11
+									========
+
+JavaScript hoisting
+====================
+Hoisting is a default behavior of JavaScript where all the variable and function declarations are moved on top. This means that irrespective of where the variables and functions are declared, they are moved on top of the scope. The scope can be both local and global.
+
+ex:
+	i=10;				var i;
+	document.write(i);  	==>  	i=10;	
+	var i;				document.write(i);
+
+
+ex:
+
+	f1();					function f1()
+	function f1()				{
+	{				==>	document.writeln("Function");
+	document.writeln("Function");		}
+	}					f1();
+
+
+JavaScript Set 
+===============
+A JavaScript Set is a collection of unique values. 
+Each value can only occur once in a Set. 
+The values can be of any type, primitive values or objects.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			var set = new Set();
+			set.add(10);
+			set.add(20);
+			set.add(30);
+			set.forEach((ele)=> {document.writeln(ele);});	
+
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			var set = new Set([1,7,3,9,4,4]);
+			set.forEach((ele)=> {document.writeln(ele);});	
+
+		</script>
+	</body>	
+</html>
+
+Q) Write a javascript program to display unique elements from given array?
+
+input:
+	5 9 2 3 9 6 1 1 7 3 
+output:
+	5 9 2 3 6 1 7 
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			var arr = [5,9,2,3,9,6,1,1,7,3];
+			var set = new Set();
+			for(var i=0;i<arr.length;i++)
+			{
+				set.add(arr[i]);
+			}	
+			set.forEach((ele)=>{document.writeln(ele);});
+		</script>
+	</body>	
+</html>
+
+
+Map 
+=====
+Map is used to store the data in the form of key and value pair where key can hold any datatype.
+
+Map remembers original insertion order.
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var map = new Map();
+			map.set(1,"one");
+			map.set(2,"two");
+			map.set(3,"three");
+			map.set(4,"four");
+		map.forEach((key,value)=> {document.writeln(value+"="+key+"<br>");})
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var map = new Map([[1,"one"],[2,"two"],[3,"three"]]);
+			
+		map.forEach((key,value)=> {document.writeln(value+"="+key+"<br>");})
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var map = new Map([[1,"one"],[2,"two"],[3,"three"]]);
+			
+			for(var m of map.keys())
+			{
+				document.writeln(m);
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var map = new Map([[1,"one"],[2,"two"],[3,"three"]]);
+			
+			for(var m of map.values())
+			{
+				document.writeln(m);
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var map = new Map([[1,"one"],[2,"two"],[3,"three"]]);
+			
+			for(var m of map)
+			{
+				document.writeln(m);
+			}
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var map = new Map([[1,"one"],[2,"two"],[3,"three"]]);
+			
+			document.writeln(map.size+"<br>");
+			document.writeln(map.get(1)+"<br>");
+			map.delete(3);
+			document.writeln(map.get(3)+"<br>");
+		</script>
+	</body>	
+</html>
+
+
+JavaScript Math
+===============
+JavaScript Math object is used to perform mathematical operations.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			document.writeln((Math.ceil(10.5))+"<br>"); // 11 
+
+			document.writeln((Math.floor(10.5))+"<br>"); // 10
+
+			document.writeln((Math.round(10.8))+"<br>"); // 11
+
+			document.writeln((Math.trunc(10.57))+"<br>"); // 10 
+
+		</script>
+	</body>	
+</html>
+
+Q) Write a javascript program to find out cube of a given number?
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var n=5;
+			var cube = Math.pow(n,3);
+			document.writeln(cube);	
+
+		</script>
+	</body>	
+</html>
+
+Q) Write a javascript program to find out greatest of three numbers?
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var a=7;
+			var b=13;
+			var c=19;
+			var max = Math.max(Math.max(a,b),c);
+			document.writeln(max);
+		</script>
+	</body>	
+</html>
+
+
+JavaScript Promises 
+==================
+JavaScript run on single thread. It means JavaScript can execute only one line at a time.
+
+In JavaScript, Promises are used to perform Asynchronous operations.
+
+JavaScript promises is used to check our operations done or not.
+
+In real world scenario JavaScript promises are used to 
+
+ex:	
+	Call the API's 
+	Handling Files and Network Input/Output 
+	Waiting for animation and transition 
+	and etc.	
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var promise = new Promise((resolve,reject)=>{
+					resolve();
+			})
+
+			promise.then((success) => {
+				document.writeln("It is a positive response");
+			})
+
+
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var promise = new Promise((resolve,reject)=>{
+					reject();
+			})
+
+			promise.then((success) => {
+				document.writeln("It is a positive response");
+			})
+			.catch((error)=>{
+				document.writeln("It is error response");
+			})
+
+
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			var promise = new Promise((resolve,reject)=>{
+					var flag=true;
+					if(flag==true)
+					{
+						resolve();
+					}
+					else
+					{
+						reject();
+					}
+			})
+
+			promise.then((success) => {
+				console.log("It is a positive response");
+			})
+			.catch((error)=>{
+				console.log("It is error response");
+			})
+
+
+		</script>
+	</body>	
+</html>
+
+
+JavaScript Regular Expression
+================================
+A regular expression is a sequence of characters that forms a search pattern.
+
+Regular expressions can be used to perform all types of text search and text replace operations.
+
+In JavaScript, regular expressions are also objects.
+
+
+JavaScript Form validation using RegularExpression
+=====================================================
+
+To generate proper regular expression we can login to below url.
+
+ex:
+	https://regex101.com/
+
+
+ex:
+<!DOCTYPE html>
+<html>
+<style>
+input[type=text],input[type=password], select {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+
+div {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+  width:500px;
+  position: relative;
+  left:400px;
+  top:20px;
+}
+</style>
+
+<script type="text/javascript">
+  
+  function validate()
+  {
+    var name=document.getElementById('name').value;
+    var pwd=document.getElementById('pwd').value;
+    var phone=document.getElementById('phone').value;
+    var email=document.getElementById('email').value;
+    var country=document.getElementById('country').value;
+
+
+    var namecheck=/[A-Za-z. ]{6,20}$/;
+    
+    var pwdcheck=/(?=.*[0-9])(?=.*[!@#$%^&*])(?=.*[A-Z])[a-zA-Z0-9!@#$%^&*]{6,15}$/;
+
+    var phonecheck=/[6789][0-9]{9}$/;
+
+    var emailcheck=/[A-Za-z.]{1,}@[A-Za-z]{2,15}[.][A-Za-z]{3,}$/;
+    
+    if(!(namecheck.test(name)))
+    {
+        alert("UserName must be 6 characters without numbers & special characters");
+        document.getElementById('name').value="";
+        document.getElementById('name').focus();
+        return false;
+    }
+
+    if(!(pwdcheck.test(pwd)))
+    {
+      alert("password must have 1 uppercase, 1 special symbol and 1 digit with 6 letters");
+      document.getElementById('pwd').value="";
+      document.getElementById('pwd').focus();
+       return false;
+    }
+
+    if(!(phonecheck.test(phone)))
+    {
+      alert("Phone must start with 6,7,8,9 series with  10 digits");
+      document.getElementById('phone').value="";
+      document.getElementById('phone').focus();
+       return false;
+    }
+
+    if(!(emailcheck.test(email)))
+    {
+      alert("Please insert valid email");
+      document.getElementById('email').value="";
+      document.getElementById('email').focus();
+       return false;
+    }
+
+    if(country=="")
+    {
+      alert("Please select the country option ");
+      return false;
+    }
+    return true;
+}
+
+</script>
+
+<body>
+
+
+<div>
+  <form action="/test" onsubmit="validate()">
+
+    <label for="name">UserName</label>
+    <input type="text" id="name" name="name" placeholder="Your username.."/>
+
+    <label for="pwd">Password</label>
+    <input type="text" id="pwd" name="pwd" placeholder="Your password.."/>
+
+    <label for="phone">Phone</label>
+    <input type="text" id="phone" name="phone" placeholder="Your phone.."/>
+
+     <label for="email">Email</label>
+    <input type="text" id="email" name="email" placeholder="Your email.."/>
+
+    <label for="country">Country</label>
+    <select id="country" name="country">
+      <option value="">none</option>
+      <option value="australia">Australia</option>
+      <option value="canada">Canada</option>
+      <option value="usa">USA</option>
+    </select>
+  
+    <input type="submit" value="Submit">
+  </form>
+</div>
+
+</body>
+</html>
+
+
+JavaScript OOPS 
+================
+OOPS stands for Object Oriented Programming System.
+
+OOPS concept introduced to deal with real world entities using programming language.
+
+JavaScript is not a object oriented programming. It is a object based programming language because we don't need to declare a class in order to create an object.
+
+A programming language is known as "object-based" when it provides fundamental constructs for working with objects, but it may not fully implement all the core principles of Object-Oriented Programming (OOP), particularly inheritance and polymorphism.
+
+We have following OOPS features.
+
+ex:
+	class 
+	object
+	abstraction 
+	encapsulation 
+	inheritance 
+	polymorphism 
+
+ 
+class 
+=======
+It is a template of a object.
+
+To declare a class we will use class keyword.
+
+According JavaScript naming convention a class name must starts with uppercase.
+
+ex:
+	class Example
+	{
+		
+	}
+
+
+constructor
+===========
+It is a special function which is used to initialized an object.
+
+A constructor is called when object is created.
+
+To declare a constructor we required constructor keyword.
+
+A class can have only one constructor.
+
+ex:
+	class Example
+	{
+		constructor()
+		{
+			-
+			-
+		}
+	}
+
+object
+=======
+It is a entity having states and behaviours.
+
+It general, object is a collection of variables and functions.
+
+To create an object we need to use new operator.
+
+ex:
+	class Example
+	{
+		constructor()
+		{
+		
+		}
+	}
+	var e = new Example();
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			class Example
+			{
+				constructor()
+				{
+					document.writeln("0-arg const");
+				}
+			}
+			var e = new Example();
+		</script>
+	</body>	
+</html>
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			class Example
+			{
+				constructor()
+				{
+					document.writeln("0-arg const<br>");
+				}
+			}
+			var e1 = new Example();
+			var e2 = new Example();
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			class Example
+			{
+				constructor(arg1,arg2)
+				{
+					document.writeln(arg1+arg2);
+				}
+			}
+			var e = new Example(10,20);
+			
+		</script>
+	</body>	
+</html>
+
+
+									DAY=12
+									=======
+
+Abstraction 
+===========
+Hiding the internal implementation and highlighting the set of services is called abstraction.
+
+In JavaScript, Abstraction often we can achieve using functions and classes that encapsulate behaviour by exposing neccesarry part to outside world.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class Circle
+			{
+				//private field 
+				#radius;
+
+				constructor(radius)
+				{
+					this.#radius=radius;
+				}
+
+				getArea()
+				{
+					return Math.PI * this.#radius * this.#radius;
+				}
+			}
+			var c = new Circle(5);
+			document.writeln(c.getArea());
+			
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class Cube
+			{
+				//private field 
+				#number;
+
+				constructor(n)
+				{
+					this.#number=n;
+				}
+
+				getCube()
+				{
+					return this.#number*this.#number*this.#number;
+				}
+			}
+			var c = new Cube(5);
+			document.writeln(c.getCube());
+			
+		</script>
+	</body>	
+</html>
+
+Encapsulation 
+=============
+The process of encapsulating or grouping fields and associate functions in a single entity is called encapsulation.
+
+Abstraction is used to hide the data and encapsulation is used to protect the data.
+
+In encapsulation we need to declare setter and getter methods.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class Employee
+			{
+				setEmpId(empId)
+				{
+					this.empId=empId;
+				}
+				setEmpName(empName)
+				{
+					this.empName=empName;
+				}
+				getEmpId()
+				{
+					return this.empId;
+				}	
+				getEmpName()
+				{
+					return this.empName;
+				}
+			}
+			var e = new Employee();
+			e.setEmpId(101);
+			e.setEmpName("Alan");
+			document.writeln("Employee Id :"+e.getEmpId()+"<br>");
+			document.writeln("Employee Name :"+e.getEmpName()+"<br>");
+			
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class Employee
+			{
+				constructor(empId,empName)
+				{
+					this.empId=empId;
+					this.empName=empName;
+				}
+				getEmpId()
+				{
+					return this.empId;
+				}	
+				getEmpName()
+				{
+					return this.empName;
+				}
+			}
+			var e = new Employee(201,"Jose");
+			document.writeln("Employee Id :"+e.getEmpId()+"<br>");
+			document.writeln("Employee Name :"+e.getEmpName()+"<br>");
+			
+		</script>
+	</body>	
+</html>
+
+
+ex:
+---
+Abstraction 
+===========
+Hiding the internal implementation and highlighting the set of services is called abstraction.
+
+In JavaScript, Abstraction often we can achieve using functions and classes that encapsulate behaviour by exposing neccesarry part to outside world.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class Circle
+			{
+				//private field 
+				#radius;
+
+				constructor(radius)
+				{
+					this.#radius=radius;
+				}
+
+				getArea()
+				{
+					return Math.PI * this.#radius * this.#radius;
+				}
+			}
+			var c = new Circle(5);
+			document.writeln(c.getArea());
+			
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class Cube
+			{
+				//private field 
+				#number;
+
+				constructor(n)
+				{
+					this.#number=n;
+				}
+
+				getCube()
+				{
+					return this.#number*this.#number*this.#number;
+				}
+			}
+			var c = new Cube(5);
+			document.writeln(c.getCube());
+			
+		</script>
+	</body>	
+</html>
+
+Encapsulation 
+=============
+The process of encapsulating or grouping fields and associate functions in a single entity is called encapsulation.
+
+Abstraction is used to hide the data and encapsulation is used to protect the data.
+
+In encapsulation we need to declare fields as private.
+Setter method to set the data and getter method to get the data.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class Employee
+			{
+				setEmpId(empId)
+				{
+					this.empId=empId;
+				}
+				setEmpName(empName)
+				{
+					this.empName=empName;
+				}
+				getEmpId()
+				{
+					return this.empId;
+				}	
+				getEmpName()
+				{
+					return this.empName;
+				}
+			}
+			var e = new Employee();
+			e.setEmpId(101);
+			e.setEmpName("Alan");
+			document.writeln("Employee Id :"+e.getEmpId()+"<br>");
+			document.writeln("Employee Name :"+e.getEmpName()+"<br>");
+			
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class Employee
+			{
+				constructor(empId,empName)
+				{
+					this.empId=empId;
+					this.empName=empName;
+				}
+				getEmpId()
+				{
+					return this.empId;
+				}	
+				getEmpName()
+				{
+					return this.empName;
+				}
+			}
+			var e = new Employee(201,"Jose");
+			document.writeln("Employee Id :"+e.getEmpId()+"<br>");
+			document.writeln("Employee Name :"+e.getEmpName()+"<br>");
+			
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class Employee
+			{
+				#empId;
+				#empName;
+
+				constructor(empId,empName)
+				{
+					this.#empId=empId;
+					this.#empName=empName;
+				}
+				getEmpId()
+				{
+					return this.#empId;
+				}	
+				getEmpName()
+				{
+					return this.#empName;
+				}
+			}
+			var e = new Employee(301,"Lisa");
+			document.writeln("Employee Id :"+e.getEmpId()+"<br>");
+			document.writeln("Employee Name :"+e.getEmpName()+"<br>");
+			
+		</script>
+	</body>	
+</html>
+
+Inheritance 
+============
+Inheritance is a mechanism in which one class will inherits the properties of another class.
+
+The main objective of inheritance is to achieve reusability.
+
+We have following list of inheritance in javascript.
+
+1) Single Level Inheritance 
+
+2) Multi Level Inheritance 
+
+3) Multiple Inheritance 
+
+4) Hierarchical Inheritance 
+
+5) Hybrid Inheritance 
+
+1) Single Level Inheritance
+----------------------------
+If we derived a class in the presence of one base class is called single level inheritance.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class A
+			{
+				f1()
+				{
+					document.writeln("f1-function<br>")
+				}		
+			}
+			class B extends A 
+			{
+				f2()
+				{
+					document.writeln("f2-function<br>")
+				}		
+			}
+			var a = new A();
+			a.f1();
+			var b = new B();
+			b.f1();
+			b.f2();
+
+			
+		</script>
+	</body>	
+</html>
+
+2) Multi Level Inheritance 
+---------------------------
+If we derived a class in the presence one base class and that class is derived from another base class is called multi level inheritance.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class A
+			{
+				f1()
+				{
+					document.writeln("f1-function<br>")
+				}		
+			}
+			class B extends A 
+			{
+				f2()
+				{
+					document.writeln("f2-function<br>")
+				}		
+			}
+			class C extends B
+			{
+				f3()
+				{
+					document.writeln("f3-function<br>")
+				}		
+			}
+			var a = new A();
+			a.f1();
+			var b = new B();
+			b.f1();
+			b.f2();
+			var c = new C();
+			c.f1();
+			c.f2();
+			c.f3();
+			
+		</script>
+	</body>	
+</html>
+
+3) Multiple Inheritance
+-----------------------
+If we derived a class in the presence of multiple base classes is called multiple inheritance. 
+
+JavaScript does not support multiple inheritance.
+
+
+4) Hierarchical Inheritance
+---------------------------
+If we derived multiple classes using one base class is called hierarchical inheritance.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class A 
+			{
+				f1()
+				{
+					document.writeln("f1-function <br>");
+				}
+			}
+			class B extends A 
+			{
+				f2()
+				{
+					document.writeln("f2-function <br>");
+				}
+			}
+			class C extends A 
+			{
+				f3()
+				{
+					document.writeln("f3-function <br>");
+				}
+			}
+			var a  = new A();
+			a.f1();
+			var b = new B();
+			b.f1();
+			b.f2();
+			var c = new C();
+			c.f1();
+			c.f3();
+
+
+		</script>
+	</body>	
+</html>
+
+5) Hybrid Inheritance
+---------------------
+It is a combination of more than two inheritance.
+
+JavaScript does not support hybrid inheritance.
+
+
+
+
+Polymorphism
+============
+Polymorphism has taken from Greek Word.
+
+Here poly means many and morphism  means forms.
+
+The ability to represent in different forms is called polymorphism.
+
+The main objective of polymorphism is to provide flexibility.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class A 
+			{
+				f1()
+				{
+					document.write("0-arg fun");
+				}
+				f1(arg1)
+				{
+					document.write("1-arg fun");
+				}
+				f1(arg1,arg2)
+				{
+					document.write("2-arg fun");
+				}
+			}
+			var a = new A();
+			a.f1();
+
+		</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<script>
+			
+			class A 
+			{
+				f1()
+				{
+					document.write("A-class <br>");
+				}
+			}
+			class B extends A 
+			{
+				f1()
+				{
+					document.write("B-class <br>");
+				}
+			}
+			var a = new A();
+			a.f1(); // A-class
+			var b = new B();
+			b.f1(); // B-class
+			
+
+		</script>
+	</body>	
+</html>
+
+JavaScript querySelector() 
+==========================
+The querySelector() method in JavaScript is a powerful tool for selecting elements within the Document Object Model (DOM) using CSS selectors. 
+
+It is essential for interacting with the Document Object Model (DOM) and manipulating web page elements.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h1> My Heading Tag </h1>
+
+			<script>	
+				var h = document.querySelector('h1');
+				h.innerHTML = "My New Heading Tag";
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h1> My Heading Tag </h1>
+
+			<script>	
+				var h = document.querySelector('h1');
+				h.style.backgroundColor="cyan";
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h1 class="myClass"> My Heading Tag </h1>
+
+			<script>	
+				var h = document.querySelector('.myClass');
+				h.style.backgroundColor="yellow";
+			</script>
+	</body>	
+</html>
+
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h1 id="myId"> My Heading Tag </h1>
+
+			<script>	
+				var h = document.querySelector('#myId');
+				h.style.backgroundColor="orange";
+			</script>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h1 > My Heading Tag1 </h1>
+			<h1 > My Heading Tag2 </h1>
+			<h1 > My Heading Tag3 </h1>
+
+			<script>	
+				var nodeList = document.querySelectorAll('h1');
+				for(var i=0;i<nodeList.length;i++)
+				{
+					nodeList[i].style.backgroundColor="yellow";
+				}
+			</script>
+	</body>	
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

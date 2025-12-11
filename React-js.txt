@@ -1,0 +1,4882 @@
+ReactJS 
+========
+It is a declarative, efficient and flexible javascript frontend library which is used to develop web applications and User interfaces.
+
+It is an open source, component based frontend library responsible only for view layer of the application.
+
+It is developed by Jordan Walke a popular scientist of Facebook.
+
+It is intially developed by Facebook and later it is used in their own products like whatsapp and instagram.
+
+It is released to the public in the month of May,2013.
+
+The official website of reactjs is https://react.dev . 
+
+The latest version of react i.e v19.2
+
+The main objective of react is used to develop reusable components.
+
+A component is a building block of react application.
+
+
+Advantages
+===========
+1) It is easy to learn and easy to use.
+
+2) It is used to develop reusable components.
+
+3) It uses virtual DOM.
+
+4) It supports one way data binding.
+
+5) Good documentation and community support.
+
+
+Q) What is the difference between Angular and React?
+
+Angular					React
+--------				-------
+It is a product of Google.		It is a product of Facebook.
+
+It is developed in the year of 		It is developed in the year of 
+Sep,2016.				May,2013.
+
+It is a open source javascript 		It is a open source javascript frontend  
+framework which is used develop		library responsible only for view layer 
+web applications and mobile 		of the application.
+applications.
+
+Typescript language is used.		JSX language is used.
+
+It contains real DOM.			It contains virtual DOM.
+
+It supports two way data binding.	It supports one way data binding.
+
+It is used to develop rich featured 	It is used to develop SPA (Single Page
+applications.				Applications).
+
+Jasmine and Karma is used as a 		Jest and Enzyme is used as a testing 
+testing framework.			framework.
+
+List of companies are using angular 	List of companies are using reactjs are 
+are Mcdonalds , samsung, the guardian,	whatsapp, instagram, facabook , airbnb
+nike and etc.				and etc.
+
+
+
+
+
+How React works internally
+==========================
+React internally uses virtual DOM that is tree node representation.
+
+Whenever we insert or delete the elements in DOM , react uses virtual DOM.
+
+React uses/find out efficient way to perform the changes in the real DOM.
+
+Assume we have some components and consistently we are performance the changes so we need to check how react acts or performs.
+
+Diagram: react1.1
+
+
+JSX 
+====
+JSX stands for JavaScript XML.
+
+JSX allows us to write HTML code in JavaScript.
+
+JSX elements contain tags, attributes and childrens.
+
+JSX is not neccessity to develop react application instead we can use babel.
+
+JSX makes our code simple and elegant.
+
+Ultimately JSX transpiled to pure javascript which is understand by a browser.
+
+JSX Elements 
+============
+JSX allows us to declare HTML elements and insert in a DOM without using createElement() method and appendChild() method.
+
+ex:
+---
+	JSX
+	----	
+		<h1> Heading Tag </h1>
+	Babel 
+	----	
+		React.createElement("h1",null,"Heading Tag");
+
+		Here 
+		"h1" is a tag name 
+		"null" is a optional attribute 
+		"Heading Tag" is a children 
+
+ex:
+---
+	JSX
+	---
+		<div>
+			<h1> Heading Tag </h1>
+		</div>
+	Babel
+	-----
+		React.createElement("div",null,
+			React.createElement("h1",null,"Heading Tag"));
+		
+ex:
+---
+	JSX
+	---
+		<h1 id="myId"> Heading Tag </h1>
+
+	Babel
+	-----
+		React.createElement("h1",{id:"myId"},"Heading Tag");
+
+
+ex:
+---
+	JSX
+	---
+		<h1 className="myClass"> Heading Tag </h1>
+
+	Babel
+	-----
+		React.createElement("h1",{class:"myClass"},"Heading Tag");
+
+
+JSX Expression 
+==============
+JSX contains expression in curly braces i.e {}.
+
+JSX expression can be variable, property or any valid javascript expression.
+
+ex:
+	var a=10;
+	{a}
+
+	`the value is = ${a}`
+
+	{Math.ceil(10.6);}
+
+	var a=10,b=20;
+	{a+b}
+
+
+NPM 
+=====
+NPM stands for Node Package Manager.
+
+It is a integrated tool for nodejs.
+
+NPM is used to install node packages.
+
+To install node packages we need to use below command.
+
+ex:
+	npm install -g <package_name>
+
+All node packages installed in "node_modules" folder.
+
+
+Environmental Setup for ReactJS 
+===============================
+step1:
+-----
+	Download and Install NodeJS software.
+	ex:
+		https://nodejs.org/en/download
+
+step2:
+-----
+	Copy the below directories.
+	ex:
+		C:\Program Files\nodejs
+		C:\Users\Quality Thought\AppData\Roaming\npm
+step3:
+------
+	Paste NodeJS and NPM directory in environmental variables.
+	ex:
+		Right click to This PC --> properties --> Advanced System Settings -->
+		Environmental variables --> user variables --> click to Path --> 
+		click to edit ---> new  --> copy C:\Program Files\nodejs and 
+		C:\Users\Quality Thought\AppData\Roaming\npm --> ok --> ok --> ok.
+
+step4:
+-----
+	Check environmental setup done perfectly or not.
+	ex:
+		cmd> node -v 
+		cmd> npm -v 
+
+
+
+								DAY=2
+								======
+
+Steps to develop first react application 
+========================================
+step1:
+------
+	Create a "reactprojects" folder in any drive.
+
+step2:
+-----
+	Download and Install VSC Editor.
+	ex:
+		https://code.visualstudio.com/download
+
+step3:
+------
+	Open the command prompt from "reactprojects" folder.
+	
+step4:
+-------
+	Open the VSC editor.
+	ex:
+		reactprojects> code  . 
+	
+step5:
+------
+	Download node package by using npm command.
+	ex:
+		npm install -g  create-react-app 
+
+step6:
+------
+	Create a react application i.e myapp1.
+	ex:
+		npx create-react-app myapp1
+
+step7:
+-----
+	Switch to the project.
+	ex:
+		cd  myapp1
+
+step8:
+------
+	Run react application.
+	ex:
+		npm start 
+
+step9:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+
+React Project Structure 
+=======================
+myapp1
+|
+|-----node_modules
+|
+|-----public
+	|
+	|---index.html
+	|---manifest.json 
+	|---favicon.ico 
+
+|-----src 
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+
+	|---App.test.js 
+
+|-----package.json 
+|-----REAMD.md
+
+> "myapp1" is a react project name. 
+
+> "node_modules" contains node packages and dependencies.
+
+> "index.html" is a main template.
+
+> "manifest.json" contains metadata that used when user installed the application in a 
+  user computer or laptop.
+
+> "favicon.ico" is a favourite icon.
+
+> "index.js" is a entry point.
+
+> "index.css" is related to index.js file and it is global.
+
+> "App.js" is a parent component.
+
+> "App.css" is related to App.js file and it is global.
+
+> "App.test.js" is a  unit testing file.
+
+> "package.json" contains project dependencies along with their versions.
+
+
+
+Steps to develop second react project 
+=====================================
+myapp2
+|
+|-----node_modules
+|
+|-----public
+	|
+	|---index.html
+	|---manifest.json 
+	|---favicon.ico 
+
+|-----src 
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+
+	|---App.test.js 
+
+|-----package.json 
+|-----REAMD.md
+	
+step1:
+-----
+	Create a react project i.e myapp2.
+	ex:
+		npx  create-react-app myapp2 
+
+step2:
+-----
+	Open the VSC editor.
+	ex:	
+		reactprojects> code . 
+
+step3:
+-----
+	Use below commands to set background color of VSC editor.
+	ex:
+		CTRL + K  &  CTRL + T 
+
+step4:
+------
+	Switch to the project.
+	ex:
+		cd  myapp2 
+
+step5:
+------
+	Run react project.
+	ex:
+		npm start 
+
+step6:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step7:
+------
+	Goto App.js file and write below code.
+
+App.js 
+------
+function App()
+{
+    return (
+      <h1> Welcome to React Development </h1>
+    )
+}
+export default App;
+
+
+
+React Fragments 
+================
+In react, a component can return only one element at a time.
+
+To return more then one element in a component we need to use react fragment.
+
+React fragment is a feature which allows us to group the elements without adding extra node to the DOM.
+
+
+ex:
+
+function App()
+{
+    return (
+      <div>
+          <h1> Welcome to React Development </h1>
+          <h1> This is React Tutorial </h1>
+      </div>
+    )
+}
+export default App;
+
+Note:
+-----
+	Here we have added "div" as extra node to the DOM.
+
+
+There are three ways to use react fragments.
+
+Approach1
+---------
+
+App.js 
+------
+import React from 'react';
+function App()
+{
+    return (
+      <React.Fragment>
+          <h1> Welcome to React Development </h1>
+          <h1> This is React Tutorial </h1>
+      </React.Fragment>
+    )
+}
+export default App;
+
+
+
+Approach2
+---------
+
+App.js 
+------
+import { Fragment } from 'react';
+
+function App()
+{
+    return (
+      <Fragment>
+          <h1> Welcome to React class </h1>
+          <h1> This is React Fragment </h1>
+      </Fragment>
+    )
+}
+export default App;
+
+
+Approach3
+---------
+
+App.js 
+------
+function App()
+{
+    return (
+      <>
+          <h1> Welcome to React class </h1>
+          <h1> React Fragment Tutorial </h1>
+      </>
+    )
+}
+export default App;
+
+Composing Component 
+===================
+If one component calls to another component such concept is called composing component.
+
+Diagram : react2.1
+
+
+React Project Structure 
+-------------------
+myapp3
+|
+|-----node_modules
+|
+|-----public
+	|
+	|---index.html
+	|---manifest.json 
+	|---favicon.ico 
+
+|-----src 
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+	|---components
+		| 
+		|---Header.js 
+		|---Section.js 
+		|---Footer.js 
+
+	|---App.test.js 
+
+|-----package.json 
+|-----REAMD.md
+
+step1:
+------	
+	Create react project i.e myapp3.
+	ex:
+		npx create-react-app myapp3
+
+step2:
+-----
+	Open VSC Editor.	
+	ex:
+		reactprojects> code . 
+
+step3:
+-----
+	Switch to the project.
+	ex:
+		cd  myapp3	
+
+step4:
+------
+	Run react project.
+	ex:
+		npm start 
+
+step5:
+-----
+	Test the application by using below url.
+	ex:
+		http://localhost:3000
+
+step6:
+------
+	Create a "components" folder inside "src" folder.
+
+step7:
+-----
+	Create a Header.js file inside "components" folder.
+Header.js 
+---------
+function Header() 
+{
+  return (
+    <>
+        <h1> Header Component </h1> 
+    </>
+  )
+}
+export default Header;
+
+
+step8:
+-----
+	Create a Section.js file inside "components" folder.
+
+Section.js 
+---------
+function Section() 
+{
+  return (
+    <>
+        <h1> Section Component </h1> 
+    </>
+  )
+}
+export default Section;
+
+step9:
+-----
+	Create a Footer.js file inside "components" folder.
+
+Footer.js 
+---------
+function Footer() 
+{
+  return (
+    <>
+        <h1> Footer Component </h1> 
+    </>
+  )
+}
+export default Footer;
+
+step10:
+-------
+	Call Header, Section and Footer component from parent component.
+
+App.js 
+-------
+import Header from "./components/Header";
+import Section from "./components/Section";
+import Footer from "./components/Footer";
+
+function App()
+{
+  return (
+    <>
+      <Header/>
+      <Section/>
+      <Footer/>
+    </>
+  )
+}
+export default App;
+
+
+								DAY=3
+								=====
+
+
+React Component
+===============
+A component is a building block of react application.
+
+A component allow us to split our UI into reusable independent pieces.
+ex:
+	Header, Section, Footer, Table, List and etc.
+
+It is always recommanded to start a component name with uppercase letter.
+
+A component is a javascript function which accept arbitary inputs like props and return react elements. 
+
+There are two ways to declare react components.
+
+1) Function / Functional Component 
+
+2) Class Component 
+
+
+1) Function component 
+======================
+Function component is also known as stateless component.
+
+Function component takes props as an input and returns react elements.
+
+There are three ways to declare function component.
+
+ex:1 -  Named Function 
+----------------------
+function App()
+{
+	return ()
+}
+export default App;
+
+
+ex:2 -  Anonymous Function 
+---------------------------
+var App = function()
+{
+	return ()
+}
+export default App;
+
+
+ex:3 - Arrow Function 
+---------------------
+var App = ()=>{
+
+	return ()
+}
+export default App;
+
+Project Structure 
+-----------------
+myapp4
+|
+|----node_modules
+|
+|----public 
+|	|
+	|---index.html 
+	|---favicon.ico
+	|---manifest.json 
+
+|------src
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+	|---App.test.js 
+
+|----package.json 
+|----README.md 
+
+step1:
+------
+	Create a react project i.e myapp4.
+	ex:
+		npx  create-react-app  myapp4
+
+step2:
+------
+	Open the VSC Editor.
+	ex:	
+		reactprojects> code  . 
+
+step3:
+------
+	Switch to the project.
+	ex:
+		cd  myapp4
+
+step4:
+------
+	Run react project.
+	ex:
+		npm start 
+
+step5:
+------	
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step6:
+------
+	Goto App.js file and declare function component.
+
+App.js 
+------
+
+function App()
+{
+   return (
+      <h1> Named Function </h1>
+   )
+}
+export default App;
+
+or 
+
+
+var App = function()
+{
+   return (
+      <h1> Anonymous Function </h1>
+   )
+}
+export default App;
+
+or 
+
+
+var App = ()=>
+{
+   return (
+      <h1> Arrow Function </h1>
+   )
+}
+export default App;
+
+
+Function component with props 
+==============================
+We can display the values from props as follow.
+ex:
+	{props.roll}
+	{props.name}
+
+index.js 
+--------
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+import reportWebVitals from './reportWebVitals';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App roll="101" name="Alan"/>
+  </React.StrictMode>
+);
+
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();
+
+
+App.js 
+-------
+
+function App(props)
+{
+  return (
+    <>
+      <h1> Roll No : {props.roll} </h1>
+      <h1> Name : {props.name} </h1>
+    </>
+  )
+}
+export default App;
+
+
+2) Class Component
+==================
+A class component is also known as statefull component.
+
+In class component our class must extends react Component class.
+
+A class component contains render() method which returns react elements.
+
+ex:
+---
+import {Component} from 'react';
+class App extends Component 
+{
+	render()
+	{
+		return ()
+	}
+}
+export default App;
+
+
+React project 
+=============
+myapp5
+|
+|-----node_modules
+|
+|-----public 
+	|
+	|---index.html 
+	|---manifest.json 
+	|---favicon.ico 
+
+|-----src
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+	|---App.test.js 
+
+|-----package.json 
+|-----REAME.md 
+
+step1:
+-----
+	Create a react project i.e myapp5.
+	ex:
+		npx  create-react-app myapp5
+
+step2:
+------
+	Open the VSC Editor.
+	ex:	
+		reactprojects> code  . 
+
+step3:
+------
+	Switch to the project.
+	ex:
+		cd  myapp5
+
+step4:
+------
+	Run react project.
+	ex:
+		npm start 
+
+step5:
+------	
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step6:
+------
+	Goto App.js file and declare class component.
+
+App.js 
+------
+import { Component } from "react";
+class App extends Component
+{
+  render()
+  {
+      return (
+        <h1> Class Component </h1>
+      )
+  }
+}
+export default App;
+
+
+Class component with props 
+==========================
+To read the properties from props we need to use below code.
+ex:
+	{this.props.roll}
+	{this.props.name}
+
+index.js 
+-----------
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+import reportWebVitals from './reportWebVitals';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App  roll={202} name={"Kelvin"}/>
+  </React.StrictMode>
+);
+
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();
+
+
+App.js 
+-----
+import { Component } from "react";
+class App extends Component
+{
+  render()
+  {
+      return (
+        <>
+          <h1> Roll No : {this.props.roll} </h1>
+          <h1> Name : {this.props.name} </h1>
+        </>
+      )
+  }
+}
+export default App;
+
+
+
+CSS in React 
+============
+There are two ways to declare CSS in react.
+
+1) Inline styling 
+
+2) CSS stylesheet 
+
+1) Inline styling 
+------------------
+It is used to apply unique style on single element.
+
+Using "style" attribute we can achieve inline styling.
+
+
+
+React project 
+=============
+myapp6
+|
+|-----node_modules
+|
+|-----public 
+	|
+	|---index.html 
+	|---manifest.json 
+	|---favicon.ico 
+
+|-----src
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+	|---App.test.js 
+
+|-----package.json 
+|-----REAME.md 
+
+step1:
+-----
+	Create a react project i.e myapp6.
+	ex:
+		npx  create-react-app myapp6
+
+step2:
+------
+	Open the VSC Editor.
+	ex:	
+		reactprojects> code  . 
+
+step3:
+------
+	Switch to the project.
+	ex:
+		cd  myapp6
+
+step4:
+------
+	Run react project.
+	ex:
+		npm start 
+
+step5:
+------	
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step6:
+------
+	Goto App.js file and write below code.
+
+App.js 
+------
+
+function App()
+{
+    return (
+      <>
+          <h1 style={{color:"blue"}}> Heading Tag </h1>
+          <p style={{color:"blue",backgroundColor:"cyan",textAlign:"center"}}> Paragraph Tag </p>
+      </>
+    )
+}
+export default App;
+
+or 
+---
+
+function App()
+{
+    const paraStyle = 
+    {
+       fontSize : "50px",
+       color : "red",
+       backgroundColor : "yellow",
+       textAlign: "center"
+    }
+    return (
+      <>
+          <h1 style={{color:"blue"}}> Heading Tag </h1>
+          <p style={paraStyle}> Paragraph Tag </p>
+      </>
+    )
+}
+export default App;
+
+
+2) CSS stylesheet 
+=================
+In CSS shylesheet , we need to create .css file and we can import that file in any component.
+
+React project 
+=============
+myapp7
+|
+|-----node_modules
+|
+|-----public 
+	|
+	|---index.html 
+	|---manifest.json 
+	|---favicon.ico 
+
+|-----src
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+	|---App.test.js 
+
+|-----package.json 
+|-----REAME.md 
+
+step1:
+-----
+	Create a react project i.e myapp7.
+	ex:
+		npx  create-react-app myapp7
+
+step2:
+------
+	Open the VSC Editor.
+	ex:	
+		reactprojects> code  . 
+
+step3:
+------
+	Switch to the project.
+	ex:
+		cd  myapp7
+
+step4:
+------
+	Run react project.
+	ex:
+		npm start 
+
+step5:
+------	
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step6:
+------
+	Goto App.js file and write below code.
+
+App.js 
+------
+import './App.css';
+function App()
+{
+  return (
+      <>
+          <h1> Heading Tag </h1>
+          <p> Paragraph Tag </p>
+      </>
+  )
+}
+export default App;
+
+
+step7:
+------
+	Goto App.css file and write below code.
+
+App.css
+-------
+
+h1
+{
+   text-align: center;
+   color: blue;
+}
+p
+{
+   color : red;
+   text-align: center;
+   font-size: 50px;
+}
+
+OR 
+----
+App.js 
+------
+import './App.css';
+function App()
+{
+  return (
+      <>
+          <h1 id='headingStyle'> Heading Tag </h1>
+          <p className='paraStyle'> Paragraph Tag </p>
+      </>
+  )
+}
+export default App;
+
+
+App.css
+-------
+
+#headingStyle 
+{
+   text-align: center;
+   color: blue;
+}
+
+.paraStyle
+{
+   color : red;
+   text-align: center;
+   font-size: 50px;
+}
+
+									DAY=4
+									======
+
+state 
+======
+It is similar to props but it is private and fully controlled by a component.
+
+A state can be updatable or modified where as props is read only.
+
+There are two ways to initialize the state in react.
+
+1) Inside a class 
+
+2) Inside a constructor 
+
+1) Inside a class
+=================
+We can intialize the state inside a class as follow.
+ex:
+
+import {Component} from 'react';
+class App extends Component
+{
+	state = 
+	{
+		-
+		-
+	}
+	render()
+	{
+		return ()
+	}
+}
+export default App;
+
+
+project structure 
+-----------------
+myapp8
+|
+|-----node_modules
+|
+|-----public 
+	|
+	|---index.html
+	|---fevicon.ico
+	|---manifest.json 
+|
+|-----src
+	|
+	|---index.js
+	|---index.css
+	|---App.js
+	|---App.css
+	|---App.test.js
+|
+|-----package.json
+|-----README.md
+
+step1:
+------
+	Open VSC Editor from "reactprojects" folder.
+	ex:
+		reactprojects> code . 
+
+step2:
+------
+	ADD below extension in VSC Editor.
+	ex:
+		ES7 React/Redux/GraphQL/React-Native snippets
+	
+	
+step3:
+-----
+	Create a react project i.e myapp8 in VSC terminal.
+	ex:
+		npx  create-react-app myapp8
+
+step4:
+-----
+	Switch the project.
+	ex:
+		cd myapp8
+
+step5:
+------
+	Run react project.
+	ex:	
+		npm start 
+
+step6:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step7:
+-----
+	Goto App.js and create a class component using ES7 Extension.
+	ex:	
+		rcc - react class component 
+
+App.js 
+------
+import React, { Component } from 'react'
+
+export default class App extends Component 
+{
+    state = 
+    {
+        rollno: 101,
+        name : "Kelvin"
+    }
+    render() 
+    {
+      return (
+        <>
+            <h1>Roll No : {this.state.rollno} </h1>
+            <h1>Name : {this.state.name} </h1>
+        </>
+      )
+    }
+}
+
+
+2) Inside a constructor
+-----------------------
+We can intialize the state inside a constructor as follow.
+
+ex:
+
+import {Component} from 'react';
+class App extends Component
+{
+	constructor()
+	{	
+		this.state = 
+		{
+			-
+			-
+		}
+	}
+	
+	render()
+	{	
+		return ()
+	}
+}
+export default App;
+
+
+
+
+project structure 
+-----------------
+myapp8
+|
+|-----node_modules
+|
+|-----public 
+	|
+	|---index.html
+	|---fevicon.ico
+	|---manifest.json 
+|
+|-----src
+	|
+	|---index.js
+	|---index.css
+	|---App.js
+	|---App.css
+	|---App.test.js
+|
+|-----package.json
+|-----README.md
+
+step1:
+------
+	Open VSC Editor from "reactprojects" folder.
+	ex:
+		reactprojects> code . 
+
+step2:
+------
+	ADD below extension in VSC Editor.
+	ex:
+		ES7 React/Redux/GraphQL/React-Native snippets
+	
+	
+step3:
+-----
+	Create a react project i.e myapp8 in VSC terminal.
+	ex:
+		npx  create-react-app myapp8
+
+step4:
+-----
+	Switch the project.
+	ex:
+		cd myapp8
+
+step5:
+------
+	Run react project.
+	ex:	
+		npm start 
+
+step6:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step7:
+-----
+	Goto App.js and create a class component using ES7 Extension.
+	ex:	
+		rcc - react class component 
+
+App.js 
+-------
+import React, { Component } from 'react'
+
+export default class App extends Component 
+{
+    constructor()
+    {
+        super();
+        this.state = 
+        {
+            rollno: 201,
+            name : "Nancy"
+        }
+    }
+    render() 
+    {
+      return (
+        <>
+            <h1>Roll No : {this.state.rollno} </h1>
+            <h1>Name : {this.state.name} </h1>
+        </>
+      )
+    }
+}
+
+state with props 
+================
+props is read only , we can't perform any modification. In order to overcome that limitation we need to pass props to state. 
+
+project structure 
+-----------------
+myapp8
+|
+|-----node_modules
+|
+|-----public 
+	|
+	|---index.html
+	|---fevicon.ico
+	|---manifest.json 
+|
+|-----src
+	|
+	|---index.js
+	|---index.css
+	|---App.js
+	|---App.css
+	|---App.test.js
+|
+|-----package.json
+|-----README.md
+
+step1:
+------
+	Open VSC Editor from "reactprojects" folder.
+	ex:
+		reactprojects> code . 
+
+step2:
+------
+	ADD below extension in VSC Editor.
+	ex:
+		ES7 React/Redux/GraphQL/React-Native snippets
+	
+	
+step3:
+-----
+	Create a react project i.e myapp8 in VSC terminal.
+	ex:
+		npx  create-react-app myapp8
+
+step4:
+-----
+	Switch the project.
+	ex:
+		cd myapp8
+
+step5:
+------
+	Run react project.
+	ex:	
+		npm start 
+
+step6:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step7:
+-----
+	Goto index.js and write below code.
+
+index.js 
+---------
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+import reportWebVitals from './reportWebVitals';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App name={"Lara"}/>
+  </React.StrictMode>
+);
+
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();
+
+
+
+step8:
+-------
+	Goto App.js and create a class component using ES7 Extension.
+	ex:	
+		rcc - react class component 
+
+App.js 
+------
+import React, { Component } from 'react'
+
+export default class App extends Component 
+{
+   state = 
+   {
+      rollno : 501,
+      name :  this.props.name
+   }
+    render() 
+    {
+      return (
+        <>
+            <h1>Roll No : {this.state.rollno} </h1>
+            <h1>Name : {this.state.name} </h1>
+        </>
+      )
+    }
+}
+
+or 
+--
+import React, { Component } from 'react'
+
+export default class App extends Component 
+{
+  constructor(props)
+  {
+      super(props);
+      this.state = 
+      {
+        rollno : 501,
+        name :  this.props.name
+      }
+  }
+    render() 
+    {
+      return (
+        <>
+            <h1>Roll No : {this.state.rollno} </h1>
+            <h1>Name : {this.state.name} </h1>
+        </>
+      )
+    }
+}
+
+Q) What is the difference between props and state ?
+
+props					state 
+------					------
+It is immutable.			It is mutable.
+
+It is read only.			It is updatable.
+
+Stateless component can have props.	Statefull component can have state.
+
+We can share props from one component	It is controlled by a component itself.
+to another component as an argument.
+
+A child component can access props.	It is private.  
+					
+Event Handling in React 
+========================
+Event handling for react elements is similar to event handling of DOM elements.
+
+Action to which javscript response is called event.
+
+ex:
+	JavaScript 
+	----------
+		<button onclick="f1()"> clickme </button>
+	ReactJS 
+	--------
+	function component 
+		ex:
+			<button onClick={handleClick}> clickme </button>
+	class component 
+		ex:
+			<button onClick={this.handleClick}> clickme </button>
+
+
+Event Handling using Function component 
+========================================
+
+project structure 
+-----------------
+myapp9
+|
+|-----node_modules
+|
+|-----public 
+	|
+	|---index.html
+	|---fevicon.ico
+	|---manifest.json 
+|
+|-----src
+	|
+	|---index.js
+	|---index.css
+	|---App.js
+	|---App.css
+	|---App.test.js
+|
+|-----package.json
+|-----README.md
+
+step1:
+------
+	Open VSC Editor from "reactprojects" folder.
+	ex:
+		reactprojects> code . 
+
+step2:
+------
+	ADD below extension in VSC Editor.
+	ex:
+		ES7 React/Redux/GraphQL/React-Native snippets
+	
+	
+step3:
+-----
+	Create a react project i.e myapp8 in VSC terminal.
+	ex:
+		npx  create-react-app myapp9
+
+step4:
+-----
+	Switch the project.
+	ex:
+		cd myapp9
+
+step5:
+------
+	Run react project.
+	ex:	
+		npm start 
+
+step6:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step7:
+------
+	Goto App.js file and create function component using ES7 extension.
+	ex:
+		rfce - Named function 		
+		rafce - Arrow function 
+		imr - import 
+
+App.js 
+------
+import React from 'react'
+
+function App() 
+{
+  const handleClick = (e)=>{
+    e.preventDefault();
+    console.log("You have clicked!!!!");
+  }
+  
+
+
+  return (
+    <>
+        <button onClick={handleClick}> clickme </button>
+    </>
+  )
+}
+export default App
+
+
+
+
+Event Handling using class component 
+========================================
+
+project structure 
+-----------------
+myapp9
+|
+|-----node_modules
+|
+|-----public 
+	|
+	|---index.html
+	|---fevicon.ico
+	|---manifest.json 
+|
+|-----src
+	|
+	|---index.js
+	|---index.css
+	|---App.js
+	|---App.css
+	|---App.test.js
+|
+|-----package.json
+|-----README.md
+
+step1:
+------
+	Open VSC Editor from "reactprojects" folder.
+	ex:
+		reactprojects> code . 
+
+step2:
+------
+	ADD below extension in VSC Editor.
+	ex:
+		ES7 React/Redux/GraphQL/React-Native snippets
+	
+	
+step3:
+-----
+	Create a react project i.e myapp8 in VSC terminal.
+	ex:
+		npx  create-react-app myapp9
+
+step4:
+-----
+	Switch the project.
+	ex:
+		cd myapp9
+
+step5:
+------
+	Run react project.
+	ex:	
+		npm start 
+
+step6:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step7:
+------
+	Goto App.js file and create class component using ES7 extension.
+	ex:
+		rcc - class component 
+		imr - import 
+App.js 
+------
+import React, { Component } from 'react'
+
+export default class App extends Component
+{
+  handleClick = (e)=>{
+      e.preventDefault();
+      console.log("You have clicked once again!!!!");
+  }
+
+  render() 
+  {
+    return (
+      <>
+          <button onClick={this.handleClick}> clickme </button>
+      </>
+    )
+  }
+}
+
+
+
+
+
+Updating the state 
+===================
+In order to update the state we need to use setState() method.
+
+
+project structure 
+-----------------
+myapp10
+|
+|-----node_modules
+|
+|-----public 
+	|
+	|---index.html
+	|---fevicon.ico
+	|---manifest.json 
+|
+|-----src
+	|
+	|---index.js
+	|---index.css
+	|---App.js
+	|---App.css
+	|---App.test.js
+|
+|-----package.json
+|-----README.md
+
+step1:
+------
+	Open VSC Editor from "reactprojects" folder.
+	ex:
+		reactprojects> code . 
+
+step2:
+------
+	ADD below extension in VSC Editor.
+	ex:
+		ES7 React/Redux/GraphQL/React-Native snippets
+	
+	
+step3:
+-----
+	Create a react project i.e myapp8 in VSC terminal.
+	ex:
+		npx  create-react-app myapp10
+
+step4:
+-----
+	Switch the project.
+	ex:
+		cd myapp10
+
+step5:
+------
+	Run react project.
+	ex:	
+		npm start 
+
+step6:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step7:
+------
+	Goto App.js file and create class component using ES7 extension.
+	ex:
+		rcc - class component 
+		imr - import 
+
+App.js 
+-------
+import React, { Component } from 'react'
+
+export default class App extends Component 
+{
+  state = 
+  {
+      rollno : 101,
+      name : "Alan"
+  }
+
+  buttonStyle=
+  {
+    padding: "8px",
+    width:"200px",
+    backgroundColor:"red",
+    border:"none",
+    borderRadius:"15px"
+  }
+
+  handleClick = (e)=>{
+    e.preventDefault();
+    this.setState({rollno:601,name:"Nelson"});
+  }
+
+    render() 
+    {
+      return (
+        <>
+           <center>
+                <h1>Roll No : {this.state.rollno} </h1>
+                <h1>Name : {this.state.name} </h1>
+                <button style={this.buttonStyle} onClick={this.handleClick}> clickme </button>
+           </center>
+        </>
+    )
+  }
+}
+
+approach2
+--------
+
+index.js 
+---------
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+import reportWebVitals from './reportWebVitals';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App fname={"Kelvin"}/>
+  </React.StrictMode>
+);
+
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();
+
+App.js 
+--------
+import React, { Component } from 'react'
+
+export default class App extends Component 
+{
+  state = 
+  {
+      rollno : 101,
+      name :  this.props.fname
+  }
+
+  buttonStyle=
+  {
+    padding: "8px",
+    width:"200px",
+    backgroundColor:"red",
+    border:"none",
+    borderRadius:"15px"
+  }
+
+  handleClick = (e)=>{
+    e.preventDefault();
+    this.setState({rollno:601,name:"Nelson"});
+  }
+
+    render() 
+    {
+      return (
+        <>
+           <center>
+                <h1>Roll No : {this.state.rollno} </h1>
+                <h1>Name : {this.state.name} </h1>
+                <button style={this.buttonStyle} onClick={this.handleClick}> clickme </button>
+           </center>
+        </>
+    )
+  }
+}
+
+
+Sealed class in Java (17 version)
+==================================
+sealed class Parent permits Child1,Child2 
+{
+	public void property()
+	{
+		System.out.println("property-method");
+	}
+}
+non-sealed class Child1 extends Parent 
+{
+	public void profession()
+	{
+		System.out.println("Doctor");
+	}
+}
+non-sealed class Child2 extends Parent 
+{
+	public void profession()
+	{
+		System.out.println("Jobless");
+	}	
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Child1 c1 = new Child1();
+		c1.property();
+		c1.profession();
+		
+		
+		Child2 c2 = new Child2();
+		c2.property();
+		c2.profession();
+	
+		
+	}
+}
+
+
+								DAY=5
+								======
+
+
+React Phases 
+============
+React phases collectively known as component life cycle.
+
+We have four phases in react.
+
+Diagram: react5.1
+
+1) Mounting 
+
+2) Updating
+
+3) Error Handling 
+
+4) Unmounting 
+
+1) Mounting 
+-----------
+	The process of creating react components and inserting in a DOM is called mounting. 
+	Mounting phase is used to reserve the memory.
+	Mounting phase contains following four life cycle methods.
+	ex:
+		constructor() 
+		getDerivedStateFromProps()
+		render() 
+		componentDidMount() 
+
+	All the above life cycle methods we can declare inside class component.
+
+2) Updating
+-----------
+	The process of changing state and props of a component which already exist 
+	in a DOM is called updating.
+
+	Updating phase contains following five life cycle methods.
+	ex:
+		getDerivedStateFromProps()
+		shouldComponentUpdate()
+		render()
+		getSnapshotBeforeUpdate()
+		componentDidUpdate()	
+
+	All the above life cycle methods we can declare inside class component.
+
+
+3) Error Handling 
+----------------
+	This phase executes automatically when there is a problem in rendering, react life 
+	cycle methods, child class constructor and etc.
+
+
+4) Unmounting 
+-------------
+	The process of removing the components from DOM is called unmounting.
+	It is used to release the reverse memory.
+	Unmounting phase contains following one life cycle method.
+	ex:
+		componentWillUnmount() 
+
+	All the above life cycle methods we can declare inside class component.
+
+Project Structure 
+==================
+myapp11
+|
+|----node_modules
+|
+|----public 
+|	|
+	|---index.html
+	|---favicon.ico
+	|---manifest.json 
+
+|------src
+	|
+	|---index.js
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+	|---App.test.js 
+
+|----package.json
+
+step1:
+-----
+	create react application i.e myapp11
+	ex:
+		npx  create-react-app myapp11
+
+step2:
+------
+	Switch to the project.
+	ex:
+		cd myapp11
+
+step3:
+-----
+	Run react application.
+	ex:
+		npm start 
+
+
+step4:
+-----
+	Goto App.js file and declare class component.
+
+App.js 
+-------
+
+import React, { Component } from 'react'
+
+export default class App extends Component 
+{
+   componentDidMount()
+  {
+    console.log('componentDidMount');
+  }
+  
+  constructor()
+  {
+      super();
+      this.state={
+
+      }
+      console.log("constructor");
+  }
+
+  static getDerivedStateFromProps(props,state)
+  {
+      console.log('getDerivedStateFromProps');
+      return null;
+  }
+
+  render() 
+  {
+    console.log('render')
+    return (
+      <>
+          <h1> Goto brower console to see the result </h1>
+      </>
+    )
+  }
+
+ 
+}
+
+
+React Hooks  
+===========
+Hooks are new addition to react 16v.
+
+It allows us to access state, react life cycle methods and other react features.
+
+React hooks we can declare only in function component.
+
+We have following list of built-in hooks.
+ex:
+	useState()
+	useEffect()
+	useReducer()
+	useRef() 
+	and etc.
+
+It is possible to create custom hook in react.
+
+All react hooks we need to declare top of the function.
+
+
+useState()
+==========
+A useState() hook is a built-in hook which allows a function component to manage or update internal state.
+
+
+Project Structure 
+==================
+myapp12
+|
+|----node_modules
+|
+|----public 
+|	|
+	|---index.html
+	|---favicon.ico
+	|---manifest.json 
+
+|------src
+	|
+	|---index.js
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+	|---App.test.js 
+
+|----package.json
+
+step1:
+-----
+	create react application i.e myapp12
+	ex:
+		npx  create-react-app myapp12
+
+step2:
+------
+	Switch to the project.
+	ex:
+		cd myapp12
+
+step3:
+-----
+	Run react application.
+	ex:
+		npm start 
+
+
+step4:
+-----
+	Goto App.js file and declare function component.
+
+App.js 
+------
+import { useState } from "react";
+
+function App() 
+{
+  const [name,setName] = useState("Alan");
+  
+  const handleClick=(e)=>{
+    e.preventDefault();
+    setName("Jose");
+  }
+
+  return (
+    <>
+        <h1> Name : {name} </h1>
+        <button onClick={handleClick}> click Me </button>
+    </>
+  )
+}
+export default App
+
+
+useEffect()
+===========
+A useEffect() hook is a built-in hook which allows a function component to perform side effects.
+
+Changing the document title, fetching the data from API, directly changing the DOM, performing subscription and etc are called side effects in react.
+
+A useEffect() hook takes two parameters.
+
+syntax:
+	useEffect(function,dependency-array);
+
+ex:
+	useEffect(function()
+	{
+
+	},[])
+
+	Here dependency array is optional.
+
+
+Project Structure 
+==================
+myapp12
+|
+|----node_modules
+|
+|----public 
+|	|
+	|---index.html
+	|---favicon.ico
+	|---manifest.json 
+
+|------src
+	|
+	|---index.js
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+	|---App.test.js 
+
+|----package.json
+
+step1:
+-----
+	create react application i.e myapp12
+	ex:
+		npx  create-react-app myapp12
+
+step2:
+------
+	Switch to the project.
+	ex:
+		cd myapp12
+
+step3:
+-----
+	Run react application.
+	ex:
+		npm start 
+
+
+step4:
+-----
+	Goto App.js file and declare function component.
+
+App.js 
+--------
+import { useState,useEffect } from "react";
+function App()
+{
+  const [count,setCount]= useState(0);
+
+  useEffect(function(){
+    document.title = `You clicked ${count} Times`;
+  })
+
+  const handleClick = (e)=>{
+      e.preventDefault();
+      setCount(count+1);
+  }
+
+
+
+  return (
+    <>
+        <h1> Count : {count} </h1>
+        <button onClick={handleClick}> Increment </button>
+    </>
+  )
+}
+export default App;
+
+
+
+useReducer()
+============
+It is similar to useState() hook but it allows custom state logic.
+
+A useReducer() hooks takes two parameters.
+ex:
+	useReducer(reducer,initialState);
+
+A userReducer hook returns current state and dispatch method.
+ex:
+	const [state,dispatch] = useReducer(reducer,initialState); 
+
+
+Project Structure 
+==================
+myapp13
+|
+|----node_modules
+|
+|----public 
+|	|
+	|---index.html
+	|---favicon.ico
+	|---manifest.json 
+
+|------src
+	|
+	|---index.js
+	|---index.css
+	|
+	|---App.js 
+	|---App.css
+	|---App.test.js 
+
+|----package.json
+
+step1:
+-----
+	create react application i.e myapp13
+	ex:
+		npx  create-react-app myapp13
+
+step2:
+------
+	Switch to the project.
+	ex:
+		cd myapp13
+
+step3:
+-----
+	Run react application.
+	ex:
+		npm start 
+
+
+step4:
+-----
+	Goto App.js file and declare function component.
+
+App.js 
+------
+
+import { useReducer } from "react";
+
+const initialState=0;
+const reducer = (state,action) => {
+  switch(action)
+  {
+      case 'increment' : return state+1;
+      case 'decrement' : return state-1;
+      case 'reset' : return initialState;
+      default : return state;
+  }
+}
+function App()
+{
+  const [count, dispatch] = useReducer(reducer,initialState) 
+   return (
+        <>
+            <center>
+                <h1> Count  : {count} </h1>
+                <button onClick={()=> dispatch('increment')}> Increment </button>     
+                <button onClick={()=> dispatch('reset')}> Reset </button>
+                <button onClick={()=> dispatch('decrement')}> Decrement </button>
+            </center>
+        </>
+  )
+}
+export default App;
+
+
+Spring boot project 
+===================
+
+HomeController.java
+--------------------
+package com.ihub.www.controller;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HomeController 
+{
+	@Value("${spring.application.name}")
+	private String name;
+	
+	@Value("${server.port}")
+	private String port;
+	
+	@GetMapping("/details")
+	public String  printDetails()
+	{
+		return "Application Name : "+name+" "+"Port No :"+port;
+	}
+}
+
+application.properties 
+----------------------
+spring.application.name=demo-project
+server.port= 9191
+
+
+Request url
+-----------
+	http://localhost:9191/details
+
+
+								DAY=6
+								======
+
+useRef() hook 
+=============
+The useRef hook is one of the built-in hooks in React. We can use it to persist or preserve values between re-renders. The useRef hook takes an initial value of any type as argument and returns an object with a single current property.
+
+
+Project Structure 
+-----------------
+myapp14
+|
+|----node_modules
+|
+|----public
+	|
+	|---index.html
+	|---favicon.ico
+	|---manifest.json 
+|
+|-----src
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js
+	|---App.css
+	|---App.test.js 
+|
+|-----package.json 
+|-----README.md 
+
+step1:
+------
+	Create a react project i.e myapp14.
+	ex:
+		npx create-react-app myapp14
+
+step2:
+-----
+	switch to the project.
+	ex:
+		cd myapp14
+
+step3:
+------
+	run react project.
+	ex:
+		npm start 
+
+step4:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step5:
+-----
+	Goto App.js file and write below code.
+
+App.js 
+------
+import { useEffect, useRef } from "react";
+function App()
+{
+    const inputRef = useRef(null);
+
+    useEffect(function(){
+      inputRef.current.focus();
+    },[])
+
+
+    return (
+      <>
+        <br></br>
+        Name : <input type="text" ref={inputRef}/>
+      </>
+    )
+}
+export default App;
+
+
+Example2
+--------
+
+App.js 
+-------
+import { useState,useEffect, useRef } from "react";
+function App()
+{
+    const [name,setName] = useState("");
+    const count = useRef(-1);
+   
+
+    useEffect(function(){
+
+        count.current = count.current + 1;
+    })
+
+
+    return (
+      <>
+        <br></br>
+        Name : <input type="text" value={name} 
+        onChange={(e)=> setName(e.target.value) }/>     
+      
+        <h1> Counting the Words : {count.current} </h1>
+      </>
+    )
+}
+export default App;
+
+Q) What is difference between function component and class component ?
+
+function component			class component 
+------------------			-----------------
+It is a stateless component.		It is a statefull component.
+
+It supports hooks.			It does not support of hooks.
+
+Constructor can't be used.		Constructor can be used.
+
+It contains return stmt.		It contains render() method.
+
+
+Custom Hooks 
+============
+Hooks which are created by the user based on the application requirements are called custom hooks.
+
+ex:
+	useStudent()
+	useTrainer()
+	useJavaBatch() 
+	and etc.
+
+
+
+
+Project Structure 
+-----------------
+myapp15
+|
+|----node_modules
+|
+|----public
+	|
+	|---index.html
+	|---favicon.ico
+	|---manifest.json 
+|
+|-----src
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js
+	|---App.css
+	|---App.test.js 
+	|---CustomHook.js
+|
+|-----package.json 
+|-----README.md 
+
+step1:
+------
+	Create a react project i.e myapp15.
+	ex:
+		npx create-react-app myapp15
+
+step2:
+-----
+	switch to the project.
+	ex:
+		cd myapp15
+
+step3:
+------
+	run react project.
+	ex:
+		npm start 
+
+step4:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step5:
+-----
+	Create a CustomHook.js file inside "src" folder.
+  
+CustomHook.js 
+-------------
+import { use, useState } from "react";
+function CustomHook()
+{
+    const [count,setCount] = useState(0);
+
+    const handleClick = (e)=>{
+        e.preventDefault();
+        setCount(count + 1);
+    }
+
+    return (
+         {
+            count,
+            handleClick
+         }
+        )   
+}
+export default CustomHook;
+
+step6:
+------
+	Goto App.js file and write below code.
+
+App.js 
+------
+import CustomHook from './CustomHook';
+function App()
+{
+   const data = CustomHook();
+
+  return (
+      <>
+          <h1> Count  : {data.count} </h1>
+          <button onClick={data.handleClick}> Increment </button>
+      </>
+  )
+}
+export default App;
+
+
+
+Context API 
+============
+Context API in React is used to share data across the components without passing the props manually through every level.This addresses a common issue known as "prop drilling".
+
+
+Diagram: react6.1
+
+
+
+Project Structure 
+-----------------
+myapp16
+|
+|----node_modules
+|
+|----public
+	|
+	|---index.html
+	|---favicon.ico
+	|---manifest.json 
+|
+|-----src
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js
+	|---AComponent.js 
+	|---BComponent.js 
+	|---CComponent.js 
+	|---App.css
+	|---App.test.js 
+		
+|
+|-----package.json 
+|-----README.md 
+
+step1:
+------
+	Create a react project i.e myapp16.
+	ex:
+		npx create-react-app myapp16
+
+step2:
+-----
+	switch to the project.
+	ex:
+		cd myapp16
+
+step3:
+------
+	run react project.
+	ex:
+		npm start 
+
+step4:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step5:
+-------
+	Create a AComponent.js file inside "src" folder.
+
+AComponent.js
+---------------
+import React from 'react'
+import BComponent from './BComponent'
+
+function AComponent() {
+  return (
+    <div>
+        <BComponent/>
+    </div>
+  )
+}
+
+export default AComponent
+
+
+
+
+step6:
+-------
+	Create a BComponent.js file inside "src" folder.
+
+BComponent.js
+--------------
+import React from 'react'
+import CComponent from './CComponent'
+
+function BComponent() {
+  return (
+    <div>
+     <CComponent/>
+    </div>
+  )
+}
+
+export default BComponent
+
+
+
+step7:
+-------
+	Create a CComponent.js file inside "src" folder.
+
+CComponent.js
+-------------
+import React from 'react'
+import { UseContext } from './App';
+
+function CComponent() {
+  return (
+    <div>
+        <UseContext.Consumer>
+            {
+                data => {
+                    return <h1> The value is = {data} </h1>
+                }
+            }
+        </UseContext.Consumer>
+    </div>
+  )
+}
+
+export default CComponent
+
+
+step8:
+-----
+	Goto App.js file and write below code.
+
+App.js 
+-----
+import React from "react";
+import AComponent from "./AComponent";
+export const UseContext = React.createContext();
+function App()
+{
+  return (
+    <>
+      <UseContext.Provider value={"IHUB"}>
+        <AComponent/>
+      </UseContext.Provider>
+    </>
+  )
+}
+export default App;
+
+
+Assets/Images in React
+======================
+There are two ways to print the images in react.
+
+1) Inside the public folder
+
+2) Inside the src folder 
+
+1) Inside the public folder
+----------------------------
+Project Structure 
+-----------------
+myapp17
+|
+|----node_modules
+|
+|----public
+	|
+	|---index.html
+	|---favicon.ico
+	|---manifest.json 
+	|---images
+		|
+		|---thumbnail1.jpg 
+		|---thumbnail2.jpg
+		|---thumbnail3.jpg
+		
+|
+|-----src
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js
+	|---App.css
+	|---App.test.js 
+		
+|
+|-----package.json 
+|-----README.md 
+
+step1:
+------
+	Create a react project i.e myapp17.
+	ex:
+		npx create-react-app myapp17
+
+step2:
+-----
+	switch to the project.
+	ex:
+		cd myapp17
+
+step3:
+------
+	run react project.
+	ex:
+		npm start 
+
+step4:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+
+step5:
+-----
+	Create a "images" folder inside "public" folder.
+
+step6:
+------
+	Copy three images inside "images" folder.
+
+step7:
+------
+	Goto App.js file and write below code.
+
+App.js 
+-------
+import React from 'react'
+
+function App() {
+  return (
+    <div>
+        <img src="images/thumbnail1.jpg" width={200} height={200} style={{margin:"10px"}}/>
+        <img src="images/thumbnail2.jpg" width={200} height={200} style={{margin:"10px"}}/>
+        <img src="images/thumbnail3.jpg" width={200} height={200} style={{margin:"10px"}}/>
+    </div>
+  )
+}
+
+export default App
+
+
+
+2) Inside the src folder
+----------------------------
+
+Project Structure 
+-----------------
+myapp17
+|
+|----node_modules
+|
+|----public
+	|
+	|---index.html
+	|---favicon.ico
+	|---manifest.json
+		
+|
+|-----src
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js
+	|---App.css
+	|---App.test.js 
+	|
+	|---images
+		|
+		|---thumbnail1.jpg 
+		|---thumbnail2.jpg
+		|---thumbnail3.jpg
+		
+|
+|-----package.json 
+|-----README.md 
+
+step1:
+------
+	Create a react project i.e myapp17.
+	ex:
+		npx create-react-app myapp17
+
+step2:
+-----
+	switch to the project.
+	ex:
+		cd myapp17
+
+step3:
+------
+	run react project.
+	ex:
+		npm start 
+
+step4:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+
+step5:
+-----
+	Create a "images" folder inside "public" folder.
+
+step6:
+------
+	Copy three images inside "images" folder.
+
+step7:
+------
+	Goto App.js file and write below code.
+
+App.js 
+-------
+import pic1 from './images/thumbnail1.jpg';
+import pic2 from './images/thumbnail2.jpg';
+import pic3 from './images/thumbnail3.jpg';
+
+function App() {
+  return (
+    <div>
+        <img src={pic1} width={200} height={200} style={{margin:"10px"}}/>
+        <img src={pic2} width={200} height={200} style={{margin:"10px"}}/>
+        <img src={pic3} width={200} height={200} style={{margin:"10px"}}/>
+    </div>
+  )
+}
+
+export default App
+
+
+
+Bootstrap in React 
+==================
+Single Page Applications gain lot of popularity from past few years and many frontend frameworks introduced spring page applications like Angular, VueJS, Ember and etc. 
+
+React became most popular javascript frontend library and bootstrap became most popular CSS framework.
+
+To use bootstrap in react we need to install bootstrap package.
+ex:
+	npm install bootstrap 
+
+To use bootstrap in project we need to import the bootstrap in index.js file. 
+
+Project Structure 
+-----------------
+myapp18
+|
+|----node_modules
+|
+|----public
+	|
+	|---index.html
+	|---favicon.ico
+	|---manifest.json
+		
+|
+|-----src
+	|
+	|---index.js 
+	|---index.css
+	|
+	|---App.js
+	|---App.css
+	|---App.test.js 
+			
+|
+|-----package.json 
+|-----README.md 
+
+step1:
+------
+	Create a react project i.e myapp18.
+	ex:
+		npx create-react-app myapp18
+
+step2:
+-----
+	switch to the project.
+	ex:
+		cd myapp18
+
+step3:
+-----
+	Install bootstrap using npm command.
+	ex:
+		npm install bootstrap
+
+step4:
+------
+	run react project.
+	ex:
+		npm start 
+
+step5:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:3000
+
+step6:
+------
+	import bootstrap inside index.js file.
+
+index.js 
+----------
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+import reportWebVitals from './reportWebVitals';
+import '../node_modules/bootstrap/dist/css/bootstrap.css';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();
+
+
+
+step7:
+------
+	Goto App.js file and write below code.
+
+App.js 
+-------
+import React from 'react'
+
+function App() {
+  return (
+    <div className='container mt-5'>
+        <h1 className='text-center'> Welcome to React Bootstrap </h1>
+       <p className='text-primary bg-warning'> This is React class</p>
+    </div>
+  )
+}
+
+export default App
+
+				DAY=7
+				======
+
+
+Vite
+=====
+It is a build tool that significantly speeds up the development process for modern web projects.
+
+Steps to develop react project using vite 
+------------------------------------------
+step1:
+------
+	Create a vite project.
+	ex:
+		npm create vite@latest
+			
+			> Project Name :  react-vite
+			> React
+			> JavaScript 
+			> Install npm (yes) 
+step2:
+-----
+	Switch to the project.
+	ex:
+		cd   react-vite
+
+step3:
+-----
+	Run vite project.
+	ex:
+		npm run dev
+
+step4:
+------
+	Test the application.
+	ex:
+		http://localhost:5173/
+
+
+
+
+React Router 
+============
+React router is a standard library system built on top of react to perform routing in react application using react-router package.
+
+Routing is a process in which a user is redirected to other pages based on the actions and requests.
+
+React router is used to develop Single Page Applications (SPA).
+
+React router is used to declare multiple routes in routing file.
+
+If user entered any url in browser address if given path matches to any route then that request will be forwarded to perticular route.
+
+There three packages to use react router.
+
+1) react-router 
+---------------
+	It provides core components and functions to perform react routing. 
+
+2) react-router-native 
+----------------------
+	It is used for mobile development.
+
+3) react-router-dom 
+------------------
+	It is used for web development.
+
+We have two component of react router.
+
+1) <BrowserRouter>
+---------------
+	It is used to handle dynamic url's.
+
+2) <HashRouter>
+----------------
+	It is used to handle static url's.
+
+Project Structure 
+-----------------
+myapp19
+|
+|----node_modules
+|
+|----public
+	|
+	|---index.html
+	|---manifest.json 
+	|---favicon.ico 
+|
+|-----src
+	|
+	|---components 
+		|
+		|---Home.jsx
+		|---About.jsx
+		|---Service.jsx
+		|---Error.jsx
+		
+	|---App.css
+	|---App.jsx 
+	|
+	|---main.jsx
+	|---index.css
+|
+|-----package.json 
+
+step1:
+------
+	Create a react project i.e myapp19.
+	ex:
+		npm create vite@latest
+
+step2:
+------
+	Open the new terminal by pressing (+) symbol.
+
+step3:
+------
+	Switch to the project.
+	ex:
+		cd  myapp19
+
+step4:
+------
+	Install react router package.
+	ex:
+		npm install react-router-dom 
+
+step5:
+------
+	Create a "components" folder inside "src" folder.
+step6:
+------
+	Create a Home.jsx file inside "components" folder.
+
+Home.jsx
+--------
+import React from 'react'
+
+function Home() {
+  return (
+    <div>
+      <h1 style={{textAlign:"center"}}> Home Page </h1>
+    </div>
+  )
+}
+
+export default Home
+
+
+
+
+step7:
+------
+	Create a About.jsx file inside "components" folder.
+About.jsx
+---------
+import React from 'react'
+
+function About() {
+  return (
+    <div>
+      <h1 style={{textAlign:"center"}}> About Page </h1>
+    </div>
+  )
+}
+
+export default About
+
+
+step8:
+------
+	Create a Service.jsx file inside "components" folder.
+
+Service.jsx
+------------
+import React from 'react'
+
+function Service() {
+  return (
+    <div>
+      <h1 style={{textAlign:"center"}}> Service Page </h1>
+    </div>
+  )
+}
+
+export default Service
+
+
+
+step9:
+------
+	Create a Error.jsx file inside "components" folder.
+
+Error.jsx 
+---------
+import React from 'react'
+
+function Error() {
+  return (
+    <div>
+      <h1 style={{textAlign:"center"}}> 404! Page Not Found </h1>
+    </div>
+  )
+}
+
+export default Error
+
+step10:
+-------
+	Goto routing file i.e App.jsx file.
+
+App.jsx
+-------
+import React from 'react'
+import {BrowserRouter,Routes,Route} from 'react-router';
+import Home from './components/Home';
+import About from './components/About';
+import Service from './components/Service';
+import Error from './components/Error';
+
+function App() {
+  return (
+    <div>
+        <BrowserRouter>
+          <Routes>
+              <Route exact path='/' element={<Home/>}></Route>
+              <Route path='/about' element={<About/>}></Route>
+              <Route path='/service' element={<Service/>}></Route>
+              <Route path='*' element={<Error/>}></Route>
+          </Routes>
+        </BrowserRouter>
+    </div>
+  )
+}
+
+export default App
+
+step11:
+-------
+	Test the application. 
+	ex:
+		http://localhost:5173
+		http://localhost:5173/about 
+		http://localhost:5173/service
+		http://localhost:5173/gallery
+	
+step12:
+-----
+	Add <Link> element inside routing file i.e App.jsx to create SPA.
+
+App.jsx
+-------
+import React from 'react'
+import {BrowserRouter,Routes,Route,Link} from 'react-router';
+import Home from './components/Home';
+import About from './components/About';
+import Service from './components/Service';
+import Error from './components/Error';
+
+function App() {
+  return (
+    <div>
+        <BrowserRouter>
+        <center>
+            <Link to='/' style={{margin:"0px 50px",textDecoration:"none"}}> Home </Link>
+            <Link to='/about' style={{margin:"0px 50px",textDecoration:"none"}}> About </Link>
+            <Link to='/service' style={{margin:"0px 50px",textDecoration:"none"}}> Service </Link>
+        </center>
+        <hr/>
+          <Routes>
+              <Route exact path='/' element={<Home/>}></Route>
+              <Route path='/about' element={<About/>}></Route>
+              <Route path='/service' element={<Service/>}></Route>
+              <Route path='*' element={<Error/>}></Route>
+          </Routes>
+        </BrowserRouter>
+    </div>
+  )
+}
+
+export default App
+
+
+
+
+React Forms 
+===========
+Forms are the integral part of every modern application.
+
+Form allows users to interact with application and gather the user inputs.
+
+Forms can be used for different purpose based on the nature of a business like registration form , order form , admission form and etc.
+
+React offers statefull, reactive approach to develop the react forms.
+
+In react forms are created by using controlled components.
+
+A component rather then DOM handles the form.
+
+
+Project Structure 
+-----------------
+myapp20
+|
+|----node_modules
+|
+|----public
+	|
+	|---index.html
+	|---manifest.json 
+	|---favicon.ico 
+|
+|-----src
+	|
+	|---App.css
+	|---App.jsx 
+	|
+	|---index.jsx
+	|---index.css
+|
+|-----package.json 
+
+step1:
+------
+	Create a react project i.e myapp20.
+	ex:
+		npm create vite@latest
+
+step2:
+------
+	Open the new terminal by pressing (+) symbol.
+
+step3:
+------
+	Switch to the project.
+	ex:
+		cd  myapp20
+
+step4:
+------
+	Install react router package.
+	ex:
+		npm install bootstrap
+
+step5:
+------
+	Import the bootstrap inside main.jsx.
+
+main.jsx
+---------
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+import '../node_modules/bootstrap/dist/css/bootstrap.css';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+step6:
+-----	
+	Goto App.jsx file and create a form using validation.
+
+App.jsx
+---------
+import { useState } from "react";
+function App()
+{
+  const [registration,setRegistration]=useState({
+    username: "",
+    password:"",
+    date:"",
+    category:""
+  })
+
+  const [errors,setErrors]= useState({});
+
+
+  const handleClick=(e)=>{
+    e.preventDefault();
+    const {name,value} = e.target;
+    setRegistration({...registration,[name]:value});
+    setErrors({...errors,[name]:""})
+  }
+
+  const handleSubmit = (e)=>{
+    e.preventDefault();
+    const formErrors = validation();
+    if(Object.keys(formErrors).length>0)
+    {
+      setErrors(formErrors);
+      return;
+    }
+    setRegistration({username:"",password:"",date:"",category:""});
+    setErrors({});
+  }
+
+  const validation=()=>{
+    const formErrors = {};
+    if(!registration.username)
+    {
+        formErrors.username = "username is mandatory";
+    }
+    if(!registration.password)
+    {
+      formErrors.password = "Password is mandatory";
+    }
+    if(!registration.date)
+    {
+      formErrors.date = "Date is mandatory";
+    }
+    if(!registration.category)
+    {
+      formErrors.category="Category is mandatory";
+    }
+
+    return formErrors;
+  }
+
+  return (
+    <>
+      <div className="card w-50 p-3 bg-info mx-auto">
+        <h4 className="text-center"> User Details </h4>
+        <form onSubmit={handleSubmit}>
+            <label className="my-2">UserName:</label>
+            <input type="text" name="username" id="username" className="form-control"
+            value={registration.username}
+            onChange={handleClick}/>
+            {errors.username && <small className="text-danger">{errors.username}</small>}
+            <br/>
+
+            <label className="my-2">Password:</label>
+            <input type="password" name="password" id="password" className="form-control"
+            value={registration.password}
+            onChange={handleClick}/>
+            {errors.password && <small className="text-danger">{errors.password}</small>}
+            <br/>
+
+            <label className="my-2">DOJ:</label>
+            <input type="date" name="date" id="date" className="form-control"
+            value={registration.date}
+            onChange={handleClick}/>
+            {errors.date && <small className="text-danger">{errors.date}</small>}
+            <br/>
+
+            <label className="my-2">Category:</label>
+            <select name="category" id="category" className="form-select"
+            value={registration.category}
+            onChange={handleClick}>
+
+                <option value="">none</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="action"> Action </option>
+                <option value="drama"> Drama </option>
+            </select>
+            {errors.category && <small className="text-danger">{errors.category}</small>}
+            <br/>
+          <button className="btn btn-warning w-100 mt-4"> submit </button>
+        </form>
+      </div>
+    </>
+  )
+}
+export default App;
+
+
+
+
+step7:
+------
+	Test the application.
+	ex:
+		http://localhost:5173
+
+
+
+								DAY=8
+								======
+
+
+
+List in React 
+=============
+List is used to display the data in ordered format.
+
+List specially used to display menu in a web page.
+
+List can be used to display the data in a tabular format.
+
+A map() function is used to traverse the list.
+  
+
+Project structure 
+----------------
+myapp21
+|
+|----node_modules
+|
+|----public 
+|
+|------src
+	|
+	|---main.jsx
+	|---index.css
+	|
+	|---App.jsx
+	|---App.css
+|
+|----package.json 
+
+step1:
+-------
+	Creat a react project i.e myapp21.
+	ex:
+		npm create vite@latest 
+
+step2:
+-----
+	Test the application by using below request url.
+	ex:
+		 http://localhost:5173/
+
+step3:
+------
+	Goto App.jsx file and write below code.
+
+App.jsx
+--------
+
+function App()
+{
+   var arr = [10,20,30,40];
+
+   var newArr = arr.map(ele => {
+      return <li> {ele} </li>
+   });
+
+
+  return (
+      <ul>
+          {newArr}
+      </ul>
+  )
+}
+export default App;
+
+
+or 
+
+App.js 
+------
+
+import { useState } from "react";
+function App()
+{
+   const [products] = useState(
+    [
+      {pid:101,pname:"Alan",pprice:1000},
+      {pid:102,pname:"Jack",pprice:2000},
+      {pid:103,pname:"Mark",pprice:3000},
+      {pid:104,pname:"Jose",pprice:4000}
+    ])
+
+  return (
+     <table border={1} width={"100%"}>
+        <thead>
+            <tr>
+              <th>Product Id</th>
+              <th>Product Name</th>
+              <th>Product Price</th>
+            </tr>
+        </thead>
+        <tbody>
+          {
+              products.map(product => {
+                return <tr key={product.pid}>
+                          <td>{product.pid}</td>
+                          <td>{product.pname}</td>
+                          <td>{product.pprice}</td>
+                      </tr>
+              })
+          }
+        </tbody>
+     </table>
+  )
+}
+export default App;
+
+
+Axios 
+======
+Axios is a promise-based HTTP client for JavaScript, which is used to make HTTP requests to fetch or send data to a server or to calls the REST API's.
+
+Using axios we can call any asynchronous HTTP request i.e GET, POST, PUT, DELETE and etc.
+
+To use axios in our project we need to use below command.
+ex:
+	npm install axios 
+
+API : https://jsonplaceholder.typicode.com/users
+
+Project structure 
+----------------
+myapp21
+|
+|----node_modules
+|
+|----public 
+|
+|------src
+	|
+	|---main.jsx
+	|---index.css
+	|
+	|---App.jsx
+	|---App.css
+|
+|----package.json 
+
+step1:
+-------
+	Creat a react project i.e myapp21.
+	ex:
+		npm create vite@latest 
+
+step2:
+-----
+	Test the application by using below request url.
+	ex:
+		 http://localhost:5173/
+
+step3:
+------
+	Open the new terminal from VSC editor.
+
+step4:
+------
+	switch to the project.
+	ex:
+		cd myapp21
+
+step5:
+-----
+	install axios using npm command.
+	ex:
+		npm install axios 
+
+step6:
+-------
+
+	Goto App.jsx file and write below code.
+
+App.jsx
+------
+
+import axios from 'axios';
+import { useState,useEffect} from 'react';
+
+function App()
+{
+  const [users,setUsers] = useState([]);
+
+  useEffect(()=>
+  {
+    axios.get("https://jsonplaceholder.typicode.com/users")
+  .then(response => {
+    setUsers(response.data);
+  })
+  .catch(error => {
+    this.setUsers(error);
+  })
+})
+
+  return (
+      <table border={1} width={"100%"}>
+        <thead>
+            <tr>
+              <th>Id</th>
+              <th>Name</th>
+              <th>UserName</th>
+              <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+          {
+            users.map( user => {
+              return <tr key={user.id}>
+                          <td>{user.id}</td>
+                          <td>{user.name}</td>
+                          <td>{user.username}</td>
+                          <td>{user.email}</td>
+                      </tr>
+            })
+          }
+        </tbody>
+      </table>
+  )
+}
+export default App;
+
+Or 
+
+
+Asynchronous call 
+=================
+
+import axios from 'axios';
+import { useState,useEffect} from 'react';
+
+function App()
+{
+  const [users,setUsers] = useState([]);
+
+  useEffect(()=>
+  {
+      async function fetchUsers()
+      {
+          try
+          {
+              const res = await axios.get("https://jsonplaceholder.typicode.com/users");
+              setUsers(res.data);   
+          }
+          catch(error)
+          {
+              setUsers([]);
+              console.log('We got some errors :'+error);
+          }
+      }
+
+      fetchUsers();
+  })
+
+  return (
+      <table border={1} width={"100%"}>
+        <thead>
+            <tr>
+              <th>Id</th>
+              <th>Name</th>
+              <th>UserName</th>
+              <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+          {
+            users.map( user => {
+              return <tr key={user.id}>
+                          <td>{user.id}</td>
+                          <td>{user.name}</td>
+                          <td>{user.username}</td>
+                          <td>{user.email}</td>
+                      </tr>
+            })
+          }
+        </tbody>
+      </table>
+  )
+}
+export default App;
+
+
+
+React and Spring Boot Communication 
+===================================
+step1:
+------
+	Create a spring boot stater project i.e backend.
+	ex:
+		starters:
+				Spring Web
+				Spring Data JPA
+				Lombok 
+				MySQL Driver 
+project structure 
+-----------------
+backend
+|
+|---src/main/java
+	|
+	|---com.ihub.www
+		|
+		|---BackendApplication.java
+	|
+	|---com.ihub.www.model
+		|
+		|---Product.java
+
+	|---com.ihub.www.repo
+		|
+		|---ProductRepository.java
+
+	|---com.ihub.www.service
+		|
+		|---ProductService.java
+
+	|---com.ihub.www.controller
+		|
+		|---ProductController.java
+
+|---src/main/resources
+	|
+	|---application.yml 
+
+|---src/test/java
+|
+|---pom.xml 
+
+create table a mysql database 
+=============================
+drop schema batch51;
+create schema batch51;
+use batch51;
+create table product(prod_id int(3),prod_name varchar(10),prod_price int(8));
+insert into product values(101,'Lava',10000);
+insert into product values(102,'Oppo',20000);
+insert into product values(103,'MI',30000);
+insert into product values(104,'VIVO',40000);
+insert into product values(105,'SAMSUNG',50000);
+commit;
+
+
+Product.java
+------------
+package com.ihub.www.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Product 
+{
+	@Id
+	private Long prodId;
+	
+	@Column
+	private String prodName;
+	
+	@Column
+	private Double prodPrice;
+	
+}
+
+
+ProductRepository.java
+----------------------
+package com.ihub.www.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.ihub.www.model.Product;
+
+@Repository
+public interface ProductRepository extends JpaRepository<Product, Long>
+{
+
+}
+
+
+
+ProductService.java
+--------------------
+package com.ihub.www.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.ihub.www.model.Product;
+import com.ihub.www.repo.ProductRepository;
+
+@Service
+public class ProductService 
+{
+	@Autowired
+	ProductRepository productRepository;
+	
+	public List<Product> getAllProducts()
+	{
+		return productRepository.findAll();
+	}
+}
+
+
+
+ProductController.java
+---------------------
+package com.ihub.www.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ihub.www.model.Product;
+import com.ihub.www.service.ProductService;
+
+@CrossOrigin(origins = "http://localhost:5173")
+@RestController
+@RequestMapping("/product")
+public class ProductController 
+{
+	@Autowired
+	ProductService productService;
+	
+	@GetMapping("/all")
+	public List<Product> getAllProducts()
+	{
+		return productService.getAllProducts();
+	}
+}
+
+
+application.yml
+---------------
+server:
+  port: 9191
+
+spring:
+  application:
+    name: BACKEND
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/batch51
+    username: root
+    password: root 
+  jpa:
+    hibernate.ddl-auto: update
+    generate-ddl: true
+    show-sql: true  
+
+Request url
+-----------
+		http://localhost:9191/product/all 
+
+								DAY=9
+								=====
+
+
+
+
+
+step2:
+------
+	Create a react project i.e frontend.
+	ex:
+		npm create vite@latest 
+
+step3:
+------
+	Open a new terminal and switch to the project.
+	ex:
+		cd  frontend
+
+step4:
+------
+	Install bootstrap and axios package.
+	ex:
+		npm install bootstrap 
+		npm install axios 
+
+step5:
+------	
+	Import the bootstrap inside main.jsx file.
+
+main.jsx
+--------
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+import '../node_modules/bootstrap/dist/css/bootstrap.css';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+step6:
+------
+	Goto App.jsx file and call the API.
+
+App.jsx
+--------
+import { useState,useEffect } from "react";
+import axios from 'axios';
+
+function App()
+{
+    const [products, setProducts] = useState([]);
+
+    useEffect(()=>{
+        async function fetchData()
+        {
+            try
+            {
+                const response = await axios.get("http://localhost:9191/product/all");
+                setProducts(response.data);
+            }
+            catch(error)
+            {
+                setProducts([]);
+                console.log('We got error :'+error);
+            }
+        }
+        fetchData();
+    });
+
+    return (
+       <div className="container mt-5">
+          <table className="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <th>Product Id </th>
+                  <th>Product Name </th>
+                  <th>Product Price </th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                    products.map(product =>{
+                      return <tr key={product.prodId}>
+                                  <td>{product.prodId}</td>
+                                  <td>{product.prodName}</td>
+                                  <td>{product.prodPrice}</td>
+                              </tr>
+                    })
+                }
+              </tbody>
+          </table>
+       </div> 
+    )
+}
+export default App;
+
+
+step7:
+------
+	Test the application by using below request url.
+	ex:
+		http://localhost:5173
+
+
+
+React Redux
+============
+Redux is an open-source JavaScript library for managing and centralizing application state.
+
+It can be used with any frontend frameworks like ReactJS, AngularJS, VueJs and etc.
+
+Diagram: react9.1
+
+
+
+
+Components of react redux
+-------------------------
+We have mainly three components for react redux.
+
+1) Store  : 
+-----------
+Redux store is used to store entire state of our application.
+
+2) Action :
+-----------
+It is only the way our application interact with redux store.
+It carry some information from our application to redux store.
+
+3) Reducer : 
+----------
+Reducer read the payloads from the actions and then updates the store. 
+It is a pure function to return a new state from the initial state.
+
+
+
+Project Structure 
+-----------------
+
+react-redux
+|
+|---node_modules
+|
+|---public
+|	|
+	|---favicon.ico
+	|---index.html
+	|---manifest.json
+
+|-----src
+|	|
+	|---main.jsx
+	|---App.jsx
+	|
+	|---components
+		|
+		|---Counter.jsx
+	|
+	|---redux
+		|
+		|---CounterAction.jsx
+		|---CounterReducer.jsx
+
+
+|-----package.json
+|-----README.md
+
+
+step1:
+------
+	Create a react project i.e react-redux.
+	ex:
+		npm create  vite@latest
+step2:
+------
+	Open the new terminal and switch to the project.
+	ex:
+		cd  react-redux
+
+step3:
+-----
+	Install bootstrap , react, react-redux and redux library.
+	ex:
+		npm install bootstrap
+		npm install react react-dom react-redux redux
+		npm install @reduxjs/toolkit
+
+
+	Note:
+	----
+		import bootstrap inside main.jsx file.
+  
+
+step4:
+-----
+	Test the application 
+	ex:
+		 http://localhost:5173/
+
+step5:
+------
+	Create Counter.js inside "components" folder.
+
+Counter.js
+-----------
+import React from 'react'
+
+export default function Couter() {
+  return (
+    <div className='container mt-5'>
+           <h2> Counter Application </h2>
+           <div class="container">
+                <button className='btn btn-primary'>Increment</button> 
+        <b style={{fontSize:"30px"}} className="mx-3">{0}</b>
+                <button className='btn btn-warning'>Decrement</button>
+            </div> 
+    </div>
+  )
+}
+
+step6:
+-------
+	Create a CounterAction.jsx file inside "redux" folder.
+
+CouterAction.jsx
+---------------
+export function Increment()
+{
+    return{
+        type: "INCREMENT"
+    }
+}
+
+export function Decrement()
+{
+    return {
+        type: "DECREMENT"
+    }
+}
+
+step7:
+------
+	Create CounterReducer.jsx file inside "redux" folder.
+
+CounterReducer.jsx
+------------------
+export function CounterReducer(state=0,action)
+{
+    switch(action.type)
+    {
+        case "INCREMENT":
+            return state+1;
+        case "DECREMENT":
+            return state-1;
+        default:
+            return state;   
+    }
+}
+
+step8:
+------
+	Import useDispatch hook inside "Counter.js" to call actions.
+
+Counter.js
+---------
+import React from 'react'
+import {useDispatch} from 'react-redux'
+import { Increment, Decrement } from '../redux/CouterAction'
+
+export default function Couter() {
+
+    const dispatch=useDispatch();
+
+  return (
+    <div className='container mt-5'>
+           <h2> Counter Application </h2>
+           <div class="container">
+                <button className='btn btn-primary' onClick={()=>dispatch(Increment())}>Increment</button> 
+        <b style={{fontSize:"30px"}} className="mx-3">{0}</b>
+                <button className='btn btn-warning' onClick={()=>dispatch(Decrement())}>Decrement</button>
+            </div> 
+    </div>
+  )
+}
+
+step9:
+------
+	Now to retrieve the data we need to declare the store in App.jsx file.
+
+App.jsx
+-------
+import React from 'react'
+import Couter from './components/Counter'
+import { Provider } from 'react-redux'
+import { configureStore} from '@reduxjs/toolkit'
+import { CounterReducer } from './redux/CounterReducer'
+
+const store= configureStore({
+  reducer:{
+    counter: CounterReducer
+  }
+})
+
+export default function App() {
+  return (
+    <Provider store={store}>
+      <Counter/>
+    </Provider>
+  )
+}
+
+step10:
+------
+	To display the data we need to write below code in Counter.js file.
+
+Counter.js
+-----------
+import React from 'react'
+import {useDispatch, useSelector} from 'react-redux'
+import { Increment, Decrement } from '../redux/CouterAction'
+
+export default function Counter() {
+
+    const dispatch=useDispatch();
+
+    const counter=useSelector(state=> state.counter)
+
+  return (
+    <div className='container mt-5'>
+           <h2> Counter Application </h2>
+           <div class="container">
+                <button className='btn btn-primary' onClick={()=>dispatch(Increment())}>Increment</button> 
+        <b style={{fontSize:"30px"}} className="mx-3">{counter}</b>
+                <button className='btn btn-warning' onClick={()=>dispatch(Decrement())}>Decrement</button>
+            </div> 
+    </div>
+  )
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+						
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

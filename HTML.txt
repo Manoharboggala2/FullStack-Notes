@@ -1,0 +1,3185 @@
+HTML5
+======
+HTML stands for Hypertext Markup Language.
+
+It is widely used language on web to develop web pages and web applications.
+
+It is developed by Burner's Lee in late 1991.
+
+It is a tag based language.
+ex:
+	<>
+
+It is a case insensitive language.
+ex:
+	<html>
+	<HTML> 
+
+HTML tag contains opening tag and closing tag.
+ex:
+	<html> -- opening tag 
+	</html> -- closing tag 
+
+HTML tag may contains attributes which consist attribute name and value.
+ex:
+	<body bgcolor="red">
+
+If HTML tag contains multiple attributes then each attribute must be seperated with space.
+ex:
+	<body bgcolor="red" background="image">
+
+All HTML documents we need to save with ".html" or ".htm" extension.
+
+HTML documents executed in a browser.
+ex:
+	Chrome 
+	Mozilla 
+	Edge
+	Opera 
+	Chormium
+	Safari
+	and etc.
+
+HTML is used to develop client side components.
+
+HTML2.0 specification was released in the year of 1995.
+
+HTML4.0 specification was released in the year of 1995.
+
+HTML5 which is a extension of HTML4.0 was released in the year of 2005.
+
+The main objective of HTML5 is used to develop leight weight components.
+
+HTML5 is also known as Advanced Hypertext Markup Language.
+
+
+HTML Skeleton 
+==============
+<!DOCTYPE html>
+<html>
+	<head>
+		- // head related tags 
+	</head>
+	<body>
+		- // body related tags 
+	</body>
+</html>
+
+<!DOCTYPE html>
+----------------
+	It indicates that a document belongs to HTML5.
+
+<html>
+-------
+	It is a root tag for entire HTML document.
+	It contains two child tags.
+	1) <head> tag 
+	2) <body> tag 
+
+<head> tag
+----------
+	It is used to declare following things.
+	ex:
+		Title of a page
+		Favourite Icon 
+		MetaData 
+		Styles
+		Scripts
+
+<body> tag 
+-----------
+	It contains actual content of a web page. 
+
+ex:1
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!!</title>
+	</head>
+	<body>
+
+	</body>
+</html>
+
+ex:2
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!!</title>
+		<link rel="icon" href="insta.jpg">
+	</head>
+	<body>
+
+	</body>
+</html>
+
+ex:3
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!!</title>
+		<link rel="icon" href="insta.jpg">
+	</head>
+	<body>
+		Welcome to HTML class
+	</body>
+</html>
+
+ex:4
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<!-- page title -->
+		<title>MyPage!!</title>
+
+		<!-- favicon -->
+		<link rel="icon" href="insta.jpg">
+	</head>
+	<body>
+		<!-- custom msg -->
+		Welcome to HTML class
+	</body>
+</html>
+
+ex:5
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<!-- page title -->
+		<title>MyPage!!</title>
+
+		<!-- favicon -->
+		<link rel="icon" href="insta.jpg">
+	</head>
+	<body bgcolor="cyan">
+		<!-- custom msg -->
+		Welcome to HTML class
+	</body>
+</html>
+
+ex:6
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<!-- page title -->
+		<title>MyPage!!</title>
+
+		<!-- favicon -->
+		<link rel="icon" href="insta.jpg"> 
+	</head>
+	<body bgcolor="white" background="bg.png">
+		<!-- custom msg -->
+		Welcome to HTML class
+	</body>
+</html>
+
+
+
+HTML Meta Tag 
+=============
+HTML meta tag is used to declare metadata of a document.
+
+Metadata is used by search engine, browser window and client.
+
+To declare metadata in document we need to use <meta> tag.
+
+A <meta> tag must be declared inside <head> tag.
+
+A <meta> tag is used to declare following things.
+
+1) Description 
+
+2) Author 
+
+3) Keyword 
+
+4) Copyright 
+
+5) Viewport 
+
+6) Refresh 
+
+and etc.
+
+UTF-8
+------
+UTF stands Unicode Transformation Format.
+It is a encoding method to describe what character set a website is written with.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!!</title>
+		<link rel="icon" href="insta.jpg">
+
+		<meta charset="UTF-8">
+		<meta name="description" content="My First Page">
+		<meta name="author" content="Niyaz Sir">
+		<meta name="keyword" content="HTML CSS JS Bootstrap">
+		<meta name="copyright" content="copy right by niyaz sir">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<meta http-equiv="refresh" content="05">
+		
+	</head>
+	<body>
+		Welcome To HTML
+	</body>
+</html>
+
+
+Basic HTML Tags 
+===============
+
+Heading Tags 
+-------------
+Heading tags are used to declare heading in a web page.
+
+We have six heading tags from h1 to h6.
+
+The size of heading tag is depend upon number of heading tags.
+
+It is used to display the text in bold.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!!</title>		
+	</head>
+	<body>
+		<h1>Heading Tag1</h1>
+		<h2>Heading Tag2</h2>
+		<h3>Heading Tag3</h3>
+		<h4>Heading Tag4</h4>
+		<h5>Heading Tag5</h5>
+		<h6>Heading Tag6</h6>		
+	</body>
+</html>
+
+
+					DAY==2
+					======
+
+Paragraph Tag 
+=============
+It is used to specify paragraph in HTML.
+ex:
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<p>
+		HTML is widely used language on web to develop web pages and 
+		web applications and it is developed by burner's lee in late 1991
+		</p>	
+	</body>
+</html>
+
+
+Q) What is the difference between <b> tag and <strong> tag?
+
+<b> tag 
+-------
+It is used to display the text in bold without importance.
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<b>Bold Tag</b>
+	</body>
+</html>
+
+<strong>
+--------
+It is used to display the text in bold with importance.
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<strong>Strong Tag</strong>
+	</body>
+</html>
+
+
+Q) What is the difference between <i> tag and <em> tag?
+
+<i> tag 
+-------
+It is used to display the text in italic without force.
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<i>Italic Tag</i>
+	</body>
+</html>
+
+
+<em> tag (Emphasize Tag)
+----------------------
+It is used to display the text in italic with force.
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<em>Emphasize Tag</em>
+	</body>
+</html>
+
+
+underline tag 
+=================
+A <u> tag is used to display the text in underline.
+
+HTML5 does not support <u> tag.
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<u>Underline Tag</u> 
+	</body>
+</html>
+
+center Tag 
+============
+It is used to display text in center.
+
+HTML5 does not support center tag.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<center>Center Tag</center>
+	</body>
+</html>
+
+
+font tag
+========
+It is used to specify text color, size and font family.
+
+HTML5 does not support font tag.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<font color="red" size="6" face="monospace">
+			This is HTML class
+		</font>
+	</body>
+</html>
+
+ex:
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<font color="red" size="6" face="serif">
+			This is HTML class
+		</font>
+	</body>
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<font color="red" size="6" face="cursive">
+			This is HTML class
+		</font>
+	</body>
+</html>
+
+Marquee Tag 
+==========
+It is used to scroll the text.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<marquee direction="left">
+			This is HTML class for Beginners
+		</marquee>
+	</body>
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<marquee direction="right">
+			This is HTML class for Beginners
+		</marquee>
+	</body>
+</html>
+
+Nested Tags in HTML 
+===================
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<center>
+			<h1>
+				<font color="blue">
+					This is HTML class
+				</font>
+			</h1>
+		</center>
+	</body>
+</html>
+
+
+Phrase Tags 
+==============
+Phrase tags are special purpose tags they defined special meaning to the text or block of text.
+
+We have following list of phrase tags in HTML.
+
+1) Abbreviation - <abbr>
+2) Keyboard     - <kbd>
+3) address      - <address>
+4) short quote  - <q> 
+5) Strike       - <s> 
+6) variable     - <var>
+7) sample       - <samp>
+8) blockquote   - <blockquote> 
+9) cite		- <cite>
+10) mark	- <mark> 
+11) subscript   - <sub>
+12) superscript   - <sup> 
+13) bi directional order - <bdo> 
+14) code        - <code>
+15) Preformatted tag - <pre> 
+and etc.
+ 
+1) Abbreviation - <abbr>
+-------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<abbr title="HyperText Markup Language">HTML</abbr> is widely used language on web.
+	</body>
+</html>
+
+2) Keyboard     - <kbd>
+-----------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<p>To copy press CTRL + C </p>	
+
+		<p>To copy press <kbd>CTRL + C</kbd> </p>		
+	</body>
+</html>
+
+
+3) address      - <address>
+---------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<address>
+			1-6-78/1/A, Nilgiri Block, Ameerpet, Hyderabad-36
+		</address>		
+	</body>
+</html>
+
+4) short quote  - <q> 
+---------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<q>This is HTML class for beginners</q>		
+	</body>
+</html>
+
+5) Strike       - <s>
+----------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		This is <s>Java</s> Class	
+	</body>
+</html>
+
+6) variable     - <var>
+-----------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		int <var>a</var> = 10;	
+	</body>
+</html>
+
+7) sample       - <samp>
+--------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<var>a=10;</var>
+		<var>b=20;</var>
+		<samp>30</samp>
+	</body>
+</html>
+
+8) blockquote   - <blockquote> 
+--------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<blockquote>
+			This is HTML class for beginners.
+			HTML is widely used language to develop static web pages.
+		</blockquote>
+	</body>
+</html>
+
+9) cite		- <cite>
+-------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Movie Name : <cite> OG </cite>
+	</body>
+</html>
+
+10) mark	- <mark>
+-------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		I am planning to <mark>quit</mark> the job
+	</body>
+</html>
+
+11) subscript   - <sub>
+-------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<h1> H<sub>2</sub>O </h1>
+	</body>
+</html>	
+
+12) superscript   - <sup>
+--------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<h1> X<sup>2</sup>+Y<sup>2</sup> </h1>
+	</body>
+</html>
+
+13) bi directional order - <bdo>
+---------------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<bdo dir="rtl">Hello</bdo>
+	</body>
+</html>
+
+14) code        - <code>
+--------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<code>
+			void main()
+			{	
+				clrscr();
+				printf("Hello World");
+				getch();
+			}	
+		</code>		
+	</body>
+</html>
+
+15) Preformatted tag - <pre>
+---------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<code>
+			<pre>
+			void main()
+			{	
+				clrscr();
+				printf("Hello World");
+				getch();
+			}
+			</pre>	
+		</code>		
+	</body>
+</html>
+
+HTML image Tag 
+===============
+A <img> tag is used to display the images in a web page.
+
+It it is a opening tag and does not have any closing tag.
+
+It contains only attributes as given below.
+
+ex:
+	Attribute		Description 
+	----------		-----------
+	src			It is used to locate an image
+	width 			It is used to adjust the width of an image
+	height 			It is used to adjust the height of an image 
+	alt 			It is used to display alternate msg if image is not found
+
+We have following list of images.
+ex:
+	File Format	Abbreviation 
+	----------	-------------
+	JPEG		Joint Photographic Expert Group
+	PNG 		Portable Network Graphics	
+	SVG		Scalable Vector Graphics
+	GIF		Graphical Interchange Format.
+	and etc.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<img src="images/rock.jpg" width="200px" height="200px"/>	
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<img src="images/rock.png" width="200px" height="200px" alt="No Image"/>	
+	</body>
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1WThIselRFXoN9ak9fviFm_GL6pQWIOciWw&s" width="400px" height="200px" alt="No Image"/>	
+	</body>
+</html>
+
+								DAY=3
+								======
+
+HTML hyperlink
+==============
+A <a> anchor tag is used to display the hyperlink in a web page.
+
+Hyperlink is used to route from one page to another page.
+
+A "href" attribute is used to navigate from one page to another page. 
+
+ex:
+	<a href=""> click me </a>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<center>
+			<h1>
+				<a href="http://www.google.com"> click Me </a>
+			</h1>
+		</center>		
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<center>
+			<h1>
+				<a href="http://www.google.com"> 
+					<button>IHUB</button>
+				 </a>
+			</h1>
+		</center>		
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<center>
+			<h1>
+			<a href="https://en.wikipedia.org/wiki/Dwayne_Johnson"> 
+				<img src="images/rock.jpg"
+					   width="200px" 
+						height="200px" 
+							alt="No image Found"/>
+			 </a>
+			</h1>
+		</center>		
+	</body>
+</html>
+
+A linked document opened in a same window or current window.
+
+In order to change the behaviour we need to use "target" attribute.
+
+a "target" describes a linked document must be open in a same window or a new window.
+
+A "target" attribute contains following two values.
+
+ex:
+	Attribute		Description 
+	---------		-----------	
+	_self			It is used to open a linked document in a same window.
+	_blank 			It is used to open a linked document in a new window.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<center>
+			<h1>
+			<a href="https://en.wikipedia.org/wiki/Dwayne_Johnson" 
+					target="_self">
+ 
+				<img src="images/rock.jpg"
+					   width="200px" 
+						height="200px" 
+							alt="No image Found"/>
+			 </a>
+			</h1>
+		</center>		
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<center>
+			<h1>
+			<a href="https://en.wikipedia.org/wiki/Dwayne_Johnson" 
+					target="_blank">
+ 
+				<img src="images/rock.jpg"
+					   width="200px" 
+						height="200px" 
+							alt="No image Found"/>
+			 </a>
+			</h1>
+		</center>		
+	</body>
+</html>
+
+Interview Questions 
+===================
+
+Q) What is HTML Entity?
+
+HTML entity starts with '&' symbol and ends with semicolon(;).
+
+HTML entity is used to display reserved characters or hidden characters.
+
+We have following list of HTML entities.
+ex:
+	HTML Entity	Symbol 
+	-----------	--------
+	&gt;		>
+	&lt;		<
+	&laquo;		<<
+	&raquo;		>>
+	&nbsp;		(space)
+	&copy;
+	and etc.
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<center>
+			<h1> &gt; </h1>
+			<h1> &lt; </h1>
+			<h1> &laquo; </h1>
+			<h1> &raquo; </h1>
+			<h1> &nbsp; </h1>
+			<h1> &copy; </h1>
+		</center>		
+	</body>
+</html>
+
+
+Q) What is the difference between HTML tag and HTML Element?
+
+HTML tag 
+---------
+HTML tag contains '<' symbol and '>' symbol.
+We have following list of HTML tags.
+ex:
+	<h1>, <p>, <body>, <i>, <b> and etc.
+
+HTML element
+-------------
+HTML element contains opening tag, some content and closing tag.
+We have following list of HTML elements.
+ex:
+	<h1> Heading Tag </h1>
+	<p> Paragraph Tag </p>
+	<b> Bold Tag </b>
+	and etc.
+
+
+
+Q) Types of Tags in HTML?
+
+We have two type of tags in HTML.
+
+1) Paired Tags 
+--------------
+Paired tags contain opening tag and closing tag.
+Paired tags are also known as container tags.
+We have following list of paired tags.
+ex:
+	<h1>, <p>, <body>, <head>, <title>, <b>, <i> and etc.
+
+
+2) Unpaired Tags 
+----------------
+Unpaired tags contain only opening tag and do not have any closing tag.
+Unpaired tags are also known as empty tags.
+We have following list of unpaired tags.
+ex:
+	<meta>, <link>, <br>, <img>, <hr> and etc.
+
+
+Q) Types of elements in HTML?
+
+We have two types of elements.
+
+1) Block Elements 
+------------------
+Block elements always start with new line.
+Block elements takes 100% of width.
+We have following list of block elements.
+ex:
+	<h1>, <p>, <div> and etc.
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<h1> Heading Tag </h1>
+		<p> Paragraph Tag </p>
+		<div> Division Tag </div>	
+	</body>
+</html>
+
+2) Inline Elements 
+-------------------
+Inline elements always start with same line.
+Inline elements take width as much as required.
+We have following list of inline elements.
+ex:
+	<b>, <i>, <span>, <u> and etc.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<b>Bold Tag</b>
+		<i>Italic Tag</i>
+		<u>Underline Tag</u>
+		<span>Span Tag</span>	
+	</body>
+</html>
+
+Q) Types of list in HTML ?
+
+We have three types of list in HTML.
+
+1) Unordered list 
+
+2) Ordered list 
+
+3) Description list 
+
+1) Unordered list
+-----------------
+Unordered list is for bullets.
+
+A <ul> tag is used to represent unordered list.
+
+Unordered list contains list of items.  
+
+Each list of item we need to represent by using <li> tag.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ul>
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ul type="circle">
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ul type="square">
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ul type="disc">
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ul type="none">
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+2) Ordered list
+----------------
+Ordered list is for numerics and alphabets.
+A <ol> tag is used to represent ordered list.
+Ordered list contains list of items.
+Each list of item we need to represent by using <li> tag.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ol>
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ol start="101">
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ol reversed="101">
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ol type="a">
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ol type="A">
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ol type="i">
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Course:
+		<ol type="I">
+			<li> HTML5 </li>
+			<li> CSS3 </li>
+			<li> JavaScript </li>
+			<li> Bootstrap5 </li>
+		</ul>	
+	</body>
+</html>
+
+
+3) Description list 
+----------------------
+Description list contains description term and description definition.
+
+A <dl> tag is used to represent description list.
+
+A <dt> tag is used to represent description term.
+
+A <dd> tag is used to represent description definition.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<dl>
+			<dt>HTML5</dt>
+			<dd>
+				It is also known as advanced hypertext markup language.
+				It is developed to create leight weight components.	
+			</dd>
+		</dl>	
+	</body>
+</html>
+
+Assignment
+==========
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		Services:
+		<ul>
+			<li>BPO</li>
+			<li>
+				IT
+				<ol>
+					<li>Development</li>
+					<li>Testing</li>
+					<li>Maintainence</li>
+				</ol>
+			</li>
+			<li>Banking</li>
+		</ul>
+	</body>
+</html>
+
+HTML colors
+===========
+HTML supports only two color values.
+
+1) Valid Color Name 
+
+2) Hexa Value 
+
+1) Valid Color Name 
+-------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body bgcolor="lavendar">
+		<font color="tomato">
+		<h1> HTML Valid Color </h1>
+		</font>
+	</body>
+</html>
+
+2) Hexa Value 
+-------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body bgcolor="#FFFF00">
+		<font color="#C3C3C3">
+		<h1> HTML Valid Color </h1>
+		</font>
+	</body>
+</html>
+
+
+
+							day=4
+
+							======
+
+
+Notepad++
+==========
+Download link : https://notepad-plus-plus.org/downloads/
+
+
+HTML table 
+==========
+A table is used to represent the data.
+
+A table is a collection of rows and columns.
+
+A <table> tag is used to display the table in a web page.
+
+A <tr> tag is used to represent table row.
+
+A <th> tag is used to represent table heading.
+
+A <td> tag is used to represent table data.
+
+Table heading comes in bold and centered.
+
+Table data comes in normal text and left align.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<table border="0">
+			<tr>
+				<th>No</th>
+				<th>Name</th>
+				<th>Address</th>
+			</tr>
+			<tr>
+				<td>101</td>
+				<td>Alan</td>
+				<td>Texas</td>
+			</tr>
+			<tr>
+				<td>102</td>
+				<td>Jose</td>
+				<td>Florida</td>
+			</tr>
+			<tr>
+				<td>103</td>
+				<td>Mark</td>
+				<td>Chicago</td>
+			</tr>
+			<tr>
+				<td>104</td>
+				<td>Jessica</td>
+				<td>Los Angeles</td>
+			</tr>
+		</table>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<table border="1" width="50%" align="center">
+		<caption>Employee Details</caption>
+			<tr bgcolor="##00FF00">
+				<th>No</th>
+				<th>Name</th>
+				<th>Address</th>
+			</tr>
+			<tr>
+				<td>101</td>
+				<td>Alan</td>
+				<td>Texas</td>
+			</tr>
+			<tr>
+				<td>102</td>
+				<td>Jose</td>
+				<td>Florida</td>
+			</tr>
+			<tr>
+				<td>103</td>
+				<td>Mark</td>
+				<td>Chicago</td>
+			</tr>
+			<tr>
+				<td>104</td>
+				<td>Jessica</td>
+				<td>Los Angeles</td>
+			</tr>
+		</table>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<table border="1" cellspacing="10px" cellpadding="10px">
+			<tr>
+				<th>No</th>
+				<th>Name</th>
+				<th>Address</th>
+			</tr>
+			<tr>
+				<td>101</td>
+				<td>Alan</td>
+				<td>Texas</td>
+			</tr>
+			<tr>
+				<td>102</td>
+				<td>Jose</td>
+				<td>Florida</td>
+			</tr>
+			<tr>
+				<td>103</td>
+				<td>Mark</td>
+				<td>Chicago</td>
+			</tr>
+			<tr>
+				<td>104</td>
+				<td>Jessica</td>
+				<td>Los Angeles</td>
+			</tr>
+		</table>
+	</body>
+</html>
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<table border="1" width="50%" align="center">
+			<thead>
+				<tr>
+					<th>No</th>
+					<th>Name</th>
+					<th>Address</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>101</td>
+					<td>Alan</td>
+					<td>Texas</td>
+				</tr>
+				<tr>
+					<td>102</td>
+					<td>Jose</td>
+					<td>Florida</td>
+				</tr>
+			</tbody>
+			<tfoot>
+				<tr>
+					<td colspan="3"> <center>Thank You</center> </td>
+				</tr>	
+			</tfoot>
+		</table>
+	</body>
+</html>
+
+
+HTML Form 
+==========
+Forms are used to accept the data from the enduser.
+
+Forms are used to pass the data to server or database for processing.
+
+A <form> tag is used to create a form in a web page.
+
+We have following list of form components.
+ex:
+	label 
+	textfield
+	passwordfield
+	radio 
+	checkbox 
+	select box 
+	textarea
+	submit 
+	reset 
+	and etc. 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<form>
+				<label>Name:</label>
+				<input type="text" name="t1"/>   <br>
+				
+				<label>Password:</label>
+				<input type="password" name="t2"/> <br>
+				
+				<label>Age:</label>
+				<input type="number" name="t3"/> <br>
+			</form>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<form>
+				<label>DOJ:</label>
+				<input type="date" name="t1"/>   <br>
+				
+				<label>Range:</label>
+				<input type="range" name="t2"/> <br>
+				
+				<label>File:</label>
+				<input type="file" name="t3"/> <br>
+				
+				<label>Color:</label>
+				<input type="color" name="t4"/> <br>
+				
+				<label>Email:</label>
+				<input type="email" name="t5"/> <br>
+				
+				<label>Search:</label>
+				<input type="search" name="t5"/> <br>
+			</form>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<form>
+				<label>Gender:</label>
+				<input type="radio" name="t1" value="male"/> MALE
+				<input type="radio" name="t1" value="female"/> FEMALE
+				
+				<br>
+				
+				<label>Maritial Status:</label>
+				<input type="checkbox" name="t1" value="married"/> MARRIED
+				<input type="checkbox" name="t1" value="single"/> SINGLE
+				
+			</form>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<form>
+				
+				<label>Country:</label>
+				<select name="t1">
+					<option value="">none</option>
+					<option value="ind">India</option>
+					<option value="usa">America</option>
+					<option value="aus">Australia</option>
+				</select>
+				<br>
+				<label>Address:</label>
+				<textarea cols="10" rows="5"></textarea>
+				
+			</form>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<form>
+				
+				<button> normal </button>
+				<br>
+				<input type="submit" value="submit"/>
+				<br>
+				<input type="reset" value="reset"/>
+				
+			</form>
+	</body>
+</html>
+
+HTML form with table 
+=====================
+A "action" attribute describes where form data has to be submitted.
+
+A "target" attribute describes submitted data must be open in a same window or new window.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<form action="" target="_self">
+				
+				<table align="center">
+					<tr>
+						<td><label>UserName:</label></td>
+						<td><input type="text" name="t1"/></td>
+					</tr>
+					<tr>
+						<td><label>Password:</label></td>
+						<td><input type="password" name="t2"/></td>
+					</tr>
+					<tr>
+						<td><input type="reset" value="reset"/></td>
+						<td><input type="submit" value="submit"/></td>
+					</tr>
+				</table>
+				
+			</form>
+	</body>
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<form action="" target="_blank">
+				
+				<table align="center">
+					<tr>
+						<td><label>UserName:</label></td>
+						<td><input type="text" name="t1"/></td>
+					</tr>
+					<tr>
+						<td><label>Password:</label></td>
+						<td><input type="password" name="t2"/></td>
+					</tr>
+					<tr>
+						<td><input type="reset" value="reset"/></td>
+						<td><input type="submit" value="submit"/></td>
+					</tr>
+				</table>
+				
+			</form>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<form action="" target="_blank">
+				
+				<table align="center">
+					<tr>
+						<td><label>UserName:</label></td>
+						<td><input type="text" name="t1" autocomplete="off" required/></td>
+					</tr>
+					<tr>
+						<td><label>Password:</label></td>
+						<td><input type="password" name="t2" required/></td>
+					</tr>
+					<tr>
+						<td><input type="reset" value="reset"/></td>
+						<td><input type="submit" value="submit"/></td>
+					</tr>
+				</table>
+				
+			</form>
+	</body>
+</html>
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<form action="" target="_blank">
+				
+				<table align="center">
+					<tr>
+						<td><input type="text" name="t1" 
+						autocomplete="off" placeholder="Enter Username" required/></td>
+					</tr>
+					<tr>
+						<td><input type="password" name="t2" 
+						placeholder="Enter Password"required/></td>
+					</tr>
+					<tr>
+						<td><center><input type="submit" value="Login"/></center></td>
+					</tr>
+				</table>
+				
+			</form>
+	</body>
+</html>
+
+
+							DAY==6
+							======
+
+
+<del> and <ins> tag 
+===================
+The <del> tag defines text that has been deleted from a document
+
+The <ins> tag defines a text that has been inserted into a document
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<h1> My Best Movie is <del>OG</del> <ins>Bahubali</ins> </h1>
+	</body>
+</html>
+
+<small> tag 
+============
+The small tag in HTML is used to display text one font size smaller than the surrounding text.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+ 
+			<small>Copyright &copy; 2024 Compumax LLC, All rights reserved.</small>
+	</body>
+</html>
+
+<big> tag 
+===========
+The <big> tag in HTML was used to increase the font size of text by one level compared to the surrounding text.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			This is normal text 
+			<br>
+			<big>This is big text</big>
+			
+	</body>
+</html>
+
+
+Semantic Elements
+=================
+It is clearly describes to both developer and browser about it's content.
+
+We have following list of semantic elements.
+
+1) <datalist> 
+2) <details> 
+3) <summary> 
+4) <header>
+5) <nav> 
+6) <section>
+7) <main> 
+8) <article> 
+9) <figure>
+10) <aside>
+11) <footer>
+and etc. 
+
+Diagram: frontend5.1
+
+datalist tag
+----------------
+A <datalist> tag/element is used to specify list of predefine options for an <input> tag/element.
+
+A <datalist> tag/element provides autocomplete features for an <input> element/tag.
+
+User will see a drop-down list of predefine options for an <input> tag/element.
+
+A <datalist> tag/element  "id" attribute must be same as <input> tag/element "list" attribute.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			Country : <input type="text" list="myId"/> 
+			
+			<datalist id="myId">
+				<option>India</option>
+				<option>Ireland</option>
+				<option>Iran</option>
+				<option>Australia</option>
+				<option>America</option>
+				<option>China</option>
+			</datalist>
+	</body>
+</html>
+
+<details> and <summary> tags
+-----------------------------
+A <details> tag/element is used display special content where a user can open and close on demand. 
+
+A <details> tag is used to design interactive widgets where user can open and close.
+
+A <details> tag contains <summary> tag.
+
+We can keep any sort of tags inside <details> tags.
+
+ex:
+ 
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<details>
+				<summary> HTML5 </summary>
+				<h3> HTML stands for Hypertext Markup Language </h3>
+				<p> HTML is widely used language on web develop web pages </p>
+				<div> HTML is developed by Burners Lee in late 1991 </div>
+			</details>
+	</body>
+</html>
+
+<header> and <nav> tags 
+------------------------
+The <header> element represents a container for introductory content or a set of navigational links.
+
+The <nav> tag in HTML is used to define navigation sections on a webpage. 
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<header style="background-color:#33ccff">
+				<center>
+				<nav>
+					<a href="" style="text-decoration:none;"> Home </a> &nbsp;&nbsp;&nbsp;&nbsp;
+					<a href="" style="text-decoration:none;"> About </a> &nbsp;&nbsp;&nbsp;&nbsp;
+					<a href="" style="text-decoration:none;"> Service </a> &nbsp;&nbsp;&nbsp;&nbsp;
+					<a href="" style="text-decoration:none;"> Contact </a> &nbsp;&nbsp;&nbsp;&nbsp;
+				</nav>
+				</center>
+			</header>
+			
+	</body>
+</html>
+
+<section>, <main>, <article> and  <figure> tags
+-----------------------------------------------
+The <section> tag defines a section in a document.
+
+The <main> tag specifies the main content of a document. The content inside the <main> element should be unique to the document.
+
+The <article> tag specifies independent, self-contained content. 
+
+The <figure> tag is used to insert self-contained content such as illustrations, diagrams, photos, or code listings in a document.
+
+ex:
+
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<!-- section -->
+			<section>
+				<!-- main content -->
+				<main>
+					<!-- self-contained box -->
+					<article>
+						<center>
+							<h3>Hollywood Actor</h3>
+							<figure>
+								<img src="images/rock.jpg" width="200px" height="200px"/>	
+								<figcaption>Dwayne Johnson</figcaption>
+							</figure>
+							<p>
+								Dwayne Douglas Johnson (born May 2, 1972), also known by his ring name the Rock, is an American actor and professional wrestler. He is signed to WWE, where he performs on a part-time basis. Widely regarded as one of the greatest professional wrestlers of all time,[6][7] Johnson was integral to the development and success of the World Wrestling Federation (WWF, now WWE) during the Attitude Era. He wrestled for the WWF full-time for eight years before pursuing an acting career. His films have grossed over $14.9 billion worldwide,[8] making him one of the world's highest-grossing and highest-paid actors.[9][10][11] He is a co-owner of the United Football League,[12][13][14] a member of the board of directors of TKO Group Holdings—the parent company of UFC and WWE[15][16][17]—and co-founder of Seven Bucks Productions.
+							</p>
+						</center>
+					</article>
+				</main>	
+			</section>
+			
+	</body>
+</html>
+
+<aside> tag 
+------------
+The <aside> tag defines some content aside from the content it is placed in. The aside content should be indirectly related to the surrounding content.
+
+ex:
+
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<aside>
+				<ul style="list-style:none;">
+					<li> <a href="" style="text-decoration:none"> Home </a> </li>
+					<li> <a href="" style="text-decoration:none"> About </a> </li>
+					<li> <a href="" style="text-decoration:none"> Services </a> </li>
+					<li> <a href="" style="text-decoration:none"> Portfolio </a> </li>
+					<li> <a href="" style="text-decoration:none"> Contact Us </a> </li>
+				</ul>
+			</aside>
+				
+			
+	</body>
+</html>
+
+<footer> tags
+-------------
+The <footer> tag defines a footer for a document or section.
+
+A <footer> element typically contains:
+
+ex:
+	authorship information
+	copyright information	
+	contact information
+	sitemap
+	back to top links
+	related documents
+Note:
+	You can have several <footer> elements in one document.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<footer style="background-color:cyan;">
+				
+				<center>
+				<small>Copyright &copy; 2024 Compumax LLC, All rights reserved.</small>
+				</center>
+			</footer>
+				
+			
+	</body>
+</html>
+
+HTML frames 
+===========
+To use frames on a web page we need to use <frameset> tag instead of <body> tag.
+
+The <frameset> tag defines how to divide the window into frames.
+
+The "rows" attribute of <frameset> tag defines horizontal frames.
+
+The "cols" attribute of <frameset> tag defines vertical frames.
+
+Each frame is indicated by <frame> tag and it defines which document should 
+be open into that place.
+
+Note:
+----
+The <frame> tag is deprecated in HTML5 so that don't use this tag.
+
+
+ex:1
+-----
+index.html 
+-----------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<frameset cols="33%,34%,33%">
+			<frame src="a.html"/> 
+			<frame src="b.html"/>
+			<frame src="c.html"/>
+	</frameset>		
+</html>
+
+a.html 
+-------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>A.html page </title>
+	</head>
+	<body bgcolor="#eb2f06">
+		
+	</body>
+</html>
+
+b.html 
+-------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>B.html page </title>
+	</head>
+	<body bgcolor="#1e3799">
+		
+	</body>
+</html>
+
+c.html 
+------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>C.html page </title>
+	</head>
+	<body bgcolor="#f6b93b">
+		
+	</body>
+</html>
+
+ex:2
+-----
+index.html 
+-----------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<frameset rows="33%,*,33%">
+			<frame src="a.html"/> 
+			<frame src="b.html"/>
+			<frame src="c.html"/>
+	</frameset>		
+</html>
+
+a.html
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>A.html page </title>
+	</head>
+	<body bgcolor="#EE5A24">
+		
+	</body>
+</html>
+
+b.html 
+-------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>B.html page </title>
+	</head>
+	<body bgcolor="#FFFFFF">
+		<center>
+			<img src="images/chakra.png" width="170px" height="170px"/>
+		</center>
+	</body>
+</html>
+
+c.html
+------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>C.html page </title>
+	</head>
+	<body bgcolor="#009432">
+		
+	</body>
+</html>
+
+
+
+HTML <iframe> tag
+====================
+It is used to specify inline frame.
+
+A <iframe> tag/element is used to embed a document into current HTML document.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<h2> This is Our HTML Page </h2>
+		
+		<p>Our Client Web Site </p>
+		<iframe src="http://www.ihubtalent.com" width="200px" height="200px">
+		
+		</iframe>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		<iframe src="" name="myframe" width="200px" height="200px">
+		</iframe>
+		<br>
+		<a href="http://www.ihubtalent.com" target="myframe"> click Here </a>
+		
+	</body>	
+</html>
+
+
+
+Steps to display google map in a web page
+========================================
+step1:
+------
+	Goto google maps.
+	ex:
+		https://www.google.com/maps
+
+step2:
+------
+	Type Ihub Talent Managemnt in search box.
+
+step3:
+------
+	Click to menu button.
+
+step4:
+-----
+	select to shared or embed map.
+
+step5:
+-----
+	select to embed a map (link).
+
+step6:
+------
+	Now copy the html and paste in HTML document.
+
+
+
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		
+		<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.4876565021073!2d78.44202777358616!3d17.436358401395655!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb919633f78bef%3A0xbb63515db9bc2eba!2siHub%20Talent%20Info%20Systems!5e0!3m2!1sen!2sin!4v1760350187007!5m2!1sen!2sin" 
+		width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+		
+	</body>	
+</html>
+
+
+						DAY==7
+						=======
+
+
+Graphics in HTML
+================
+There are two ways to draw the graphics in HTML.
+
+1) SVG
+2) CANVAS 
+
+1) SVG
+-------
+SVG stands for Scalable Vector Graphics.
+
+It is used to draw two dimensional based vector graphics in HTML.
+
+World Wide Web Consortium (W3C) prefers SVG technology to draw the graphics in HTML.
+
+A <svg> is a container tag.
+
+It contains various methods to display circle, rectangle, polygon, graphic image and etc.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<svg style="border:2px solid black;width:400px;height:400px;">
+				
+			</svg>
+	</body>	
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<svg style="border:2px solid black;width:400px;height:400px;">
+				<circle cx="200" cy="200" r="80" 
+						fill="#FFFF00" stroke="#FF0000" stroke-width="5px"/>
+			</svg>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<svg style="border:2px solid black;width:400px;height:400px;">
+				<rect x="100" y="100" width="200" height="80"
+						fill="#FFFF00" stroke="#FF0000" stroke-width="5px"/>
+			</svg>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<svg style="border:2px solid black;width:400px;height:400px;">
+				<polygon points="150,15 258,77 258,202 150,265 42,202 42,77"
+						fill="#FFFF00" stroke="#FF0000" stroke-width="5px"/>
+			</svg>
+	</body>	
+</html>
+
+
+2) CANVAS 
+----------
+It is used to draw the graphics via javascript.
+
+A <canvas> is a container tag.
+
+It contains various methods to draw the shapes like lines, circle, rectangle, graphic images, polygon and etc. 
+		 
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<canvas id="myId" style="border:2px solid black;width:400px;height:400px;">
+				
+			</canvas>
+			
+			<script>
+				var context = document.getElementById("myId");
+				var c = context.getContext("2d");
+				c.beginPath();
+				c.moveTo(0,0);
+				c.lineTo(800,400);
+				c.stroke();
+			</script>
+	</body>	
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<canvas id="myId" style="border:2px solid black;width:400px;height:400px;">
+				
+			</canvas>
+			
+			<script>
+				var context = document.getElementById("myId");
+				var c = context.getContext("2d");
+				c.beginPath();
+				c.arc(100,100,50,0,2*Math.PI);
+				c.stroke();
+			</script>
+	</body>	
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<canvas id="myId" style="border:2px solid black;width:400px;height:400px;">
+				
+			</canvas>
+			
+			<script>
+				var context = document.getElementById("myId");
+				var c = context.getContext("2d");
+				c.font="30px cursive";
+				c.fillText("IHUBTALENT",20,50);
+				c.stroke();
+			</script>
+	</body>	
+</html>
+
+
+
+HTML audio tag 
+===============
+The HTML <audio> tag/element is used to play an audio file on a web page.
+
+<audio> tag contains "controls" attribute adds audio control like play,pause ,volume and etc.
+
+The <source > tag/element allows us to specify alternate audio file which the
+browser my choose.
+
+HTML audio formats can be MP3,WAV,OGG and etc.
+
+HTML Audio Media types are 
+
+File Formats		Media Type
+------------		----------
+MP3			audio/mpeg
+
+OGG			audio/ogg
+
+WAV			audio/wav
+
+and etc
+ 
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<audio src="media/song.mp3" controls>
+			</audio>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<audio  controls>
+				<source src="media/song.mp3" type="audio/mpeg"/>	
+			</audio>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<audio controls muted >
+				<source src="media/song.mp3" type="audio/mpeg"/>	
+			</audio>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<audio controls loop >
+				<source src="media/song.mp3" type="audio/mpeg"/>	
+			</audio>
+	</body>	
+</html>
+
+HTML video tag 
+===============
+The <video> tag or element is used to embed video content in a document such as
+movie clip,other video streams.
+
+The <video> tag contains one or more <source> tag with different video source.
+
+There are three supported video fromats in html are MP4,webM and OGG.
+
+HTML video media types are 
+
+File format		Media Type
+-----------		-----------
+MP4			video/mp4
+
+OGG			video/ogg
+
+and etc.
+
+	
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<video src="media/video.mp4" style="width:400px;height:400px" controls>
+			</video>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<video  style="width:400px;height:400px" controls>
+				<source src="media/video.mp4" type="video/mp4"/>
+			</video>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<video  style="width:400px;height:400px" controls muted>
+				<source src="media/video.mp4" type="video/mp4"/>
+			</video>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<video  style="width:400px;height:400px" controls loop>
+				<source src="media/video.mp4" type="video/mp4"/>
+			</video>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<video  style="width:400px;height:400px" controls autoplay>
+				<source src="media/video.mp4" type="video/mp4"/>
+			</video>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+			<video poster="images/rock.jpg" style="width:400px;height:400px" controls >
+				<source src="media/video.mp4" type="video/mp4"/>
+			</video>
+	</body>	
+</html>
+
+
+Q) What is the difference between HTML and HTML5?
+
+HTML					HTML5
+------					-------
+A <!DOCTYPE> represent HTML document.	A <!DOCTYPE html> represent HTML5 document.
+
+It is slower.				It is faster because it is leight weight.
+
+It is insufficient for the programmer.	It is sufficient for the programmer.
+
+It is less mobile friendly.		It is mobile friendly.
+
+It does not allow us to execute		It allows us to execute javascript code in   
+javascript code in a browser window.	browser window with the help of JS Web Work API.
+
+Vector graphics is possible by using 	Vector graphics is possible by using internal 
+technologies like silver leight, VML,	technologies like SVG and CANVAS.
+Adobe Flash and etc. 
+
+We can't play audio or video without 	We can play audio and video with the help of 
+using flash player.			<audio> and <video> tag.
+
+It can't handle inaccurate syntax.	It can handle inaccurate syntax.
+
+Shapes like circle, rectangle, polygon	Shapes like circle, rectangle, polygon and etc
+and etc is not easy to draw.		is easy to draw.
+
+
+
+
+
+Q) What is the difference between <div> and <span> tag?
+
+div					span
+------					------
+It is a block element.			It is a inline element.
+
+It is used to wrap the sections.	It is used to wrap small portion of a text,
+					image and etc.
+
+It is used to create CSS based layouts.	It is used to stylize the text.	
+
+
+
+
+How HTML document executes in a browser window 
+===============================================
+Diagram: frontend6.1
+
+First HTML parser parse the data from HTML document and represent a DOM.
+
+DOM stands for Document Object Model.
+
+DOM is a tree node structure.
+
+A document is a root node for entire HTML document.
+
+Finally Tree node structure executes in a browser window.
+
+
+
+Q) What are the tags introduced in HTML5?
+
+	<header>, <section>, <aside>, <footer>, 
+	<article>, <main>, <figure>, <audio>,
+	<video>, <canvas>, <iframe> and etc.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+

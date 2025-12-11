@@ -1,0 +1,1067 @@
+✅ HTTP Status Code Series :
+=============================
+
+ 1. 200 Series — Success (Everything OK):
+--------------------------------------------
+
+These indicate the request was successfully received, understood, and processed.
+
+Common Codes:
+
+200 OK → Request successful
+
+201 Created → Resource created (POST)
+
+204 No Content → Successful, but no response body
+
+Example:
+When you get user details successfully → 200 OK
+
+2. 300 Series — Redirection (Go Somewhere Else):
+--------------------------------------------------
+
+These codes mean the client needs to take additional action to complete the request.
+
+Common Codes:
+
+301 Moved Permanently → Resource moved to a new URL
+
+302 Found → Temporary redirect
+
+304 Not Modified → No need to download again (cache)
+
+Example:
+A website changed its URL → 301 redirect to new URL
+
+3. 400 Series — Client Errors (Your Request is Wrong):
+-------------------------------------------------------
+
+These indicate the client (user/software) made a mistake.
+
+Common Codes:
+
+400 Bad Request → Invalid input
+
+401 Unauthorized → Authentication required
+
+403 Forbidden → Access denied
+
+404 Not Found → Resource not found
+
+409 Conflict → Duplicate data conflict
+
+Example:
+User searches for ID=999 which doesn’t exist → 404
+
+ 4. 500 Series — Server Errors (Something Broke in Server):
+-------------------------------------------------------------
+
+These are server-side failures where the request was valid, but the server failed to process it.
+
+Common Codes:
+
+500 Internal Server Error → Generic server failure
+
+502 Bad Gateway → Invalid response from another server
+
+503 Service Unavailable → Server is down or overloaded
+
+504 Gateway Timeout → Server took too long to respond
+
+Example:
+Database is down → 500 or 503
+
+
+
+1.What are the Limitations with Spring Framework ?
+
+In spring framework , a programmer is responsible for following things.
+
+1) Adding the dependencies or jar files.
+
+2) Performing configurations inside applicationContext.xml file.
+
+3) Arranging physical server like Tomcat.
+
+4) Managing physical database like Oracle.
+
+To ovecome these above limitations we need to use Spring Boot.
+
+ex:
+		Developer
+		   |
+		   |
+		Spring Boot 
+		   |
+		   |
+		Spring Framework  
+
+2.What is Spring Boot? 
+
+It is a java based application framework developed by Pivotal Team.
+
+It provides RAD (Rapid Application Development) features for spring based applications.
+
+It is standalone , production ready grade spring based applications with minimum configurations. 
+ 
+In short spring boot is a combination of 
+
+ex:
+	Spring Framework + Embedded Server + Embedded Database
+
+
+
+3.What are the Advantages of Spring Boot ?
+
+1) It does not support xml configurations instead we will use annotations.
+
+2) We can develop standalone application which can be run by using java -jar.
+
+3) It provides optionate starters to simplify the maven development process.
+
+4) It provides production ready grade features like metrics, Healthcheck, externalized configurations and etc.
+
+5) It helps to test the web application by using HTTP servers like Tomcat, Jetty and Undertow.
+
+6) It gives in-memory databases like H2, HSQL and Derby.
+
+7) It contains CLI (Command Line Interface) tool for developing and testing spring boot application.
+
+
+4. How many components are there in spring boot?
+
+We have four components in spring boot.
+
+1) Autoconfiguration 
+
+2) Starters 
+
+3) Actuators 
+
+4) CLI Tool
+
+
+5. What is dependency injection?
+
+It is a design pattern in which objects will recieve their dependencies from external source rather then creating them internally. 
+
+It promotes loose coupling, easy testing and better code maintainability.
+
+It is a programming technique which makes our class independent to it's dependencies.
+
+To perform dependency injection in spring boot we need to use @Autowired annotation.
+
+ex:
+	class Student 
+	{
+		@Autowired
+		Recording r;
+	}
+	class Recording 
+	{
+		- // some logic 
+	}
+
+
+6. What is the difference between spring framework and spring boot?
+
+Spring Framework				Spring Boot
+---------------					------------
+It is a java based application framework which 	It is built-on top of spring framework
+is widely used to develop enterprise 		which is widely used to develop REST 
+applications.					API's. 
+
+The main feature of spring framework is		The main feature of spring boot is  
+dependency injection.				autoconfiguration.
+
+A programmer is responsible to add 		A spring boot component called starter
+dependencies manually.				is responsible to add dependencies.
+
+It supports xml configurations.			It does not support xml configurations.			
+To test web application a programmer is		It comes with embedded servers like  
+responsible to manage the servers. 		Tomcat, Jetty and Undertow.
+
+It does not provide in-memory databases.	It provides in-memory databases like 
+						H2, HSQL and Derby.
+
+It is used to develop loosely coupled		It is used to develop standalone  
+application.					application.
+
+
+
+
+7.How Many Ways to create spring boot application?
+
+There are two ways to create spring boot application.
+
+1) Using Spring Intializr 
+
+2) Using IDE's (Spring Tool Suit / Intellij) 
+
+
+8.What is Spring Intializr
+
+It is a web based tool for creating spring boot project structure.
+
+It creates spring boot project structure in a zip file.
+
+We need to extract that zip and must open in a IDE.
+
+
+9.What is Annotation?
+
+"Annotation in Java is a form of metadata that gives extra information to the compiler or framework about the code.
+For example, @Override tells the compiler a method is overriding another one.
+
+In Spring Boot, annotations are used extensively to simplify configuration — 
+Example: 1.@RestController tells Spring that the class handles web requests, and 
+	 2.@Autowired is used for dependency injection."
+
+
+10. What is @SpringBootApplication annotation?
+
+This annotation is used to mark the main class of a Spring Boot application. 
+
+It is a combination of three annotations.
+
+1) @EnableAutoConfiguration 
+--------------------------
+	It is used to enable auto configuration mechanism in spring boot.
+
+2) @ComponentScan 
+-------------
+	It is used to scan on packages in which our project is located.
+
+3) @Configuration 
+-----------------
+	It is used to add extra beans to context.
+	It is used to perform extra configurations.
+
+
+
+11.What is IoC (Inversion of Control) in Spring?
+
+"IoC stands for Inversion of Control.
+It’s a concept in which the control of creating and managing objects is given to the Spring container, instead of us creating them manually in our code.
+
+In normal Java, if one class depends on another, we create the object using new, but in Spring, we just use annotations like @Autowired, and the Spring container automatically creates and injects that dependency for us.
+
+This makes our code loosely coupled, easier to maintain, and test.
+
+Example:
+
+@Component
+class Address {}
+
+@Component
+class Student {
+    @Autowired
+    private Address address;
+}
+
+Here, I’m not creating the Address object manually — Spring does it for me.
+That’s what we mean by inversion of control — the control is inverted from programmer to framework.”
+
+
+12.What is Spring boot Starters ?
+
+It is one of the component of spring boot.
+
+It is used to simplify dependency management by grouping common dependencies in a single starter.
+
+Spring boot contains many built-in starters to develop applications rapidly and easily.
+
+It is also known as dependency descriptor.
+
+All spring boot built-in starters follow below naming pattern.
+
+syntax:
+	spring-boot-starter-* 
+
+	Here '*' means name of the application
+ex:
+	spring-boot-starter-web 
+	spring-boot-starter-thymeleaf 
+	spring-boot-starter-data-jpa
+	spring-boot-starter-validation 
+	spring-boot-starter-security 
+	and etc.
+
+13. What is Spring Web Dependency ?
+
+Spring Web dependency is used to develop web applications in spring boot.
+
+It contains REST,Spring MVC and Tomcat as a embedded server.
+There are two important features of spring web dependency.
+
+1) It is compatible for web application.
+
+2) It performs autoconfigurations.
+
+Spring web dependency performs following things as autoconfigurations.
+
+1) DispatcherServlet 
+
+2) ErrorPage
+
+3) Manage static dependent dependencies
+
+4) Servlet Container 
+
+
+14. What is @Controller annotation?
+
+It is a class level annotation.
+
+It is a stereotype annotation.
+
+It indicates that a particular class serves as a controller and takes all incoming requests. 
+
+Example:
+@Controller
+public class HomeController {
+    @RequestMapping("/welcome")
+    public String welcomePage() {
+        return "home"; // maps to home.jsp
+    }
+}
+
+15. What is @RequestMapping Annotation?
+
+It is a class level and method level annotation.
+It is used to handle all HTTP methods i.e GET, POST, PUT, DELETE and etc.
+It is used to map the request to controller or handler method.
+Example:
+@Controller
+@RequestMapping("/user")
+public class UserController {
+
+    @RequestMapping("/login")
+    @ResponseBody
+    public String login() {
+        return "Login Page";
+    }
+
+    @RequestMapping("/register")
+    @ResponseBody
+    public String register() {
+        return "Register Page";
+    }
+}
+
+
+16.What is @ResponseBody annotation?
+
+It is a method level annotation.
+It tells to the controller that return object automatically serialized to Text, JSON or XML.
+Example:
+@Controller
+public class HelloController {
+
+    @GetMapping("/hello")
+    @ResponseBody
+    public String sayHello() {
+        return "Hello, Spring!";
+    }
+}
+
+
+18.What is Spring Data JPA ?
+
+Spring Data JPA is also known as Data Access Framework.
+
+Spring Data JPA is a sub module of spring framework which is used interact with relational databases in java application using JPA (Java Persistence API).
+
+Spring Data JPA is a part of a spring framework which helps to interact with databases using objects instead of writing complex SQL queries. 
+
+ex:
+
+	In order to fetch the data we need to write below query.
+	ex:
+		select * from student;
+
+	With the help of spring data jpa , we can use below method.
+	ex:
+		findAll() 
+
+It removes boiler plate code by providing some common database operations like 
+findAll(), findById(), save(), delete() and etc.
+
+
+19.How Many Types Of core repository interfaces commonly used in Spring Data JPA.
+
+1. Repository<T, ID>
+---------------------
+> The base interface for all Spring Data repositories.
+> Not intended to be used directly.
+
+
+2. CrudRepository<T, ID>
+-------------------------
+> It extends Repository.
+> Provides basic CRUD operations.
+  ex:
+	save(), findById(), findAll(), deleteById(), etc.
+
+
+3. PagingAndSortingRepository<T, ID>
+--------------------------------------
+> It extends CrudRepository and adds pagination and sorting functionality.
+  ex:
+	findAll(Pageable pageable)
+	findAll(Sort sort)
+
+
+4. JpaRepository<T, ID>
+------------------------
+> It is most commonly used in repository in Spring Data JPA.
+> It extends CrudRepository and PagingAndSortingRepository.
+> It adds JPA-specific methods.
+  ex:
+	flush(), saveAndFlush(), deleteAllInBatch(), etc.
+
+
+20.What is RestController.When to Use It?Explain with Example?
+
+It is used to create Restful Web Services using @RestController annotation.
+
+@RestController is a class level annotation and allows a class to intercept all incoming requests.
+
+@RestController annotation is a combination of two annotations i.e @Controller and @ResponseBody.
+
+We have following list of Rest Annotations.
+ex:
+	HTTP Method		Annotation 
+	-----------		----------
+	GET			@GetMapping 
+	POST			@PostMapping 
+	PUT			@PutMapping 
+	DELETE			@DeleteMapping 
+	and etc.	
+
+You use @RestController when you want to build APIs that send and receive data (JSON/XML) between client and server — for example, a mobile app, React frontend, or Postman calling your backend.
+
+
+ex:					ex:
+---					---
+@Controller				@RestController
+class  HomeController			class HomeController
+{					{
+	@RequestMapping("/msg")			@GetMapping("/msg")	
+	@ResponseBody				public String home()
+	public String home()			{
+	{						return "Hi";
+		return "Hi";			}
+	}				}
+}
+
+
+21.What is the difference between .properties and .yml files?
+
+.properties → Uses key=value format
+
+.yml → Uses indentation and hierarchy for better readability
+Both serve the same purpose, but YAML is more structured and readable.
+
+
+22.What is the purpose of application.properties or application.yml in Spring Boot?
+
+These files are used to configure application settings such as server port, database connection, logging levels, and custom environment variables.
+
+
+23. What is the difference between @Controller and @RestController annotation?
+
+@Controller				@RestController
+-----------				----------------
+It is used to develop spring MVC based 	It is used to develop Restful web 
+web applications.			services.
+
+It is a specialized version of 		It is a specialized version of 
+@Component annotation.			@Controller annotation.
+
+For every handler method we need to 	It is a combination of @Controller and 
+declare @ResponseBody annotation.	@ResponseBody annotation.
+
+It returns view in spring MVC.		It does not return view.
+
+It is added in spring 2.5 version.	It is added in 4.0 version.
+
+
+24. What is the difference between Monolithic Architecture vs Microservice Architecture?
+
+Monolithic Architecture 
+-----------------------
+Monolithic architecture is a software design pattern where all application components are tightly coupled and built as a single, unified unit. 
+
+In monolithic architecture we develop independent services and at the end of the development we pack all the services into a single war file. Later we deploy that war file in a server. 
+
+Diagram: sb4.1
+
+Advantages:
+
+1) Simple to Develop 
+
+2) Simple to Deploy 
+
+3) Simple to Test 
+
+Disadvantages:
+
+1) Large and Complex applications 
+
+2) It blocks contineous development 
+
+3) Slow Development 
+
+4) Inflexible 
+
+5) Inreliable 
+
+Microservice Architecture 
+-------------------------
+Microservice is a software development approach in which a large and complex application break downs into small or mini services where each service contains business compabilities.
+
+Diagram: sb4.2
+
+Advantages:
+
+1) Independent development 
+
+2) Independent deployment 
+
+3) Granular Scaling
+
+4) Mix Technology stack
+
+5) Fault Tolerance 
+
+
+
+25.What are Stereotype Annotations in Spring?
+
+In Spring Framework, stereotype annotations are used to define the role or responsibility of a class in an application.
+
+These annotations help Spring automatically detect and manage the class as a Spring bean during component scanning.
+
+Common stereotype annotations are:
+
+@Component – for general purpose beans
+
+@Controller – for handling web requests
+
+@Service – for business logic classes
+
+@Repository – for data access classes
+
+For example, in a layered application:
+
+A Controller receives user requests
+
+A Service processes business logic
+
+A Repository interacts with the database
+
+So basically, stereotype annotations make Spring understand what role the class plays and allow dependency injection to work automatically.
+
+
+26. What is the difference between PUT and PATCH method?
+
+PUT 
+----
+	->It is used to update all the fields of existing resource.
+
+	->If the resource does not exist, it can create one.
+Example:
+--------
+@PutMapping("/users/{id}")
+public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User updatedUser) {
+    User user = userRepository.findById(id).orElseThrow();
+    user.setName(updatedUser.getName());
+    user.setEmail(updatedUser.getEmail());
+    user.setAge(updatedUser.getAge());
+    return ResponseEntity.ok(userRepository.save(user));
+}
+
+PATCH
+-----
+	It is used to update perticular field of existing resource.
+
+	It modifies the existing resource without overwriting other fields.
+
+Example:
+--------
+@PatchMapping("/users/{id}")
+public ResponseEntity<User> updateUserPartially(@PathVariable Long id, @RequestBody Map<String, Object> updates) {
+    User user = userRepository.findById(id).orElseThrow();
+
+    if (updates.containsKey("email")) {
+        user.setEmail((String) updates.get("email"));
+    }
+    if (updates.containsKey("name")) {
+        user.setName((String) updates.get("name"));
+    }
+
+    return ResponseEntity.ok(userRepository.save(user));
+}
+
+
+27.How to handle Exceptions in Spring Boot?
+
+We have two annotations to handle the exceptions in spring boot.
+
+1) @ControllerAdvice 
+--------------------
+a. It is a class level annotation.
+
+b. @ControllerAdvice is a global exception handler used in Spring MVC (for applications returning views like JSP, HTML, etc.).
+
+c. It allows you to handle exceptions globally across all controllers.
+
+d. It works with @ExceptionHandler methods.
+	@ControllerAdvice = Global Exception Handling for Controllers (View-based apps)
+	@RestControllerAdvice = Global Exception Handling for REST APIs (returns JSON)
+
+If your app is REST-based (returning JSON), use @RestControllerAdvice.
+
+Ex:
+===
+@ControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ProductNotFoundException.class)
+    public String handleProductNotFound(ProductNotFoundException ex, Model model) {
+        model.addAttribute("errorMessage", ex.getMessage());
+        return "error";  // returns error.jsp
+    }
+
+    @ExceptionHandler(Exception.class)
+    public String handleGenericException(Exception ex, Model model) {
+        model.addAttribute("errorMessage", "Something went wrong: " + ex.getMessage());
+        return "error";  // returns error.jsp
+    }
+}
+
+2) @ExceptionHandler 
+-------------------
+It is a method level annotation.
+
+It is used to handle perticular exception.
+
+@ExceptionHandler is used to handle specific exceptions in Spring applications.
+
+It can be used:
+
+Inside a controller → handles exceptions for that controller only
+
+Inside a @ControllerAdvice or @RestControllerAdvice → handles exceptions globally for all controllers
+
+EX:
+===
+@ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorDetails> handleGenericException(Exception ex) {
+        ErrorDetails error = new ErrorDetails(
+                LocalDateTime.now(),
+                ex.getMessage(),
+                HttpStatus.INTERNAL_SERVER_ERROR.value()
+        );
+        return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+28.Custom Queries in Spring Boot ?
+
+@Query annotation of spring data jpa is used to declare custom queries in JPQL (Java Persistence Query Language) and Native SQL.
+
+@Param annotation of spring data jpa is used to bind method parameters with query parameters.
+
+ItemRepository.java
+-------------------
+	@Query(value="select * from item where item_name = :itemName", nativeQuery =  true)
+	public Item findItemByName(@Param("itemName") String itemName);
+	
+	@Query("select i from Item i where i.itemPrice = :itemPrice")
+	public Item findItemByPrice(@Param("itemPrice") Double price);
+
+29.Explain Eureka Server ?
+
+Eureka server is a service registry that plays central role in automatic detection of machines or services on network.
+
+In short, eureka server is also known Discovery Server.
+
+Eureka server is used to register client service applications (Microservices).
+
+The default port number for eureka server is 8761.
+          ┌────────────────────────────┐
+          │      Eureka Server (8761)  		   │
+          │  Service Registry (Center)		   │
+          └──────────────┬─────────────┘
+                         │
+      ┌──────────────┼──────────────────┐
+      │                  │                  	  │
+┌──────────────┐  ┌──────────────┐  ┌──────────────┐
+│ Product Svc 		│  │ Order Svc    	│  	│ Payment Svc  		│
+│ (8081)       		│  │ (8082)       	│  	│ (8083)       		│
+│ @EurekaClient		│  │ @EurekaClient	│  	│ @EurekaClient		│
+└──────────────┘  └──────────────┘  └──────────────┘
+
+30. Explain Spring Cloud API Gateway?
+
+Spring Cloud Gateway aims to provide a simple, effective way to 
+route to API's and provide cross cutting concerns to them such as 
+security,monitoring/metrics , authentication, autherization ,adaptor and etc.
+
+		┌──────────────────────────┐
+                │   Spring Cloud Gateway   			│
+                │  (Entry point - 8080)    			│
+                └───────────┬──────────────┘
+                            	│
+            ┌───────────────┼────────────────┐
+            │               │                			│
+ ┌───────────────┐  ┌───────────────┐  ┌───────────────┐
+ │ Product Svc   	│  │ Order Svc     		│  	│ Payment Svc   		│
+ │ (8081)        	│  │ (8082)        		│  	│ (8083)        		│
+ │ @EurekaClient  	│ 	│ @EurekaClient 		│  │ @EurekaClient 		│
+ └───────────────┘  └───────────────┘  └───────────────┘
+                            │
+                  ┌───────────────────────┐
+                  │ Eureka Server (8761)  		  
+                  └───────────────────────┘
+
+31. what is Spring Cloud Hystrix? 
+
+Spring cloud hystrix is a fault tolerance library provided by Netflix.
+
+Using spring cloud hystrix we can prevent deligation of failure from one microservice to another.
+
+Hystrix follows Circuit Breaker design pattern.
+
+Circuit breaker design pattern is used to check availability services like web service call, database connection and etc.
+
+EX:
+====
+@RestController
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @GetMapping("/user/{id}")
+    @HystrixCommand(fallbackMethod = "fallbackGetUser")
+    public String getUser(@PathVariable String id) {
+        return userService.callExternalService(id);  // might fail
+    }
+
+    public String fallbackGetUser(String id) {
+        return "User Service is currently unavailable. Please try again later.";
+    }
+}
+
+32.Why is Hystrix important in microservices?"
+
+“Hystrix protects microservices from cascading failures by implementing circuit breaker and fallback logic, ensuring that a single failing service doesn’t bring down the entire system.”
+
+33.How do you secure REST APIs in Spring Boot?
+
+ By disabling sessions, implementing JWT filters, and securing endpoints using SecurityFilterChain.
+
+
+34.What is the difference between stateless and stateful authentication?
+
+→ Stateless = no session stored (JWT).
+→ Stateful = session stored on server (traditional login).
+
+
+35.What is Spring Security and why do we use it?
+
+   Spring Security is a powerful framework that provides authentication, authorization, and
+   protection against common security attacks. 
+	Example: In a banking app, it ensures only logged-in users can view their account details.
+
+B: What is the difference between authentication and authorization?
+
+   Authentication verifies WHO you are (login). Authorization verifies WHAT you can do (access
+   control). 
+	Example:
+ 		In an e-commerce site, a user logs in (authentication) but only an admin can
+   		delete a product (authorization).
+
+C How does Spring Security fit into a Spring Boot application?
+
+  It adds a security filter chain in the servlet container to intercept all incoming requests. 
+Example:
+  Before hitting your controller, Spring Security checks if a valid session or token exists.
+
+
+36.what is Spring Boot Thymeleaf? 
+
+Thymeleaf is a Java template engine for rendering HTML (or XML) pages. It allows you to create web pages that can display dynamic data coming from your backend.It’s often used as a view layer in Spring MVC applications.
+
+37.Why use Thymeleaf instead of JSP?
+
+Thymeleaf templates can be opened directly in browsers without a running server (“natural templates”).
+
+Better integration with Spring Boot.
+
+Cleaner syntax and more modern HTML5 support.
+
+38.Can you use Thymeleaf with REST APIs?
+
+➤ Typically no — REST APIs return JSON, while Thymeleaf is for rendering HTML
+
+39.What is API? 
+
+API stands for Application Programming Interface.
+
+API is a mechanism that enables two software components to communication with each other using set of rules and protocols.
+
+API acts like a interface between two software applications to exchange the data.
+
+We have four types of API's.
+
+1) public API 
+------------
+	It is open and available for use by any outside developers.
+	ex:
+		https://api.restful-api.dev/objects
+
+2) private API 
+----------------
+	It is also known as internal API.
+	It is available for use in enterprise to connect the system.
+
+3) partner API 
+-------------
+	It is available to specifically selected and authorized outside developers.
+
+4) Composite API 
+----------------
+	It is generally combination of two or more then two API's.
+
+40.Explain Spring Boot API Validation? 
+
+API validation is a process of ensuring that the data recieved by the API is valid before it is processed. It helps in maintaining data integrity, prevent errors and improve overall reliability of the application.
+
+To perform API validation in spring boot we need to use DTO's.
+
+DTO stands for Data Transfer Object.
+
+DTO is essential in java applications to transfer the data between multiple layers and services.
+
+DTO encapsulate the data, reduces number of methods calls , improve performance and decoupling the layers.
+
+DTO is usedful in multi-layered architecture, microservices and when we are interacting with external API's.
+
+DTO makes our application maintainable, scalable and efficient.
+
+41.How do you enable validation on API request bodies?
+
+Use the @Valid or @Validated annotation in the controller method.
+
+Example:
+
+@PostMapping("/users")
+public ResponseEntity<String> createUser(@Valid @RequestBody UserDTO user) {
+    return ResponseEntity.ok("User created successfully!");
+}
+
+42.How do you handle validation errors in Spring Boot REST APIs?
+
+Use @ExceptionHandler or @ControllerAdvice to catch and customize error responses.
+
+ Example:
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> handleValidationErrors(MethodArgumentNotValidException ex) {
+        Map<String, String> errors = new HashMap<>();
+        ex.getBindingResult().getFieldErrors()
+          .forEach(error -> errors.put(error.getField(), error.getDefaultMessage()));
+        return ResponseEntity.badRequest().body(errors);
+    }
+}
+
+43.How do you create a DTO with validation rules?
+
+public class UserDTO {
+
+    @NotBlank(message = "Name cannot be blank")
+    private String name;
+
+    @Email(message = "Invalid email format")
+    private String email;
+
+    @Min(value = 18, message = "Age must be at least 18")
+    private int age;
+
+    // getters and setters
+}
+
+44.How do you return custom error responses for multiple field errors?
+
+Use a map or a custom error response object inside your @ControllerAdvice.
+
+@RestControllerAdvice
+public class ApplicationExceptionHandler 
+{
+	@ResponseStatus(value = HttpStatus.BAD_REQUEST)
+	@ExceptionHandler(MethodArgumentNotValidException.class)
+	public Map<String,String> handleInvalidArgument(MethodArgumentNotValidException ex)
+	{
+		Map<String,String> errorMap = new LinkedHashMap<String,String>();
+		ex.getBindingResult().getFieldErrors().forEach(error -> {
+			errorMap.put(error.getField(), error.getDefaultMessage());
+		});
+		
+		return errorMap;
+	}
+}
+
+
+Example response:
+
+{
+  "timestamp": "2025-11-10T10:15:30",
+  "errors": {
+    "email": "Invalid email format",
+    "age": "Age must be at least 18"
+  }
+}
+
+45.Why would you need multiple databases in a Spring Boot application?
+
+You might need multiple databases when:
+
+You’re integrating with legacy systems or different modules (e.g., user data in MySQL, logs in MongoDB).
+
+You want to separate read/write workloads (e.g., one DB for reads, another for writes).
+
+You have microservices each handling different data domains.
+
+You’re using different database types (SQL + NoSQL).
+
+
+46.How do you define multiple database connections in Spring Boot?
+
+By creating multiple configuration sections in application.yml:
+
+spring:
+  datasource:
+    mysql:
+      url: jdbc:mysql://localhost:3306/shopdb
+      username: root
+      password: root
+    postgres:
+      url: jdbc:postgresql://localhost:5432/userdb
+      username: postgres
+      password: admin
+
+47. What is the use of @EnableJpaRepositories?
+
+It tells Spring Data JPA which repository package should connect to which EntityManagerFactory and TransactionManager.
+ Example:
+
+@EnableJpaRepositories(
+  basePackages = "com.example.mysql.repo",
+  entityManagerFactoryRef = "mysqlEntityManagerFactory",
+  transactionManagerRef = "mysqlTransactionManager"
+)
+
+48. How do you configure two databases (MySQL + OracleSQL)?
+
+By creating two DataSource beans, two EntityManagerFactories, and two TransactionManagers — each with its own configuration and package.
+
+
+49.Why do we need separate EntityManagerFactory and TransactionManager beans?
+
+Because each database has its own connection, schema, and transactions.
+Without this separation, transactions and queries could mix between databases.
+
+50.“Suppose you’re building a Spring Boot microservice that connects to two different databases (MySQL and MongoDB), uses validation, exception handling, and exposes REST APIs secured with Spring Security.
+When a client sends a POST request to create a new user — explain in detail what happens internally, step-by-step, from receiving the request to saving data in both databases and sending the response back.”
+
+ What the interviewer is testing:
+
+They want to know if you understand how Spring Boot works under the hood, including:
+
+Request lifecycle (DispatcherServlet flow)
+
+Controller → Service → Repository layers
+
+Validation & Exception handling
+
+Database communication (JPA & Mongo)
+
+Security filters and dependency injection
+
+ (Step-by-Step Flow)
+
+1. HTTP Request Entry
+
+Client sends a POST /api/users request with JSON data.
+
+Request first hits Spring Security Filter Chain, which checks authentication/authorization.
+
+If authorized → passes to DispatcherServlet (main front controller).
+
+2. Request Mapping & Controller Handling
+
+DispatcherServlet finds the matching @RestController and method annotated with @PostMapping("/users").
+
+JSON body is automatically deserialized into a Java object using Jackson.
+
+3. Validation
+
+@Valid triggers Bean Validation (Hibernate Validator).
+
+If validation fails, a MethodArgumentNotValidException is thrown.
+
+Global exception handler (@ControllerAdvice) catches it and sends a proper JSON error response.
+
+4. Service Layer Execution
+
+Controller calls a method in the Service layer (e.g., userService.createUser(userDto)).
+
+The service contains business logic and coordinates between two databases.
+
+5. Database Operations
+
+The service saves user info in MySQL (JPA Repository):
+
+userRepository.save(userEntity);
+
+
+Then saves related document data (like activity log) in MongoDB Repository:
+
+mongoUserRepository.save(userDocument);
+
+EntityManager (for MySQL) or MongoTemplate (for MongoDB) persists data to the respective databases.
+
+7. Response Creation
+
+Once the service returns, Controller wraps result in ResponseEntity → sent back to DispatcherServlet.
+
+DispatcherServlet serializes Java object → JSON → sends HTTP response to client.
+
+8. Exception Handling & Logging
+
+Any exception is intercepted by @ControllerAdvice or @ExceptionHandler.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

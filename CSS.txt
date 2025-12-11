@@ -1,0 +1,7421 @@
+CSS 
+=====
+CSS stands for Cascading Styles Sheet.
+
+It is widely used language on web like HTML.
+
+The latest version of CSS3 was released in year of 2001.
+
+The main objective of CSS are 
+
+1) To set the position of an element.
+
+2) To apply the styles on elements to describe how an element should look like.
+
+3) To perform some sort of animations. 
+
+Advantages
+===========
+1) It is easy to learn and easy to use.
+
+2) Good Performance. 
+
+3) It supports global change.
+
+4) It is used to apply the styles on elements.
+
+5) It supported by all major browsers.
+
+CSS Example 
+-----------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style type="text/css">
+			-
+			-
+			-			
+		</style>
+	</head>
+	<body>
+		-
+		-
+		-
+	</body>
+</html>
+
+
+ex:
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style type="text/css">
+			h1
+			{
+				color:blue;
+				text-align:center;
+			}
+		</style>
+	</head>
+	<body>
+		 <h1> Welcome to CSS class </h1>	
+	</body>	
+</html>
+
+Note:
+----
+	Here style is cascading from head to body.
+		 
+
+CSS Syntax
+===========
+CSS rule set contains selector and declaration block.
+ex:
+	selector 
+	|
+	h1 {color:blue;text-align:center;} 
+	   |-----------------------------|
+			|
+		declaration block 
+
+CSS selector indicates to which element we need to apply the styles.
+
+Declaration block contains list of CSS properties.
+
+Each CSS property contains property name and property value seperated with colon.
+
+Each CSS property seperate with semicolon. 
+
+
+Types of CSS
+=============
+We have three types of CSS.
+
+1) Inline CSS 
+
+2) Internal CSS 
+
+3) External CSS 
+
+1) Inline CSS
+--------------
+If we want to apply unique styles on single element then we need to use inline CSS.
+
+Using "style" attribute we can achieve inline CSS.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+	</head>
+	<body>
+		 <h1 style="color:blue;"> Heading Tag </h1>	
+		 <p style="background-color:cyan;"> Paragraph Tag </p>
+	</body>	
+</html>
+
+2) Internal CSS
+----------------
+If we want to apply unique styles on single web page then we need to use internal CSS.
+
+Using <style> tag we can achieve internal CSS.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style type="text/css">
+			h1
+			{
+				color:blue;
+				background-color:cyan;
+			}
+		</style>
+	</head>
+	<body>
+		 <h1> My First Heading </h1>
+		 <h1> My Second Heading </h1>
+		 <h1> My Third Heading </h1>
+	</body>	
+</html>
+
+3) External CSS
+---------------
+In external CSS, we will save html code in .html file and css code in .css file.
+
+We can't execute .css file seperately in a browser.
+
+In order to execute CSS code we need to use <link> tag.
+
+A <link> tag is used to attach CSS file to HTML file.
+
+ex:
+---
+
+index.html 
+----------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		
+		<!-- add external CSS -->
+		<link rel="stylesheet" href="mystyles.css">
+	</head>
+	<body>
+		 <h1> Heading Tag </h1>
+		 <p> Paragraph Tag </p>
+	</body>	
+</html>
+
+mystyles.css
+-----------
+body
+{
+	background-color:cyan;	
+}
+h1
+{
+	color:blue;
+	text-align:center;
+}	
+p
+{
+	font-size:40px;
+}
+
+
+CSS Color 
+==========
+CSS supports four values in colors.
+
+1) Valid Color Name 
+
+2) Hexa Value
+
+3) RGB Value
+
+4) HSL Value 
+
+
+
+1) Valid Color Name 
+-------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				color:blue;
+				background-color:cyan;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> Heading Tag </h1>
+	</body>	
+</html>
+
+2) Hexa Value
+-------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				color:#FFFFFF;
+				background-color:#00FF00;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> Heading Tag </h1>
+	</body>	
+</html>
+
+3) RGB Value
+------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				color:rgb(255,0,0);
+				background-color:rgb(0,255,0);
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> Heading Tag </h1>
+	</body>	
+</html>
+
+4) HSL Value 
+-------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				color:hsl(336, 100%, 50%);
+				background-color:hsl(220, 100%, 70%);
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> Heading Tag </h1>
+	</body>	
+</html>
+
+CSS background property
+========================
+CSS background property is used to set the background in a web page.
+
+If we set the background to body then applies to entire web page.
+
+We can apply background to perticular elements.
+ex:
+	<h1>,<p>,<div>,<b> and etc.
+
+We have following list of CSS background properties.
+
+1) background-color 
+
+2) background-image 
+
+3) background-repeat
+
+3) background-size 
+
+4) background-position 
+
+5) background-attachment 
+
+6) background shorthand 
+
+7) background-blend-mode 
+
+and etc.
+
+1) background-color 
+------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FF0066;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				background-color: #FF0066;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+
+2) background-image 
+-------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+3) background-repeat
+--------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:repeat;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:repeat-x;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:repeat-y;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:no-repeat;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+3) background-size
+------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:no-repeat;
+				background-size:900px;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:no-repeat;
+				background-size:1400px 900px;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:no-repeat;
+				background-size:cover;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+
+		 
+
+
+
+
+
+	
+4) background-position
+----------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:no-repeat;
+				background-size:500px;
+				background-position:center 0px;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:no-repeat;
+				background-size:500px;
+				background-position:left 0px;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:no-repeat;
+				background-size:500px;
+				background-position:right 0px;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+	</body>	
+</html>
+
+5) background-attachment 
+--------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:no-repeat;
+				background-size:500px;
+				background-position:center 0px;
+				background-attachment:scroll;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF;
+				background-image: url("images/wallpaper.jpg");
+				background-repeat:no-repeat;
+				background-size:500px;
+				background-position:center 0px;
+				background-attachment:fixed;
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 
+	</body>	
+</html>
+
+6) background shorthand 	 
+------------------------
+background-color: #FFFFFF;
+background-image: url("images/wallpaper.jpg");
+background-repeat:no-repeat;
+background-position:center 0px;
+background-attachment:fixed;
+
+
+or 
+
+background : #FFFFFF url("images/wallpaper.jpg") no-repeat center 0px fixed;
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background : #FFFFFF url("images/wallpaper.jpg") no-repeat right 0px fixed;
+				background-size:500px;
+				
+			}			
+		</style>
+	</head>
+	<body>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 <h1> CSS background property </h1>
+		 
+	</body>	
+</html>
+
+7) background-blend-mode 
+-------------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF, #FFFFFF;
+				background-image: url("images/wallpaper.jpg"),url("images/micky.png");
+				background-repeat:no-repeat, no-repeat;
+				background-size:cover , 400px;
+				background-position:center 0px, right 0px;
+				background-attachment:fixed, fixed;
+				background-blend-mode:darken;
+			}			
+		</style>
+	</head>
+	<body>
+		
+		 
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				background-color: #FFFFFF, #FFFFFF;
+				background-image: url("images/wallpaper.jpg"),url("images/micky.png");
+				background-repeat:no-repeat, no-repeat;
+				background-size:cover , 400px;
+				background-position:center 0px, right 0px;
+				background-attachment:fixed, fixed;
+				background-blend-mode:lighten;
+			}			
+		</style>
+	</head>
+	<body>
+		
+		 
+	</body>	
+</html>
+					DAY==8
+					======
+CSS Border Property 
+===================
+It is used to specify style, color and width of HTML element border.
+
+We have following list of CSS border properties.
+
+ex:
+	border-style 
+	border-color
+	border-width 
+	border shorthand 
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border-style:solid;
+			}
+			h2
+			{
+				border-style:dotted;
+			}
+			h3
+			{
+				border-style:dashed;
+			}
+			h4
+			{
+				border-style:double;
+			}
+			
+		</style>
+	</head>
+	<body>
+		<h1> Heading tag 1 </h1>
+		<h2> Heading tag 2 </h2>
+		<h3> Heading tag 3 </h3>
+		<h4> Heading tag 4 </h4>
+	</body>	
+</html>
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border-style:solid;
+				border-color:violet;
+			}
+			h2
+			{
+				border-style:dotted;
+				border-color:#00FF44;
+			}
+			h3
+			{
+				border-style:dashed;
+				border-color:rgb(255,0,0);
+			}
+			h4
+			{
+				border-style:double;
+				border-color: hsl(50,100%,50%);
+			}
+			
+		</style>
+	</head>
+	<body>
+		<h1> Heading tag 1 </h1>
+		<h2> Heading tag 2 </h2>
+		<h3> Heading tag 3 </h3>
+		<h4> Heading tag 4 </h4>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border-style:solid;
+				border-color:violet;
+				border-width:5px;
+			}
+			h2
+			{
+				border-style:dotted;
+				border-color:#00FF44;
+				border-width:10px;
+			}
+			h3
+			{
+				border-style:dashed;
+				border-color:rgb(255,0,0);
+				border-width:15px;
+			}
+			h4
+			{
+				border-style:double;
+				border-color: hsl(50,100%,50%);
+				border-width:20px;
+			}
+			
+		</style>
+	</head>
+	<body>
+		<h1> Heading tag 1 </h1>
+		<h2> Heading tag 2 </h2>
+		<h3> Heading tag 3 </h3>
+		<h4> Heading tag 4 </h4>
+	</body>	
+</html>
+
+
+		 
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border : 2px solid violet;
+			}
+			h2
+			{
+				border : 5px dotted #00FF44;
+			}
+			h3
+			{
+				border : 5px dashed rgb(255,0,0);
+			}
+			h4
+			{
+				border : 5px double hsl(50,100%,50%);
+			}
+			
+		</style>
+	</head>
+	<body>
+		<h1> Heading tag 1 </h1>
+		<h2> Heading tag 2 </h2>
+		<h3> Heading tag 3 </h3>
+		<h4> Heading tag 4 </h4>
+	</body>	
+</html>
+
+ex:
+--<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border-top-style: solid;
+				border-top-color: #FFFF00;
+				
+				border-right-style: dashed;
+				border-right-color: #FF0000;
+				
+				border-bottom-style: dotted;
+				border-bottom-color: #FF00FF;
+				
+				border-left-style: double;
+				border-left-color:#00FF00;
+			}
+			
+		</style>
+	</head>
+	<body>
+		<h1> Heading tag 1 </h1>
+	</body>	
+</html>
+
+
+CSS margin property 
+===================
+CSS margin property is to specify space around the elements (outside the defined border).
+
+We have following list of CSS margin properties.
+
+ex:
+	margin-top 
+	margin-right 
+	margin-bottom 
+	margin-left 
+	margin shorthand 
+
+All the above margin property contains following values.
+
+ex:
+	Value			Description 
+	-----			-----------
+	auto 			Browser calculates the margin 
+
+	length 			It specifies a margin in px, pt, cm, em, etc.	
+
+	Percentage 		It specifies a margin in percent(%).
+
+	Inherit 		It specifies a margin from parent element.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border:2px solid black;
+				margin-top:100px;
+				margin-right:100px;
+				margin-bottom:100px;
+				margin-left:100px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border:2px solid black;
+				margin-top:5%;
+				margin-right:10%;
+				margin-bottom:15%;
+				margin-left:20%;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				border:2px solid red;
+				margin-top:100px;
+			}
+			h1
+			{
+				border:2px solid black;
+				margin-top:inherit;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+			<h1> Heading Tag </h1>
+			</div>
+	</body>
+</html>
+
+If margin contains four values.
+ex:
+	margin : 5px  10px  20px  40px;
+
+	Order -> top,  right, bottom, left; 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+
+			h1
+			{
+				border:2px solid black;
+				margin : 5px  10px  20px  40px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+If margin contains three values.
+ex:
+	margin : 10px  20px  40px;
+
+	Order :  top,  left and right,  bottom 
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+
+			h1
+			{
+				border:2px solid black;
+				margin : 10px  20px  40px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+If margin contains two values.
+
+ex:
+	margin : 50px 100px;
+
+	Order : top and bottom , left and right
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+
+			h1
+			{
+				border:2px solid black;
+				margin : 50px 100px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+If margin contains one value.
+
+ex:
+	margin : 100px;
+
+	Order --> all sides are 100px
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+
+			h1
+			{
+				border:2px solid black;
+				margin :100px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+
+CSS padding property 
+===================
+CSS padding property is to specify space around the elements content (inside the defined border).
+
+We have following list of CSS padding properties.
+
+ex:
+	padding-top 
+	padding-right 
+	padding-bottom 
+	padding-left 
+	padding shorthand 
+
+All the above padding property contains following values.
+
+ex:
+	Value			Description 
+	-----			-----------
+	auto 			Browser calculates the padding
+
+	length 			It specifies a padding in px, pt, cm, em, etc.	
+
+	Percentage 		It specifies a padding in percent(%).
+
+	Inherit 		It specifies a padding from parent element.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+
+			h1
+			{
+				border:2px solid black;
+				padding-top:100px;
+				padding-right:100px;
+				padding-bottom:100px;
+				padding-left:100px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+
+			h1
+			{
+				border:2px solid black;
+				padding-top:10%;
+				padding-right:15%;
+				padding-bottom:20%;
+				padding-left:25%;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				border:2px solid red;
+				padding-top:100px;
+			}
+			h1
+			{
+				border:2px solid black;
+				padding-top:inherit;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+			<h1> Heading Tag </h1>
+			</div>
+	</body>
+</html>
+
+If padding contains four values.
+
+ex:
+	padding : 25px 50px 75px 100px;
+
+	Order : top, right, bottom , left 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border:2px solid black;
+				padding : 25px 50px 75px 100px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+If padding contains three values.
+ex:
+	padding : 25px 50px 100px;
+
+	Order : top, left and right, bottom 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border:2px solid black;
+				padding : 25px 50px 100px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+If padding contains two values.
+ex:
+	padding : 50px 100px;
+
+	Ordder : top and bottom, left and right 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border:2px solid black;
+				padding : 50px 100px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+If padding contains one value.
+
+ex:
+	padding : 100px;
+
+	Order : all sides are 100px.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				border:2px solid black;
+				padding : 100px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+
+CSS height and width property 
+=============================
+CSS height property is used to set the height of an element.
+
+CSS width property is used to set the width of an element.
+
+CSS height and width do not include border, margin and padding.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				border:2px solid black;
+				width:200px;
+				height:200px;
+			}
+		</style>
+	</head>
+	<body>
+			<div></div>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				border:2px solid black;
+				width:200px;
+				height:200px;
+				margin:150px auto;
+			}
+		</style>
+	</head>
+	<body>
+			<div></div>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				border:2px solid black;
+				max-width:200px;
+				min-height:200px;
+				margin:150px auto;
+			}
+		</style>
+	</head>
+	<body>
+			<div></div>
+	</body>
+</html>
+
+					DAY==9
+					======
+
+
+
+CSS Text Properties 
+===================
+
+1) color 
+----------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+2) background-color 
+--------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+3) text-align 
+-------------
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:right;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:left;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+
+
+4) text-decoration 
+-----------------
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:underline;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+5) text-transform 
+------------------
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:lowercase;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:capitalize;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+
+6) letter-spacing 
+-------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+7) word-spacing 
+--------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+8) font-size 
+------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+				font-size:50px;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+9) font-style 
+---------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+				font-size:50px;
+				font-style:italic;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+				font-size:50px;
+				font-style:bold;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+
+10) font-family 
+---------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+				font-size:50px;
+				font-style:italic;
+				font-family:cursive;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+				font-size:50px;
+				font-style:italic;
+				font-family:serif;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+				font-size:50px;
+				font-style:italic;
+				font-family:sans-serif;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+				font-size:50px;
+				font-style:italic;
+				font-family:monospace;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+				font-size:50px;
+				font-style:italic;
+				font-family:georgia;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+11) font-weight 
+----------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+				font-size:50px;
+				font-style:italic;
+				font-family:monospace;
+				font-weight:bold;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			p
+			{
+				color:#0000FF;
+				background-color:#00FF00;
+				text-align:center;
+				text-decoration:none;
+				text-transform:uppercase;
+				letter-spacing:5px;
+				word-spacing:10px;
+				font-size:50px;
+				font-style:italic;
+				font-family:monospace;
+				font-weight:thin;
+			}
+		</style>
+	</head>
+	<body>
+			<p> Paragraph Tag </p>
+	</body>
+</html>
+
+and etc.
+
+
+
+CSS Design
+==========
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				border:2px solid #000;
+				width:250px;
+				height:250px;
+				margin: 100px auto;
+				background-color: #FDA7DF;
+			}
+			div p
+			{
+				padding: 10px;
+				text-align:justify;
+				color: #1B1464;
+			}
+		</style>
+	</head>
+	<body>
+		<div>
+			<p>
+				Web technology refers to the tools, languages, protocols, and systems
+				used to create, deliver, and interact with websites and web 
+				applications. It encompasses everything from the front-end 
+				(what users see and interact with, using languages like HTML, 
+				CSS, and JavaScript) to the back-end (server-side logic and servers). 
+			</p>
+		</div>
+	</body>	
+</html>
+
+
+
+CSS overflow property
+========================
+The overflow property specifies what should happen if content overflow.
+
+This property spcifies weither to clip content or to add scrollbars  when an element content is too big to fit in a specified area.
+
+Note:
+---------
+The overflow property works for block elements with  a specified height.
+
+value		Description
+---------	-----------------
+visible		The overflow is not clipped.It rendered outside the element 's box and 
+		it is default value.
+
+hidden		the overflow is clipped  and rest of the content will be invisible.
+
+scroll		The overflow is clipped,but a scroll-bar is added to see the rest of the 
+		content .
+
+auto		The overflow is clipped,a scroll-bar should be added to the rest of the 
+		content.
+
+
+
+overflow : visible
+------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				border:2px solid black;
+				overflow:visible;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					Web technology encompasses the tools, protocols, and systems used to create, manage, and interact with websites and web applications. It includes everything from the languages used to structure web pages (like HTML and CSS) to the servers that host them and the communication protocols that enable data transfer. Essentially, it's the foundation that allows us to browse the internet and interact with online content. 
+			</div>
+	</body>
+</html>
+
+
+overflow:hidden 
+----------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				border:2px solid black;
+				overflow:hidden;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					Web technology encompasses the tools, protocols, and systems used to create, manage, and interact with websites and web applications. It includes everything from the languages used to structure web pages (like HTML and CSS) to the servers that host them and the communication protocols that enable data transfer. Essentially, it's the foundation that allows us to browse the internet and interact with online content. 
+			</div>
+	</body>
+</html>
+
+overflow:scroll
+----------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				border:2px solid black;
+				overflow:scroll;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					Web technology encompasses the tools, protocols, and systems used to create, manage, and interact with websites and web applications. It includes everything from the languages used to structure web pages (like HTML and CSS) to the servers that host them and the communication protocols that enable data transfer. Essentially, it's the foundation that allows us to browse the internet and interact with online content. 
+			</div>
+	</body>
+</html>
+
+overflow : auto 
+-----------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				border:2px solid black;
+				overflow:auto;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					Web technology encompasses the tools, protocols, and systems used to create, manage, and interact with websites and web applications. It includes everything from the languages used to structure web pages (like HTML and CSS) to the servers that host them and the communication protocols that enable data transfer. Essentially, it's the foundation that allows us to browse the internet and interact with online content. 
+			</div>
+	</body>
+</html>
+
+
+CSS border-radius property 
+==========================
+The border-radius property defines  the radius of the element's corners.
+
+This property allows us to add rounded borders to elements.
+
+This property can have from one to four values.
+ex:
+	border-top-left-radius
+	border-top-right-radius
+	border-bottom-right-radius
+	border-bottom-left-radius
+	border-radius shorthand 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				border:2px solid black;
+				overflow:auto;
+				border-top-left-radius : 5px;
+				border-top-right-radius: 10px;
+				border-bottom-right-radius: 15px;
+				border-bottom-left-radius: 20px;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					 
+			</div>
+	</body>
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				border:2px solid black;
+				overflow:auto;
+				border-radius : 5px 10px 15px 20px;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					 
+			</div>
+	</body>
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				border:2px solid black;
+				overflow:auto;
+				border-radius : 5px  15px 20px;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					 
+			</div>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				border:2px solid black;
+				overflow:auto;
+				border-radius : 5px  20px;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					 
+			</div>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				border:2px solid black;
+				overflow:auto;
+				border-radius : 20px;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					 
+			</div>
+	</body>
+</html>
+
+
+CSS box-shadow property
+=======================
+The box-shadow property attaches one or more shadows to an element.
+
+syntax
+--------
+	box-shadow: none |h-offset  v-offset  blur spread  color
+ex:
+	box-shadow: 2px 2px 3px 10px blue;
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				overflow:auto;
+				border-radius : 20px;
+				box-shadow: 2px 2px 16px 8px #C3C3C3;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					 
+			</div>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				overflow:auto;
+				border-radius : 20px;
+				box-shadow: 2px 2px 16px 8px #C3C3C3 inset;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					 
+			</div>
+	</body>
+</html>
+
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				margin:100px auto;
+				overflow:auto;
+				border-radius : 20px;
+				box-shadow: 2px 2px 16px 8px #C3C3C3, 4px 4px 32px 10px #0000FF;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+					 
+			</div>
+	</body>
+</html>
+
+
+
+CSS image shadow property
+===========================
+A drop shadow is effectively a blurred, offset version of the input image's alpha mask, drawn in a specific color and composited below the image.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:300px;
+				height:300px;
+				margin: 80px 420px;
+				filter : drop-shadow(20px 50px #C3C3C3);
+			}
+		</style>
+	</head>
+	<body>
+			<img src="images/micky.png" alt="No Image Found"/>
+	</body>
+</html>
+
+
+CSS text-shadow property
+========================
+The text-shadow property adds shadow to text.
+
+syntax:
+		text-shadow: h-shadow v-shadow blur-radius color|none;
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				text-shadow: 3px 3px 5px #0000ff;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+ 
+
+CSS float property
+==================
+It is widely used property on a web page.
+
+The float property specifies how an element should float.
+
+value			Description
+-----------		-----------------
+none			The element does not float.
+
+left			The element floats to the left of its container.
+
+right			The element floats to the right of its container.
+
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				border:2px solid black;
+				float:none;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+			
+			</div>
+			<div>
+			
+			</div>
+			<div>
+			
+			</div>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				border:2px solid black;
+				float:left;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+			
+			</div>
+			<div>
+			
+			</div>
+			<div>
+			
+			</div>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				width:200px;
+				height:200px;
+				border:2px solid black;
+				float:right;
+			}
+		</style>
+	</head>
+	<body>
+			<div>
+			
+			</div>
+			<div>
+			
+			</div>
+			<div>
+			
+			</div>
+	</body>
+</html>
+
+
+Types of selectors in CSS
+============================
+We have five selectors in CSS.
+
+1) Element Selector 
+
+2) Group Selector 
+
+3) Id Selector 
+
+4) Class Selector 
+
+5) Universal Selector 
+
+1) Element Selector 
+--------------------
+The element selector selects HTML elements based on element name.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1
+			{
+				color:#0000FF;
+				background-color:#00ff00;
+				text-align:center;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+			<h1> Heading Tag </h1>
+	</body>
+</html>
+
+
+
+2) Group Selector 
+-----------------
+The grouping selector selects all the HTML elements with the same style definitions.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h1,p,div
+			{
+				color:#0000FF;
+				background-color:#00ff00;
+				text-align:center;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+			<p> Paragraph Tag </p>
+			<div> Division Tag </div>
+	</body>
+</html>
+
+
+3) Id Selector 
+---------------
+The id selector uses the id attribute of an HTML element to select a specific element.
+
+The id of an element is unique within a page, so the id selector is used to select one unique element.
+
+To select an element with a specific id, write a hash (#) character, followed by the id of the element.
+
+ex:
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			#myId
+			{
+				color:#FF0000;
+				text-align:center;
+				background-color:#FFFF00;
+			}
+
+		</style>
+	</head>
+	<body>
+			<h1 id="myId"> Heading Tag </h1>
+			<p> Paragraph Tag </p>
+			<div> Division Tag </div>
+	</body>
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			#myId1
+			{
+				color:#FF0000;
+				text-align:center;
+				background-color:#FFFF00;
+			}
+			#myId2
+			{
+				font-size:50px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1 id="myId1"> Heading Tag </h1>
+			<p id="myId2"> Paragraph Tag </p>
+			<div id="myId1 myId2"> Division Tag </div>
+	</body>
+</html>
+
+4) Class Selector
+------------------
+The class selector selects HTML elements with a specific class attribute.
+
+To select elements with a specific class, write a period (.) character,
+followed by the class name.
+
+ex:
+---
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			
+			.myClass
+			{
+				color:#FF0000;
+				text-align:center;
+				background-color:#FFFF00;
+			}
+		</style>
+	</head>
+	<body>
+			<h1 class="myClass"> Heading Tag </h1>
+			<p > Paragraph Tag </p>
+			<div > Division Tag </div>
+	</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			
+			.myClass1
+			{
+				color:#FF0000;
+				text-align:center;
+				background-color:#FFFF00;
+			}
+			.myClass2
+			{
+				font-size:40px;
+			}
+		</style>
+	</head>
+	<body>
+			<h1 class="myClass1"> Heading Tag </h1>
+			<p class="myClass2"> Paragraph Tag </p>
+			<div class="myClass1 myClass2"> Division Tag </div>
+	</body>
+</html>
+
+5) Universal Selector 
+----------------------
+The universal selector (*) selects all HTML elements on the page.
+
+
+ex:
+---
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			
+			*
+			{
+					color:blue;
+					background-color:cyan;
+					text-align:center;
+			}
+		</style>
+	</head>
+	<body>
+			<h1> Heading Tag </h1>
+			<p > Paragraph Tag </p>
+			<div > Division Tag </div>
+	</body>
+</html>
+
+
+								DAY=10
+								=======
+
+
+
+Sublime Editor  
+===============
+Download link : https://www.sublimetext.com/download
+
+
+CSS Design1 
+===========
+Task1
+|
+|------css
+	|
+	|---mystyles.css
+
+|------images
+	|
+	|---rock.png
+|
+|------index.html 
+
+index.html 
+----------
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<!-- add external css -->
+	<link rel="stylesheet" type="text/css" href="css/mystyles.css">
+</head>
+<body>
+	<div class="container">
+		<div class="box1">
+			<img src="images/rock.jpg"/>
+		</div>
+		<div class="box2">
+			<h2>Hollywood Actor</h2>
+			<p>
+				Dwayne Douglas Johnson (born May 2, 1972), also known by his ring name the Rock, is an American actor and professional wrestler. He is signed to WWE, where he performs on a part-time basis. Widely regarded as one of the greatest professional wrestlers of all time,[6][7] Johnson was integral to the development and success of the World Wrestling Federation (WWF, now WWE) during the Attitude Era. He wrestled for the WWF full-time for eight years before pursuing an acting career. His films have grossed over $14.9 billion worldwide,[8] making him one of the world's highest-grossing and highest-paid actors.
+			</p>
+		</div>
+	</div>
+
+</body>
+</html>
+
+mystyles.css
+------------
+
+*
+{
+	margin:0;
+	padding:0;
+}
+body
+{
+	background-color: #fad390;
+}
+.container
+{
+	width:800px;
+	height:400px;
+	margin: 100px auto;
+	background-color: #00FF00;
+
+}
+.container .box1
+{
+	width:400px;
+	height:400px;
+	background-color: #ffa502;
+	float:left;
+}
+.container .box1 img
+{
+	width:100%;
+	height:100%;
+}
+
+.container .box2
+{
+	width:400px;
+	height:400px;
+	background-color: #dfe6e9;
+	float:left;
+}
+.container .box2 h2
+{
+	text-align: center;
+	padding:20px;
+	text-decoration: underline;
+}
+.container .box2 p
+{
+	padding:20px;
+	text-align: justify;
+	font-size:18px;
+}
+
+
+
+CSS clear property 
+===================
+
+The clear property specifies on which side of an element floating elements are not allowed to float.
+
+value		Description
+-------		----------------
+none		Default allows floating elements to both the side.
+
+left		No floating elements allowed on the left side.
+
+right 		No floating elements allowed on the right side.
+
+both		No floating elements allowed on the both side.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.box1
+		{
+			width:200px;
+			height:200px;
+			background-color:#d63031;
+			float:left;	
+		}
+		.box2
+		{	
+			width:200px;
+			height:200px;
+			background-color:#6c5ce7;	
+			float:right;
+		}
+		.box3
+		{
+			width:100%;
+			height:200px;
+			background-color:#ffeaa7;
+			clear:none;
+		}
+	</style>
+</head>
+<body>
+	<div class="box1"></div>
+	<div class="box2"></div>
+	<div class="box3"></div>	
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.box1
+		{
+			width:200px;
+			height:200px;
+			background-color:#d63031;
+			float:left;	
+		}
+		.box2
+		{	
+			width:200px;
+			height:200px;
+			background-color:#6c5ce7;	
+			float:right;
+		}
+		.box3
+		{
+			width:100%;
+			height:200px;
+			background-color:#ffeaa7;
+			clear:both;
+		}
+	</style>
+</head>
+<body>
+	<div class="box1"></div>
+	<div class="box2"></div>
+	<div class="box3"></div>	
+</body>
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.box1
+		{
+			width:200px;
+			height:250px;
+			background-color:#d63031;
+			float:left;	
+		}
+		.box2
+		{	
+			width:200px;
+			height:200px;
+			background-color:#6c5ce7;	
+			float:right;
+		}
+		.box3
+		{
+			width:100%;
+			height:200px;
+			background-color:#ffeaa7;
+			clear:right;
+		}
+	</style>
+</head>
+<body>
+	<div class="box1"></div>
+	<div class="box2"></div>
+	<div class="box3"></div>	
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.box1
+		{
+			width:200px;
+			height:250px;
+			background-color:#d63031;
+			float:left;	
+		}
+		.box2
+		{	
+			width:200px;
+			height:200px;
+			background-color:#6c5ce7;	
+			float:right;
+		}
+		.box3
+		{
+			width:100%;
+			height:200px;
+			background-color:#ffeaa7;
+			clear:left;
+		}
+	</style>
+</head>
+<body>
+	<div class="box1"></div>
+	<div class="box2"></div>
+	<div class="box3"></div>	
+</body>
+</html>
+
+
+CSS List 
+=========
+The CSS list properties allow you to:
+
+> Set different list item markers for ordered lists
+> Set different list item markers for unordered lists
+> Set an image as the list item marker
+> Add background colors to lists and list items
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.myList
+		{
+			list-style-type: none;
+		}
+	</style>
+</head>
+<body>
+	Courses
+	<ol class="myList">
+		<li>Full Stack Java</li>
+		<li>Full Stack .Net</li>
+		<li>Full Stack Python</li>
+		<li>Testing Tools</li>
+		<li>Multi Cloud</li>
+	</ol>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.myList
+		{
+			list-style-type: lower-alpha;
+		}
+	</style>
+</head>
+<body>
+	Courses
+	<ol class="myList">
+		<li>Full Stack Java</li>
+		<li>Full Stack .Net</li>
+		<li>Full Stack Python</li>
+		<li>Testing Tools</li>
+		<li>Multi Cloud</li>
+	</ol>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.myList
+		{
+			list-style-type: upper-alpha;
+		}
+	</style>
+</head>
+<body>
+	Courses
+	<ol class="myList">
+		<li>Full Stack Java</li>
+		<li>Full Stack .Net</li>
+		<li>Full Stack Python</li>
+		<li>Testing Tools</li>
+		<li>Multi Cloud</li>
+	</ol>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.myList
+		{
+			list-style-type: lower-roman;
+		}
+	</style>
+</head>
+<body>
+	Courses
+	<ol class="myList">
+		<li>Full Stack Java</li>
+		<li>Full Stack .Net</li>
+		<li>Full Stack Python</li>
+		<li>Testing Tools</li>
+		<li>Multi Cloud</li>
+	</ol>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.myList
+		{
+			list-style-type: upper-roman;
+		}
+	</style>
+</head>
+<body>
+	Courses
+	<ol class="myList">
+		<li>Full Stack Java</li>
+		<li>Full Stack .Net</li>
+		<li>Full Stack Python</li>
+		<li>Testing Tools</li>
+		<li>Multi Cloud</li>
+	</ol>
+</body>
+</html>
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.myList
+		{
+			list-style-type: disc;
+		}
+	</style>
+</head>
+<body>
+	Courses
+	<ul class="myList">
+		<li>Full Stack Java</li>
+		<li>Full Stack .Net</li>
+		<li>Full Stack Python</li>
+		<li>Testing Tools</li>
+		<li>Multi Cloud</li>
+	</ul>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.myList
+		{
+			list-style-type: circle;
+		}
+	</style>
+</head>
+<body>
+	Courses
+	<ul class="myList">
+		<li>Full Stack Java</li>
+		<li>Full Stack .Net</li>
+		<li>Full Stack Python</li>
+		<li>Testing Tools</li>
+		<li>Multi Cloud</li>
+	</ul>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.myList
+		{
+			list-style-type: square;
+		}
+	</style>
+</head>
+<body>
+	Courses
+	<ul class="myList">
+		<li>Full Stack Java</li>
+		<li>Full Stack .Net</li>
+		<li>Full Stack Python</li>
+		<li>Testing Tools</li>
+		<li>Multi Cloud</li>
+	</ul>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		.myList
+		{
+			list-style-image: url("images/arrow.png");
+		}
+	</style>
+</head>
+<body>
+	Courses
+	<ul class="myList">
+		<li>Full Stack Java</li>
+		<li>Full Stack .Net</li>
+		<li>Full Stack Python</li>
+		<li>Testing Tools</li>
+		<li>Multi Cloud</li>
+	</ul>
+</body>
+</html>
+
+CSS Tables 
+==========
+Table is used store the data in the form of rows and columns.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		table,tr,th,td
+		{
+			border:2px solid black;	
+		}
+	</style>
+</head>
+<body>
+	<table>
+		<tr>
+			<th>No</th>
+			<th>Name</th>
+			<th>Email</th>	
+		</tr>
+		<tr>
+			<td>101</td>
+			<td>Alan</td>
+			<td>alan@gmail.com</td>
+		</tr>
+		<tr>
+			<td>102</td>
+			<td>Jose</td>
+			<td>jose@yahoo.com</td>
+		</tr>
+		<tr>
+			<td>103</td>
+			<td>Nelson</td>
+			<td>nelson@zoho.com</td>
+		</tr>
+		<tr>
+			<td>104</td>
+			<td>Mark</td>
+			<td>mark@outline.com</td>
+		</tr>
+	</table>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		table
+		{
+			border-collapse: collapse;
+			width:100%;
+		}
+		tr,th,td
+		{
+			border:2px solid black;	
+		}
+	</style>
+</head>
+<body>
+	<table>
+		<tr>
+			<th>No</th>
+			<th>Name</th>
+			<th>Email</th>	
+		</tr>
+		<tr>
+			<td>101</td>
+			<td>Alan</td>
+			<td>alan@gmail.com</td>
+		</tr>
+		<tr>
+			<td>102</td>
+			<td>Jose</td>
+			<td>jose@yahoo.com</td>
+		</tr>
+		<tr>
+			<td>103</td>
+			<td>Nelson</td>
+			<td>nelson@zoho.com</td>
+		</tr>
+		<tr>
+			<td>104</td>
+			<td>Mark</td>
+			<td>mark@outline.com</td>
+		</tr>
+	</table>
+</body>
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		table
+		{
+			border-collapse: collapse;
+			width:100%;
+		}
+		tr
+		{
+			border-bottom:2px solid black;	
+		}
+	</style>
+</head>
+<body>
+	<table>
+		<tr>
+			<th>No</th>
+			<th>Name</th>
+			<th>Email</th>	
+		</tr>
+		<tr>
+			<td>101</td>
+			<td>Alan</td>
+			<td>alan@gmail.com</td>
+		</tr>
+		<tr>
+			<td>102</td>
+			<td>Jose</td>
+			<td>jose@yahoo.com</td>
+		</tr>
+		<tr>
+			<td>103</td>
+			<td>Nelson</td>
+			<td>nelson@zoho.com</td>
+		</tr>
+		<tr>
+			<td>104</td>
+			<td>Mark</td>
+			<td>mark@outline.com</td>
+		</tr>
+	</table>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		table
+		{
+			border-collapse: collapse;
+			width:100%;
+		}
+		th,td
+		{
+			border:2px solid black;
+		}
+		tr:hover
+		{
+			background-color: #C2C2C2;
+		}
+	</style>
+</head>
+<body>
+	<table>
+		<tr>
+			<th>No</th>
+			<th>Name</th>
+			<th>Email</th>	
+		</tr>
+		<tr>
+			<td>101</td>
+			<td>Alan</td>
+			<td>alan@gmail.com</td>
+		</tr>
+		<tr>
+			<td>102</td>
+			<td>Jose</td>
+			<td>jose@yahoo.com</td>
+		</tr>
+		<tr>
+			<td>103</td>
+			<td>Nelson</td>
+			<td>nelson@zoho.com</td>
+		</tr>
+		<tr>
+			<td>104</td>
+			<td>Mark</td>
+			<td>mark@outline.com</td>
+		</tr>
+	</table>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		table
+		{
+			border-collapse: collapse;
+			width:100%;
+		}
+		th,td
+		{
+			border:2px solid black;
+		}
+		tr:nth-child(even)
+		{
+			background-color: #C2C2C2;
+		}
+	</style>
+</head>
+<body>
+	<table>
+		<tr>
+			<th>No</th>
+			<th>Name</th>
+			<th>Email</th>	
+		</tr>
+		<tr>
+			<td>101</td>
+			<td>Alan</td>
+			<td>alan@gmail.com</td>
+		</tr>
+		<tr>
+			<td>102</td>
+			<td>Jose</td>
+			<td>jose@yahoo.com</td>
+		</tr>
+		<tr>
+			<td>103</td>
+			<td>Nelson</td>
+			<td>nelson@zoho.com</td>
+		</tr>
+		<tr>
+			<td>104</td>
+			<td>Mark</td>
+			<td>mark@outline.com</td>
+		</tr>
+	</table>
+</body>
+</html>
+
+CSS display property 
+====================
+The display property spcifies the display behaviour of an element.
+
+syntax
+--------
+	display: value;
+
+value		description
+---------	-------------------
+none		The element is completely removed.
+
+inline 		displays an element as on inline element.
+		Any height and width properties will not effect.
+
+block		Displays an element as block element.
+		IT starts on a new line and takes up the whole width.
+
+inline-block	displays an element as an inline-level container.
+		The element itself is formatting  as an inline element.
+		but we can apply height and width values.
+
+inherit		Inherits this property from its parent element.
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		h1
+		{
+			display: none;
+		}
+		p
+		{
+			display: none;
+		}
+	</style>
+</head>
+<body>
+		<h1> Heading Tag </h1>
+		<p> Paragraph Tag </p>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		span
+		{
+			display: block;
+			background-color: #00FF00;
+		}
+	</style>
+</head>
+<body>
+		<span> Span Tag 1 </span>
+		<span> Span Tag 2 </span>
+		<span> Span Tag 3 </span>
+		<span> Span Tag 4 </span>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			display: inline;
+		}
+	</style>
+</head>
+<body>
+		<div> Division Tag 1 </div>
+		<div> Division Tag 2 </div>
+		<div> Division Tag 3 </div>
+		<div> Division Tag 4 </div>
+</body>
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			display: inline-block;
+			border:2px solid black;
+			width:200px;
+		}
+	</style>
+</head>
+<body>
+		<div> Division Tag 1 </div>
+		<div> Division Tag 2 </div>
+		<div> Division Tag 3 </div>
+		<div> Division Tag 4 </div>
+</body>
+</html>
+
+
+box-sizing  property
+=====================
+The box-sizing property defines how the width and height of an element are calculated: should they include padding and borders, or not.
+
+
+box-sizing:content-box
+----------------------------
+It will take seperate width,border and padding.But it will not take  margin.
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			height: 200px;
+			width:200px;
+			background-color: #FFFF00;
+			border:2px solid black;
+			padding: 10px;
+			box-sizing: content-box;
+		}
+	</style>
+</head>
+<body>
+		<div>  </div>
+</body>
+</html>
+
+
+box-sizing:border-box
+---------------------------
+It includes width,border and padding.But it will not include marging.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			height: 200px;
+			width:200px;
+			background-color: #FFFF00;
+			border:2px solid black;
+			padding: 10px;
+			box-sizing: border-box;
+		}
+	</style>
+</head>
+<body>
+		<div>  </div>
+</body>
+</html>
+
+
+								DAY=11
+								=======
+
+
+CSS Design1
+==========
+Task2
+|
+|------css 
+	|
+	|---mystyles.css
+|
+|------index.html 
+
+index.html 
+----------
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+
+	<!-- add external css -->
+	<link rel="stylesheet" type="text/css" href="css/mystyles.css">
+
+</head>
+<body>
+		<header class="header">
+			<h2>I<span>HUB</span>TALENT</h2>
+			<ul>
+				<li><a href=""> Home </a></li>	
+				<li><a href=""> About </a></li>
+				<li><a href=""> Service </a></li>
+				<li><a href=""> Portfolio </a></li>
+				<li><a href=""> Contact </a></li>	
+			</ul>
+		</header>
+</body>
+</html>
+
+mystyles.css
+------------
+*
+{
+	margin:0;
+	padding: 0;
+}
+.header
+{
+	width:100%;
+	height:50px;
+	background-color: #F8EFBA;
+}
+.header h2
+{
+	float:left;
+	padding:10px  40px;
+}
+.header h2 span
+{
+	color:#1B9CFC;
+}
+.header ul
+{
+	float:right;
+}
+.header ul li 
+{
+	display: inline-block;
+	padding:10px 30px;
+	line-height: 30px;
+}
+.header ul li a 
+{
+	text-decoration: none;
+	color: #000;
+}
+
+.header ul li a:hover
+{
+	color:#1B9CFC;
+}
+
+
+
+CSS transform property 
+=======================
+CSS transform property is used to move, scale, skew and rotate elements.
+
+CSS transform property applies a 2D or 3D transformation to an element. 
+
+CSS transform property contains following transformation methods.
+
+ex:
+	translate()
+	scaleX()
+	scaleY()
+	scale() 
+	rotate()
+	skewX()
+	skewY()
+	skew() 
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			border:2px solid black;
+			transform: translate(100px,100px);
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			This is CSS class to develop web applications
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			border:2px solid black;
+			margin:150px auto;
+			transform:scaleX(1.5);
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			This is CSS class to develop web applications
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			border:2px solid black;
+			margin:150px auto;
+			transform:scaleY(1.5);
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			This is CSS class to develop web applications
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			border:2px solid black;
+			margin:150px auto;
+			transform:scale(1.5);
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			This is CSS class to develop web applications
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			border:2px solid black;
+			margin:150px auto;
+			transform: rotate(30deg);
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			This is CSS class to develop web applications
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			border:2px solid black;
+			margin:150px auto;
+			transform: rotate(-30deg);
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			This is CSS class to develop web applications
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			border:2px solid black;
+			margin:150px auto;
+			transform: skewX(30deg);
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			This is CSS class to develop web applications
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			border:2px solid black;
+			margin:150px auto;
+			transform: skewY(30deg);
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			This is CSS class to develop web applications
+		</div>
+</body>
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			border:2px solid black;
+			margin:150px auto;
+			transform: skew(45deg);
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			This is CSS class to develop web applications
+		</div>
+</body>
+</html>
+
+
+
+
+CSS transition property 
+=======================
+CSS transitions allows us to change property values smoothly, over a given duration. 
+
+In CSS transition property we need to use mouse over to the element to see the effect.
+
+We have following list of CSS transition properties.
+
+ex:
+	transition-property 
+	transition-duration 
+	transition-timing-function 
+	transition-delay 
+	or
+	transition shorthand 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			background-color: red;
+			transition-property: width,height;
+		}
+		div:hover
+		{
+			width:400px;
+			height:400px;
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			background-color: red;
+			transition-property: all;
+		}
+		div:hover
+		{
+			width:400px;
+			height:400px;
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			background-color: red;
+			transition-property: all;
+			transition-duration: 2s;
+		}
+		div:hover
+		{
+			width:400px;
+			height:400px;
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			background-color: red;
+			transition-property: all;
+			transition-duration: 2s;
+			transition-timing-function: linear;
+		}
+		div:hover
+		{
+			width:400px;
+			height:400px;
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			background-color: red;
+			transition-property: all;
+			transition-duration: 2s;
+			transition-timing-function: ease-in;
+		}
+		div:hover
+		{
+			width:400px;
+			height:400px;
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			background-color: red;
+			transition-property: all;
+			transition-duration: 2s;
+			transition-timing-function: ease-out;
+		}
+		div:hover
+		{
+			width:400px;
+			height:400px;
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			
+		</div>
+</body>
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			background-color: red;
+			transition-property: all;
+			transition-duration: 2s;
+			transition-timing-function: ease-in-out;
+		}
+		div:hover
+		{
+			width:400px;
+			height:400px;
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			background-color: red;
+			transition-property: all;
+			transition-duration: 2s;
+			transition-timing-function: linear;
+			transition-delay: 5s;
+		}
+		div:hover
+		{
+			width:400px;
+			height:400px;
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			
+		</div>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		div
+		{
+			width:200px;
+			height: 200px;
+			background-color: red;
+			transition:2s all linear 3s;
+		}
+		div:hover
+		{
+			width:400px;
+			height:400px;
+		}
+	</style>
+</head>
+<body>
+		<div> 
+			
+		</div>
+</body>
+</html>
+
+
+
+
+
+CSS Design2   
+===========
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:300px;
+				height:300px;
+				border:2px solid black;
+				display: block;
+				margin: 150px auto;
+				transition: 2s all linear;
+			}
+			img:hover
+			{
+				transform: rotate(360deg);
+			}
+
+		</style>
+	</head>
+	<body>
+		<img src="images/micky.png"/>
+	</body>	
+</html>
+
+
+
+
+
+CSS Design3
+============
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			h2
+			{
+				text-align: center;
+				text-decoration: underline;
+			}
+			div
+			{
+				width:1200px;
+				height:400px;
+				box-sizing: border-box;
+				margin:80px auto;
+			}	
+			div img
+			{
+				width:300px;
+				height:300px;
+				margin: 50px 45px;
+				filter: grayscale(100%);
+				transition:1s all linear;
+			}
+			div img:hover
+			{
+				transform: scale(1.2);	
+				filter: grayscale(0%);
+			}
+		</style>
+	</head>
+	<body>
+			<h2>Image Gallery</h2>
+			<div>
+				<img src="images/image1.jpg"/>
+				<img src="images/image2.jpg"/>
+				<img src="images/image3.jpg"/>
+			</div>
+	</body>	
+</html>
+
+CSS position property
+=====================
+The position property specifies the type of positioning method used for an element (static, relative, absolute, fixed, or sticky).
+
+The following are the list of values to position property.
+
+static 
+---------------
+	It is default value. Elements render in order, as they appear in the document flow 	
+
+absolute 
+--------------
+	The element is positioned relative to its first positioned (not static) ancestor element 	
+fixed 	
+-----------
+	The element is positioned relative to the browser window 	
+relative 
+-------------
+	The element is positioned relative to its normal position, so "left:20px" adds 20 pixels to the element's LEFT position.
+ 	
+sticky 	
+-----------
+	The element is positioned based on the user's scroll position 
+
+
+css position property mandatory should have following properties.
+i)left
+ii)right
+iii)top
+iv)bottom
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		img
+		{
+			width:200px;
+			height:200px;
+			position: static;
+			top:0;
+			left:0;
+		}
+	</style>
+</head>
+<body>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<img src="images/james.jpg"/>
+
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		img
+		{
+			width:200px;
+			height:200px;
+			position: absolute;
+			top:100px;
+			left:100px;
+		}
+	</style>
+</head>
+<body>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<img src="images/james.jpg"/>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		img
+		{
+			width:200px;
+			height:200px;
+			position: relative;
+			top:100px;
+			left:100px;
+		}
+	</style>
+</head>
+<body>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+
+		<img src="images/james.jpg"/>
+
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		img
+		{
+			width:200px;
+			height:200px;
+			position: fixed;
+			top:0;
+			left:0;
+		}
+	</style>
+</head>
+<body>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+
+		<img src="images/james.jpg"/>
+
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		
+</body>
+</html>
+
+ex:
+--
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		img
+		{
+			width:200px;
+			height:200px;
+			position: sticky;
+			top:0;
+			left:0;
+		}
+	</style>
+</head>
+<body>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+
+		<img src="images/james.jpg"/>
+
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		<p>
+			Web technology encompasses the tools, protocols, and programming languages used to build, manage, and interact with websites and web applications. It essentially provides the infrastructure for communication and information exchange over the internet. This includes everything from the user interface (what you see in a web browser) to the server-side logic that powers the website. 
+
+		</p>
+		
+</body>
+</html>
+
+
+						DAY=12
+						======
+
+
+Need of position property 
+=========================
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.mystyle1
+			{
+				width:200px;
+				height:200px;
+				position: relative;
+				left:400px;
+			}
+			.mystyle2
+			{
+				width:200px;
+				height:200px;
+			}
+		</style>
+	</head>
+	<body>
+			<img src="images/image1.jpg" class="mystyle1"/>
+			<img src="images/image2.jpg" class="mystyle2" />
+	</body>	
+</html>
+
+
+CSS z-index property 
+====================
+The z-index property specifies the stack order of an element.
+
+An element with greater stack order is always in front of an element with a lower stack order.
+
+Note: z-index only works on positioned elements.
+		 
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:150px;
+				height:150px;
+				position: absolute;
+				left:0;
+				top:0;
+				z-index: 1;
+			}
+		</style>
+	</head>
+	<body>
+			<p>
+				Web technology is the collection of tools, languages, protocols, and systems used to build, deliver, and interact with websites and web applications. It encompasses everything from the code that makes a site functional and interactive (like HTML, CSS, and JavaScript) to the servers that host the data, the databases that store it, and the browsers that allow users to access it. 
+			</p>
+			<p>
+				Web technology is the collection of tools, languages, protocols, and systems used to build, deliver, and interact with websites and web applications. It encompasses everything from the code that makes a site functional and interactive (like HTML, CSS, and JavaScript) to the servers that host the data, the databases that store it, and the browsers that allow users to access it. 
+			</p>
+			<img src="images/rock.jpg"/>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:150px;
+				height:150px;
+				position: absolute;
+				left:0;
+				top:0;
+				z-index: -1;
+			}
+		</style>
+	</head>
+	<body>
+			<p>
+				Web technology is the collection of tools, languages, protocols, and systems used to build, deliver, and interact with websites and web applications. It encompasses everything from the code that makes a site functional and interactive (like HTML, CSS, and JavaScript) to the servers that host the data, the databases that store it, and the browsers that allow users to access it. 
+			</p>
+			<p>
+				Web technology is the collection of tools, languages, protocols, and systems used to build, deliver, and interact with websites and web applications. It encompasses everything from the code that makes a site functional and interactive (like HTML, CSS, and JavaScript) to the servers that host the data, the databases that store it, and the browsers that allow users to access it. 
+			</p>
+			<img src="images/rock.jpg"/>
+	</body>	
+</html>
+
+
+
+
+CSS Google Fonts
+=================
+If we do not want to use any of the standard fonts in HTML, you can use Google Fonts.
+
+Google Fonts are free to use, and have more than 1000 fonts to choose.
+
+
+To use any google fonts we need to use below url.
+ex:
+	https://fonts.google.com/
+
+		 
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				text-align: center;
+				font-family: monospace,serif;
+			}
+		</style>
+	</head>
+	<body>
+			<div> Welcome to Quality Thought </div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<link href="https://fonts.googleapis.com/css2?family=Frijole&display=swap" rel="stylesheet">
+		<style>
+			div
+			{
+				text-align: center;
+				font-family: "Frijole", system-ui;
+			}
+		</style>
+	</head>
+	<body>
+			<div> Welcome to Quality Thought </div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=Frijole&display=swap');
+			div
+			{
+				text-align: center;
+				color:#00ff00;
+				font-family: "Frijole", system-ui;
+			}
+		</style>
+	</head>
+	<body>
+			<div> Welcome to Quality Thought </div>
+	</body>	
+</html>
+
+
+CSS flexbox
+=============
+Flexbox is a one-dimensional layout methods for laying out items in rows and columns.
+
+CSS flexbox is a better way to align items into a container.
+
+Flexbox= flexible + box.
+
+To create a flexbox model, we need to define a "flex-container".
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+
+ex:2
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+				display: flex;
+				flex-direction: row;
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+
+ex:3
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+				display: flex;
+				flex-direction: row-reverse;
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+ex:4
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+				display: flex;
+				flex-direction: column;
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+ex:5
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+				display: flex;
+				flex-direction: column-reverse;
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+ex:6
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+				display: flex;
+				flex-direction: row;
+				justify-content: center;
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+ex:7
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+				display: flex;
+				flex-direction: row;
+				justify-content: space-between;
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+ex:8
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+				display: flex;
+				flex-direction: row;
+				justify-content: space-around;
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+ex:9
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+				display: flex;
+				flex-direction: row;
+				justify-content: center;
+				align-items: center;
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+ex:10
+------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+				display: flex;
+				flex-direction: row;
+				flex-wrap: nowrap;
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+ex:11
+-----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:100%;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;	
+				display: flex;
+				flex-direction: row;
+				flex-wrap: wrap;
+			}
+			.item
+			{
+				width:150px;
+				height:150px;
+				border:2px solid red;
+				box-sizing: border-box;
+			}
+		</style>
+	</head>
+	<body>
+			<div class="container">
+				<div class="item"> Item1 </div>
+				<div class="item"> Item2 </div>
+				<div class="item"> Item3 </div>
+				<div class="item"> Item4 </div>
+				<div class="item"> Item5 </div>
+				<div class="item"> Item6 </div>
+			</div>
+	</body>	
+</html>
+
+
+CSS Fontawesome Icons 
+=====================
+Font Awesome gives you scalable vector icons that can instantly be customized.
+
+To use fontawesome icons we need to add below <link> inside <head> tag.
+ex:
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+
+		<!-- fontawesome icon cdn link -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+	</head>
+	<body>
+			<span class="fa fa-heart" style="font-size:40px;color:#FF0000"></span>
+			<span class="fa fa-envelope" style="font-size:40px;color:#FF00FF"></span>
+			<span class="fa fa-phone" style="font-size:40px;color:#FFFF00"></span>
+			<span class="fa fa-home" style="font-size:40px;color:#F2F2F0"></span>
+	</body>	
+</html>
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+
+		<!-- fontawesome icon cdn link -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+	</head>
+	<body>
+			<span class="fa fa-whatsapp" style="font-size:40px;color:green;"></span>
+			<span class="fa fa-youtube" style="font-size:40px;color:red;"></span>
+			<span class="fa fa-instagram" style="font-size:40px;"></span>
+			<span class="fa fa-twitter" style="font-size:40px;color:lightblue;"></span>
+			<span class="fa fa-facebook" style="font-size:40px;"></span>
+	</body>	
+</html>
+
+
+CSS Gradients
+==============
+CSS gradients let you display smooth transitions between two or more specified colors.
+
+CSS defines three types of gradients:
+
+1)Linear Gradients (goes down/up/left/right/diagonally)
+
+2)Conic Gradients (rotated around a center point)
+
+3)Radial Gradients (defined by their center)
+		 
+1) Linear Gradient 
+------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				height: 100vh;
+				background: linear-gradient(red,yellow);
+			}
+		</style>
+	</head>
+	<body>
+			
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				height: 100vh;
+				background: linear-gradient(to left, red,yellow);
+			}
+		</style>
+	</head>
+	<body>
+			
+	</body>	
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				height: 100vh;
+				background: linear-gradient(to top, red,yellow);
+			}
+		</style>
+	</head>
+	<body>
+			
+	</body>	
+</html>
+
+2) Conic Gradient 
+-----------------
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				height: 100vh;
+				background: conic-gradient(red,yellow);
+			}
+		</style>
+	</head>
+	<body>
+			
+	</body>	
+</html>
+
+3) Radial Gradient 
+------------------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			body
+			{
+				height: 100vh;
+				background: radial-gradient(yellow,red);
+			}
+		</style>
+	</head>
+	<body>
+			
+	</body>	
+</html>
+
+
+CSS cursor property 
+===================
+The cursor property specifies the mouse cursor to be displayed when pointing over an element.
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:200px;
+				height:200px;
+				cursor:pointer;
+			}
+		</style>
+	</head>
+	<body>
+			<img src="images/rock.jpg"/>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:200px;
+				height:200px;
+				cursor:zoom-in;
+			}
+		</style>
+	</head>
+	<body>
+			<img src="images/rock.jpg"/>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:200px;
+				height:200px;
+				cursor:zoom-out;
+			}
+		</style>
+	</head>
+	<body>
+			<img src="images/rock.jpg"/>
+	</body>	
+</html>
+
+ex:
+----
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:200px;
+				height:200px;
+				cursor:progress;
+			}
+		</style>
+	</head>
+	<body>
+			<img src="images/rock.jpg"/>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			img
+			{
+				width:200px;
+				height:200px;
+				cursor:copy;
+			}
+		</style>
+	</head>
+	<body>
+			<img src="images/rock.jpg"/>
+	</body>	
+</html>
+
+							DAY=13
+							======
+
+CSS animation property 
+======================
+CSS Animation property is used to create animation on the webpage.
+
+CSS animation property is used to change the bhaviour of elements.
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				height:200px;
+				width:200px;
+				background-color: red;
+				margin: 100px auto;
+				border-radius: 50%;
+				animation-name: circle;
+				animation-duration: 9s;
+				animation-iteration-count: infinite;
+			}	
+			@keyframes circle
+			{
+					30%
+					{
+						background-color: yellow;	
+					}
+					70%
+					{
+						background-color: blue;
+					}
+			}
+
+		</style>
+	</head>
+	<body>
+			<div> </div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+		<style>
+			.fa-bell
+			{
+				font-size:90px;
+				color:#833471;
+				margin:100px 350px;
+				animation-name: swing;
+				animation-duration: 3s;
+				animation-iteration-count: infinite;
+			}
+			@keyframes swing
+			{
+				35%
+				{
+					transform: rotate(45deg);	
+				}	
+				75%
+				{
+					transform: rotate(-45deg);
+				}
+			}
+		</style>
+
+	</head>
+	<body>
+			<span class="fa fa-bell"> </span>	
+	</body>	
+</html>
+
+CSS Grid layout
+===============
+The CSS grid layout module offers a grid-based layout system with rows and columns.
+
+Grid layout makes easier to design web pages without having a use of floats and positioning tag.
+
+A grid layout consists of a parent element , with one or more child elements. 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+				display: grid;
+				grid-template-rows: 150px 150px;
+				grid-template-columns: 150px 150px 150px;
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+				display: grid;
+				grid-template-rows: 150px 150px;
+				grid-template-columns: 150px 150px 1fr;
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+				display: grid;
+				grid-template-rows: 150px 150px;
+				grid-template-columns: 1fr 1fr 1fr;
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+				display: grid;
+				grid-template-rows: repeat(2, 150px);
+				grid-template-columns: repeat(3, 1fr);
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+				display: grid;
+				grid-template-rows: repeat(2, 150px);
+				grid-template-columns: repeat(3, 1fr);
+				grid-row-gap: 10px;
+				grid-column-gap: 10px;
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+CSS symantic elements Design 
+============================
+index.html 
+----------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<!-- add external css -->
+		<link rel="stylesheet" type="text/css" href="mystyles.css">
+	</head>
+	<body>
+		<div class="box">
+			<header class="header">
+			</header>
+
+			<nav class="nav">
+			</nav>
+
+			<div class="inbox">
+					<aside class="aside"></aside>
+					<main class="main">
+						<article class="article">
+							
+							<figure class="figure"></figure>
+							<p class="para"></p>
+
+						</article>
+						<section class="section"></section>
+					</main>
+			</div>
+
+			<footer class="footer">
+			</footer>
+		</div>
+	</body>	
+</html>
+
+mystyles.css
+-------------
+*
+{
+	margin: 0;
+	padding: 0;
+}
+.box
+{
+	margin: 20px auto;
+	height:600px;
+	width:500px;
+	background-color:#dfe4ea;
+	padding:10px;
+}
+.box .header
+{
+	background-color: #ff6b81;
+	width:100%;
+	height:80px;
+}
+.box .nav
+{
+	background-color: #2ed573;
+	width:100%;
+	height: 40px;
+	margin:10px 0;	
+}
+.box .inbox
+{
+	width:100%;
+	height:400px;
+	/*background-color: yellow;*/
+}
+.box .inbox .aside
+{
+	height: 100%;
+	width:30%;
+	background-color: #FDA7DF;
+	float:left;
+}
+.box .inbox .main
+{
+	height:100%;
+	width:68%;
+	background-color: #dff9fb;
+	float:right;
+	padding:10px;
+	box-sizing: border-box;
+}
+
+.box .inbox .main .article
+{
+	width: 100%;
+	height:70%;
+	background-color: #7ed6df;
+	padding: 10px;
+	box-sizing: border-box;
+}
+.box .inbox .main .article .figure
+{
+	width:100%;
+	height:48%;
+	background-color: #f6e58d;
+}
+.box .inbox .main .article .para
+{
+	margin-top:10px;
+	width:100%;
+	height:48%;
+	background-color: #fffa65;
+}
+.box .inbox .main .section
+{
+	margin-top:10px;
+	width:100%;
+	height:28%;
+	background-color: #22a6b3;
+}
+
+.box .footer
+{
+	margin-top:10px;
+	background-color: #be2edd;
+	width:100%;
+	height:50px;
+}
+
+
+CSS Form 
+========
+Form are used to accept the data from enduser. 
+It sends the data to server or database for processing.
+
+Diagram: frontend13.1
+
+Form 
+|
+|------css
+	|
+	|---mystyles.css
+
+|------images
+	|
+	|---micky.png
+|
+|------index.html 
+
+
+index.html
+----------
+<!DOCTYPE html>
+<html>
+<head>
+	<title>CSS Form</title>
+
+	<!-- add external css -->
+	<link rel="stylesheet" type="text/css" href="css/mystyles.css">
+</head>
+<body>
+		<div class="container">
+			<div class="box1"></div>
+			<div class="box2">
+				<img src="images/micky.png"/>
+			</div>
+		</div>
+</body>
+</html>
+
+mystyles.css
+-------------
+*
+{
+	margin: 0;
+	padding: 0;
+}
+body
+{
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.container
+{
+	width:800px;
+	height: 400px;
+	box-sizing: border-box;
+}
+.container .box1
+{
+	width:400px;
+	height: 400px;
+	float:left;
+	background-color: #ffcccc;
+}
+.container .box2
+{
+	width:400px;
+	height: 400px;
+	float:right;
+	background-color: #cd84f1;
+	box-sizing: border-box;
+	padding: 10px;
+}
+.container .box2 img
+{
+	width:100%;
+	height: 100%;
+}
+								DAY==13
+								========
+
+
+CSS animation property 
+======================
+CSS Animation property is used to create animation on the webpage.
+
+CSS animation property is used to change the bhaviour of elements.
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			div
+			{
+				height:200px;
+				width:200px;
+				background-color: red;
+				margin: 100px auto;
+				border-radius: 50%;
+				animation-name: circle;
+				animation-duration: 9s;
+				animation-iteration-count: infinite;
+			}	
+			@keyframes circle
+			{
+					30%
+					{
+						background-color: yellow;	
+					}
+					70%
+					{
+						background-color: blue;
+					}
+			}
+
+		</style>
+	</head>
+	<body>
+			<div> </div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+		<style>
+			.fa-bell
+			{
+				font-size:90px;
+				color:#833471;
+				margin:100px 350px;
+				animation-name: swing;
+				animation-duration: 3s;
+				animation-iteration-count: infinite;
+			}
+			@keyframes swing
+			{
+				35%
+				{
+					transform: rotate(45deg);	
+				}	
+				75%
+				{
+					transform: rotate(-45deg);
+				}
+			}
+		</style>
+
+	</head>
+	<body>
+			<span class="fa fa-bell"> </span>	
+	</body>	
+</html>
+
+CSS Grid layout
+===============
+The CSS grid layout module offers a grid-based layout system with rows and columns.
+
+Grid layout makes easier to design web pages without having a use of floats and positioning tag.
+
+A grid layout consists of a parent element , with one or more child elements. 
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+				display: grid;
+				grid-template-rows: 150px 150px;
+				grid-template-columns: 150px 150px 150px;
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+				display: grid;
+				grid-template-rows: 150px 150px;
+				grid-template-columns: 150px 150px 1fr;
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+				display: grid;
+				grid-template-rows: 150px 150px;
+				grid-template-columns: 1fr 1fr 1fr;
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+				display: grid;
+				grid-template-rows: repeat(2, 150px);
+				grid-template-columns: repeat(3, 1fr);
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<style>
+			.container
+			{
+				width:950px;
+				height:450px;
+				border:2px solid black;
+				box-sizing: border-box;
+				display: grid;
+				grid-template-rows: repeat(2, 150px);
+				grid-template-columns: repeat(3, 1fr);
+				grid-row-gap: 10px;
+				grid-column-gap: 10px;
+			}
+			.box1{background-color: #FFC312;}
+			.box2{background-color: #C4E538;}
+			.box3{background-color: #12CBC4;}
+			.box4{background-color: #FDA7DF;}
+			.box5{background-color: #ED4C67;}
+			.box6{background-color: #B53471;}
+
+		</style>
+
+	</head>
+	<body>
+			<div class="container">
+				<div class="box1">box1</div>
+				<div class="box2">box2</div>
+				<div class="box3">box3</div>
+				<div class="box4">box4</div>
+				<div class="box5">box5</div>
+				<div class="box6">box6</div>			
+			</div>
+	</body>	
+</html>
+
+CSS symantic elements Design 
+============================
+index.html 
+----------
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>MyPage!</title>
+		<!-- add external css -->
+		<link rel="stylesheet" type="text/css" href="mystyles.css">
+	</head>
+	<body>
+		<div class="box">
+			<header class="header">
+			</header>
+
+			<nav class="nav">
+			</nav>
+
+			<div class="inbox">
+					<aside class="aside"></aside>
+					<main class="main">
+						<article class="article">
+							
+							<figure class="figure"></figure>
+							<p class="para"></p>
+
+						</article>
+						<section class="section"></section>
+					</main>
+			</div>
+
+			<footer class="footer">
+			</footer>
+		</div>
+	</body>	
+</html>
+
+mystyles.css
+-------------
+*
+{
+	margin: 0;
+	padding: 0;
+}
+.box
+{
+	margin: 20px auto;
+	height:600px;
+	width:500px;
+	background-color:#dfe4ea;
+	padding:10px;
+}
+.box .header
+{
+	background-color: #ff6b81;
+	width:100%;
+	height:80px;
+}
+.box .nav
+{
+	background-color: #2ed573;
+	width:100%;
+	height: 40px;
+	margin:10px 0;	
+}
+.box .inbox
+{
+	width:100%;
+	height:400px;
+	/*background-color: yellow;*/
+}
+.box .inbox .aside
+{
+	height: 100%;
+	width:30%;
+	background-color: #FDA7DF;
+	float:left;
+}
+.box .inbox .main
+{
+	height:100%;
+	width:68%;
+	background-color: #dff9fb;
+	float:right;
+	padding:10px;
+	box-sizing: border-box;
+}
+
+.box .inbox .main .article
+{
+	width: 100%;
+	height:70%;
+	background-color: #7ed6df;
+	padding: 10px;
+	box-sizing: border-box;
+}
+.box .inbox .main .article .figure
+{
+	width:100%;
+	height:48%;
+	background-color: #f6e58d;
+}
+.box .inbox .main .article .para
+{
+	margin-top:10px;
+	width:100%;
+	height:48%;
+	background-color: #fffa65;
+}
+.box .inbox .main .section
+{
+	margin-top:10px;
+	width:100%;
+	height:28%;
+	background-color: #22a6b3;
+}
+
+.box .footer
+{
+	margin-top:10px;
+	background-color: #be2edd;
+	width:100%;
+	height:50px;
+}
+
+
+CSS Form 
+========
+Form are used to accept the data from enduser. 
+It sends the data to server or database for processing.
+
+Diagram: frontend13.1
+
+Form 
+|
+|------css
+	|
+	|---mystyles.css
+
+|------images
+	|
+	|---micky.png
+|
+|------index.html 
+
+
+index.html
+----------
+<!DOCTYPE html>
+<html>
+<head>
+	<title>CSS Form</title>
+
+	<!-- add external css -->
+	<link rel="stylesheet" type="text/css" href="css/mystyles.css">
+</head>
+<body>
+		<div class="container">
+			<div class="box1"></div>
+			<div class="box2">
+				<img src="images/micky.png"/>
+			</div>
+		</div>
+</body>
+</html>
+
+mystyles.css
+-------------
+*
+{
+	margin: 0;
+	padding: 0;
+}
+body
+{
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.container
+{
+	width:800px;
+	height: 400px;
+	box-sizing: border-box;
+}
+.container .box1
+{
+	width:400px;
+	height: 400px;
+	float:left;
+	background-color: #ffcccc;
+}
+.container .box2
+{
+	width:400px;
+	height: 400px;
+	float:right;
+	background-color: #cd84f1;
+	box-sizing: border-box;
+	padding: 10px;
+}
+.container .box2 img
+{
+	width:100%;
+	height: 100%;
+}
+
+						DAY==14
+						========
+
+CSS form continuation
+=====================
+
+index.html
+-----------
+<!DOCTYPE html>
+<html>
+<head>
+	<title>CSS Form</title>
+
+	<!-- add external css -->
+	<link rel="stylesheet" type="text/css" href="css/mystyles.css">
+
+	<!-- add google fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+
+</head>
+<body>
+		<div class="container">
+			<div class="box1">
+				<img src="images/profile.jpg"/>
+				<h2>Login Here</h2>
+
+				<form class="form-style">
+					<input type="text" name="t1" autocomplete="off"  placeholder="username"required/> <br>
+					<input type="password" name="t2" placeholder="password" required/> <br>
+					<input type="submit" value="signin"/>
+				</form>
+
+			</div>
+			<div class="box2">
+				<img src="images/micky.png"/>
+			</div>
+		</div>
+</body>
+</html>
+
+
+
+mystyles.css
+-----------
+*
+{
+	margin: 0;
+	padding: 0;
+}
+body
+{
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: linear-gradient(#a29bfe, #81ecec);
+}
+.container
+{
+	width:800px;
+	height: 400px;
+	box-sizing: border-box;
+}
+.container .box1
+{
+	width:400px;
+	height: 400px;
+	float:left;
+	background-color: #ffcccc;
+}
+.container .box1 img
+{
+	width:80px;
+	height:80px;
+	display: block;
+	margin:20px auto;
+	border-radius: 50%;
+	border:2px solid black;
+}
+.container .box1 h2
+{
+	text-align: center;
+	font-family: "Lobster", sans-serif;	
+}
+.container .box1 .form-style
+{
+	margin-top:20px;
+	text-align: center;
+}
+
+.container .box1 .form-style input[type="text"],input[type="password"]
+{
+	margin:10px 0;
+	width:300px;
+	height:34px;
+}
+.container .box1 .form-style input[placeholder]
+{
+	text-align: center;
+	font-size: 16px;
+	border:2px solid black;
+	background: none;
+	border-radius: 10px;
+}
+.container .box1 .form-style input[type="submit"]
+{
+	width:150px;
+	margin-top:10px;
+	padding:8px;
+	transition: 1s all linear;
+}
+.container .box1 .form-style input[type="submit"]:hover
+{
+	width:300px;
+	background-color: #000;
+	border:none;
+	color:#FFF;
+}
+
+.container .box2
+{
+	width:400px;
+	height: 400px;
+	float:right;
+	background-color: #cd84f1;
+	box-sizing: border-box;
+	padding: 10px;
+}
+.container .box2 img
+{
+	width:100%;
+	height: 100%;
+}
+
+CSS Pseudo Elements ::before ::after 
+================================
+A CSS pseudo-element is used to style specific parts of an element. 
+
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		h1
+		{
+			text-align: center;
+			margin: 100px auto;
+		}
+		h1::before
+		{
+			content: "Ihub";
+			color:red;
+		}
+		h1::after
+		{
+			content: "Institute";
+			color:blue;
+		}
+	</style>
+</head>
+<body>
+		<h1> Talent </h1>
+</body>
+</html>
+
+ex:
+---
+<!DOCTYPE html>
+<html>
+<head>
+	<title>MyPage!</title>
+	<style>
+		button
+		{
+			display: block;
+			margin:150px auto;
+			padding:10px;
+			width:200px;
+			position: relative;
+		}
+		button::before
+		{
+			content:"";
+			width:50px;
+			height:50px;
+			background-color: red;
+			position: absolute;
+			top:-28px;
+			left:70px;
+			transform: rotate(45deg);
+			z-index: -1;
+		}
+		button::after
+		{
+			content:"";
+			width:50px;
+			height:50px;
+			background-color:blue;
+			position: absolute;
+			top:13px;
+			left:70px;
+			transform: rotate(45deg);
+			z-index: -1;
+		}
+	</style>
+</head>
+<body>
+		<button> Click Me </button>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+	
+
+		 
+
+		 
+
+
+
+
+
+
+		 
+
+
+
+
+		 
+
+
+
+
+	 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+	 
+
+
+
+
+
+		 
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		 
+
+
+
+
+
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
